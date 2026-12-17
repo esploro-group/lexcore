@@ -141,7 +141,7 @@ These findings decide `store_text` for every document. The rule in [AGENTS.md](.
 | South Korea | MOLEG copyright page: free use including commercial; plus Copyright Act Art. 7 | opened |
 | Singapore | SSO Terms clause 13: conditional, **revocable**, extraction 03:00 to 07:00 SGT only | opened |
 | United States | 17 U.S.C. 105 (public domain) | statutory |
-| Japan | Copyright Act Art. 13 plus e-Gov terms: PDL1.0 (source statement; CC BY 4.0-compatible) | statutory; terms read from the page's script bundle |
+| Japan | Copyright Act Art. 13 plus e-Gov terms: PDL1.0 (source statement; CC BY 4.0-compatible) | statutory; terms read in a browser (2026-12-17) |
 
 **2. Storage allowed by a statutory exclusion of official texts from copyright (no portal licence needed, but quote the
 provision in the corpus `licence` field):** Germany (UrhG s.5), Brazil (Lei 9.610 art. 8 IV, opened), Türkiye (Law

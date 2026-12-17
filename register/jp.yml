@@ -18,22 +18,30 @@ text_licence:
   url: "https://laws.e-gov.go.jp/terms/"
   verbatim_storage_ok: "yes"
   notes: >-
-    Art. 13 alone supports storage of statutory text. Terms read 2026-12-16 (machine translation by the agent, original
-    quoted; a Japanese reader should confirm): the terms page is a JavaScript app, and its text was read from the page's
-    script bundle (laws.e-gov.go.jp/assets/terms-*.js). It says "本サイトの著作権は、特記されていない限りデジタル庁に帰属し、
-    権利表記の記載がない限り「公共データ利用規約（第1.0版）」（PDL1.0）が適用されています" (copyright in the site belongs to
-    the Digital Agency unless stated otherwise, and PDL1.0 applies unless a rights notice says otherwise), and
-    "コンテンツを利用する際は出典を記載してください" (state the source when using the content), with the example
-    "出典：e-Govポータル（https://www.e-gov.go.jp）"; edited content must say it was edited and must not be presented
-    as if made by the State. PDL1.0 (digital.go.jp/resources/open_data/public_data_license_v1.0, made 令和6年7月5日 =
-    5 July 2024) lets anyone "複製、公衆送信、翻訳・変形等の翻案等、自由に利用できます ... 商用利用も可能です" (copy,
-    transmit, translate, adapt and otherwise use freely; commercial use allowed), and states that it is compatible with
-    CC BY 4.0 and that users may use the content under CC BY. The corpus attribution (corpus/MANIFEST.json, NOTICE) is
-    "出典：e-Gov法令検索（https://laws.e-gov.go.jp/）、PDL1.0（...）" with the date of use. The connector (egov,
-    src/lexcore/ingest/sources/egov.py) reads API v2 JSON (/api/2/law_data/<law id>, one article per document, asof=
-    for a past version); no key; robots.txt is the HTML shell (no rules). If e-Gov text differs from the Official
-    Gazette (官報), the Gazette prevails. FSA guidelines and discussion papers: fsa.go.jp terms (government standard
-    terms) - likely reusable with attribution; confirm.
+    Art. 13 alone supports storage of statutory text. Terms read in a browser on 2026-12-17 (rendered page
+    laws.e-gov.go.jp/terms/, title "利用規約"; the page shows no version or date of its own). Quotes are verbatim from the
+    rendered page; English is our working translation, checked by a Japanese reader. It says
+    "本サイトの著作権は、特記されていない限りデジタル庁に帰属し、権利表記の記載がない限り「公共データ利用規約（第1.0版）」（PDL1.0）が適用されています"
+    (copyright in the site belongs to the Digital Agency unless stated otherwise, and PDL1.0 applies unless a rights notice
+    says otherwise). Its site-specific section (1.1) says
+    "コンテンツを利用する際は出典を記載してください"
+    (state the source when using the content), with examples such as one naming "e-Govポータル" and https://www.e-gov.go.jp;
+    content that is edited or processed must say so separately, and must not be published or used
+    "あたかも国（又は府省等）が作成したかのような態様で"
+    (as if made by the State or a ministry). Section 1.4 excludes logos and content that states another rule with
+    reasons, which it says are listed in an annex (別紙) to the terms; no annex is shown on the page. PDL1.0
+    (digital.go.jp/resources/open_data/public_data_license_v1.0, read the same day) lets anyone
+    "複製、公衆送信、翻訳・変形等の翻案等、自由に利用できます"
+    and says "商用利用も可能です" (copy, transmit, translate, adapt and otherwise use freely; commercial use allowed). Its
+    1.7 says it was made on 令和6年7月5日 (5 July 2024), that content already used under the earlier Government Standard
+    Terms (政府標準利用規約) stays under those terms, and that it is compatible with CC BY 4.0 and users may use the content
+    under CC BY. Its 1.1 says that where a site gives its own attribution example, users should follow that one instead of the generic one. The corpus
+    attribution (corpus/MANIFEST.json, NOTICE) is
+    "出典：e-Gov法令検索（https://laws.e-gov.go.jp/）、PDL1.0（...）"
+    with the date of use. The connector (egov, src/lexcore/ingest/sources/egov.py) reads API v2 JSON
+    (/api/2/law_data/<law id>, one article per document, asof= for a past version); no key; robots.txt is the HTML shell
+    (no rules). If e-Gov text differs from the Official Gazette (官報), the Gazette prevails. FSA guidelines and discussion
+    papers: fsa.go.jp terms (government standard terms) - likely reusable with attribution; confirm.
 official_english:
   available: "partial"
   authoritative: false

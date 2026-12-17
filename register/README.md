@@ -44,7 +44,7 @@ domain counts add up to more than the total.
 | Canada | `ca` | 2 | 1 | 3 | 3 | 1 | 1 | 1 | 2 | 2 | 2 | 11 | 10 / 0 / 1 | yes |
 | France | `fr` | 2 | 3 | 1 | 2 | 1 | 3 | 2 | 4 | 1 | 2 | 8 | 0 / 3 / 5 | yes |
 | Germany | `de` | 2 | 3 | 4 | 5 | 1 | 2 | 3 | 2 | 1 | 2 | 11 | 7 / 3 / 1 | yes |
-| Hong Kong SAR, China | `hk` | 2 | 1 | 3 | 2 | 1 | 4 | 3 | 4 | 2 | 3 | 11 | 6 / 2 / 3 | yes |
+| Hong Kong SAR, China | `hk` | 2 | 1 | 3 | 2 | 1 | 4 | 3 | 4 | 2 | 3 | 11 | 10 / 1 / 0 | yes |
 | Japan | `jp` | 2 | 3 | 3 | 1 | 1 | 7 | 3 | 4 | 2 | 1 | 13 | 11 / 1 / 1 | yes |
 | South Korea | `kr` | 2 | 3 | 4 | 2 | 3 | 4 | 2 | 2 | 1 | 1 | 12 | 12 / 0 / 0 | yes |
 | African Union | `au-union` | 3 | 1 | - | 1 | 2 | - | 1 | - | - | - | 5 | 3 / 2 / 0 | unclear |

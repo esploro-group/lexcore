@@ -126,46 +126,46 @@ instruments:
     issuer: HKMA
     type: guidance
     binding: false
-    url: "https://www.hkma.gov.hk/eng/"
+    url: "https://brdr.hkma.gov.hk/eng/doc-ldg/spm/current/SA-2"
     as_at: "2026-12"
     machine_readable: false
     formalisation_value: medium
-    verified: unverified
-    notes: "Direct BRDR URL to pin."
+    verified: opened
+    notes: "Opened 2026-12-18 on HKMA BRDR. SA-2 Outsourcing V.1, 28 December 2001, non-statutory guideline to all authorized institutions. Board and management retain ultimate accountability for outsourced activity."
   - id: hk-hkma-genai
     title: "HKMA circular - Consumer Protection in respect of Use of Generative Artificial Intelligence (2024) and BDAI guiding principles (2019)"
     domain: [ai, consumer]
     issuer: HKMA
     type: circular
     binding: false
-    url: "https://brdr.hkma.gov.hk/"
+    url: "https://brdr.hkma.gov.hk/chi/doc-ldg/docId/getPdf/20241107-1-EN/20241107-1-EN.pdf"
     as_at: "2026-12"
     machine_readable: false
     formalisation_value: low
-    verified: unverified
-    notes: "Reported date around August 2024 - not confirmed. Governance, fairness, transparency, human-in-the-loop. Relevant to AI-agents book."
+    verified: opened
+    notes: "Opened 2026-12-18. HKMA circular dated 19 August 2024, Our Ref B1/15C and B9/67C, to all authorized institutions. Extends 2019 BDAI guiding principles to customer-facing GenAI: governance and accountability, fairness, transparency and disclosure, data privacy and protection, human-in-the-loop early deployment. Annex 1 is the 5 November 2019 BDAI principles."
   - id: hk-sfc-code-of-conduct
     title: "SFC Code of Conduct for Persons Licensed by or Registered with the SFC"
     domain: [consumer, securities, crypto]
     issuer: SFC
     type: guidance
     binding: false
-    url: "https://www.sfc.hk/en/Rules-and-standards/Codes-and-guidelines/Codes"
+    url: "https://www.sfc.hk/-/media/EN/assets/components/codes/files-current/web/codes/code-of-conduct-for-persons-licensed-by-or-registered-with-the-securities-and-futures-commission/Code_of_conduct-Dec-2025_Eng-Final-with-Bookmark_Jan-2026.pdf?rev=8768a10c17c44385ab1ad8c0a29d2844"
     as_at: "2026-12"
     machine_readable: false
     formalisation_value: medium
-    verified: seen
-    notes: "Suitability, complex products, virtual asset distribution requirements. Listing page opened; direct code PDF to pin."
+    verified: opened
+    notes: "Opened 2026-12-18 from SFC Codes page, latest version dated 2 January 2026, thirty-three edition January 2026. Suitability paragraph 5.2, complex products 5.5, senior management responsibility GP9 and paragraph 14.1."
   - id: hk-sfc-mic
     title: "SFC Manager-In-Charge regime (circular of December 2016)"
     domain: [accountability]
     issuer: SFC
     type: circular
     binding: false
-    url: "https://www.sfc.hk/en/"
+    url: "https://apps.sfc.hk/edistributionWeb/api/circular/openFile?lang=EN&refNo=16EC68"
     as_at: "2026-12"
     machine_readable: false
     formalisation_value: medium
-    verified: unverified
-    notes: "Eight core functions with designated managers-in-charge. HKMA has a parallel Management Accountability expectation for registered institutions. Direct URL to pin."
+    verified: opened
+    notes: "Opened 2026-12-18. SFC circular 16 December 2016, ref 16EC68, Circular to Licensed Corporations Regarding Measures for Augmenting the Accountability of Senior Management. Eight core functions, each with a Manager-In-Charge. HKMA has a parallel Management Accountability expectation for registered institutions."
 priority: 2

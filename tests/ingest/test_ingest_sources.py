@@ -149,6 +149,38 @@ def test_uk_exclusion_items_inherit_exemption(fpo):
     assert markers(item, "exemption")
 
 
+# The s21 response of 2026-12-18 12:41Z (#95): metadata and a <?largeData?> note, no text. The
+# copy keeps 2 of its 38 unapplied effects, with their effect IDs replaced (the served
+# key-<32 hex> form trips secret scanning); everything else is as served.
+S21_LARGEDATA = RAW / "legislation-ukpga-2000-8-section-21-largedata.xml"
+
+
+def test_uk_largedata_placeholder_is_a_fetch_error_not_a_parse_error():
+    with pytest.raises(legislation_uk.TextWithheld) as exc:
+        legislation_uk.parse_xml(S21_LARGEDATA.read_bytes(), "ukpga/2000/8/section/21", "x")
+    assert isinstance(exc.value, legislation_uk.FetchError)
+    assert "metadata only for ukpga/2000/8/section/21" in str(exc.value)
+    assert "the data can not be returned due its size" in str(exc.value)
+
+
+def test_uk_largedata_placeholder_in_a_drift_check():
+    from types import SimpleNamespace
+
+    from lexcore import drift
+    from lexcore.ingest.manifest import load_manifest
+
+    corpus = Path(__file__).resolve().parents[2] / "corpus"
+    (entry,) = [d for d in load_manifest(corpus)["docs"] if d["doc"] == "ukpga/2000/8/section/21"]
+
+    class Placeholder:
+        def get(self, url, accept=None, headers=None):
+            return SimpleNamespace(content=S21_LARGEDATA.read_bytes(), retrieved_at="x")
+
+    r = drift.check_doc(corpus, entry, Placeholder())
+    assert r.status == "error"
+    assert r.reason.startswith("fetch failed: legislation.gov.uk sent metadata only")
+
+
 # -- EUR-Lex ---------------------------------------------------------------------------------
 
 

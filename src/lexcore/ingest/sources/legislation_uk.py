@@ -23,6 +23,7 @@ from datetime import date
 from lxml import etree
 
 from ..core import DocMeta, Draft, Resolver, finalize
+from ..http import FetchError
 from ..markers import RefHit
 
 LICENCE = "OGL-3.0"
@@ -505,6 +506,18 @@ class UkResolver(Resolver):
 # -- entry points --------------------------------------------------------------------------
 
 
+class TextWithheld(FetchError):
+    """legislation.gov.uk sent only the metadata, with a ``<?largeData?>`` note in place of text."""
+
+
+def _withheld(tree) -> str:
+    """The site's ``largeData`` message, or "" when the response is not such a placeholder."""
+    for pi in tree.iter(etree.ProcessingInstruction):
+        if pi.target == "largeData":
+            return " ".join((pi.get("message") or "no reason given").split())
+    return ""
+
+
 def _as_of_from(tree) -> str:
     for el in tree.iter("{http://purl.org/dc/terms/}valid"):
         if el.text:
@@ -526,6 +539,15 @@ def parse_xml(
         if local(body.tag) in ("Primary", "Secondary", "EURetained"):
             b.walk(body, [])
     if not b.drafts:
+        why = _withheld(tree)
+        if why:
+            # Seen for ukpga/2000/8/section/21 on 2026-12-18 (#95): a 200 response whose body is
+            # metadata plus <?largeData message="the data can not be returned due its size"?>.
+            # The same URL served the full text again later that day.
+            raise TextWithheld(
+                f"legislation.gov.uk sent metadata only for {doc}, not the text ({why!r}); "
+                "download it again later"
+            )
         raise LookupError(f"no provisions found in {doc}")
     meta = DocMeta(
         source="legislation-uk",

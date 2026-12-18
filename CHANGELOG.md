@@ -13,6 +13,9 @@ Lake package, the Python package and the agent plugin. Release tags are `v0.x.y`
 - `lexcore check-imports`; API docs built with doc-gen4 in `docbuild/`.
 - The fetcher streams each response and stops past a size limit (1 GiB by default, after gzip
   is decoded; `LEXCORE_INGEST_MAX_BYTES` or `Fetcher(max_bytes=...)`) (#92).
+- legislation.gov.uk: a response with only the metadata and a `<?largeData?>` note, as served for
+  FSMA 2000 s21 on 2026-12-18, raises `TextWithheld` (a `FetchError` that quotes the site's note)
+  instead of `LookupError: no provisions found` (#95).
 
 ## 0.1.0
 

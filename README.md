@@ -333,7 +333,8 @@ Every manifest document carries two dates. `as_of` is the version date of the te
   cite them. A source that refuses the check (HTTP 403 or 429, a bot challenge, robots.txt) is
   not counted as drift. It goes into one `source-check` issue, to be checked by hand. The job uses
   only the workflow's `GITHUB_TOKEN`, with `issues: write`. It is rate-limited, retries with
-  back-off, and respects robots.txt.
+  back-off, and respects robots.txt. It stops reading any response whose body passes 1 GiB,
+  counted after gzip is decoded; set `LEXCORE_INGEST_MAX_BYTES` to change the limit.
 - **Nothing is re-pinned automatically.** To re-pin, re-ingest the document
   (`python -m lexcore.ingest <source> <doc>`) in a pull request. Review the diff, update every
   formalisation and observation that cites a changed provision (the build fails until you do),

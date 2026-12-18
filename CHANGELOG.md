@@ -11,6 +11,8 @@ Lake package, the Python package and the agent plugin. Release tags are `v0.x.y`
 - Corpus and formalisations for more jurisdictions (see the README and `register/`).
 - `lexcore mcp`, a read-only MCP server, and a plugin for Claude Code and Codex.
 - `lexcore check-imports`; API docs built with doc-gen4 in `docbuild/`.
+- The fetcher streams each response and stops past a size limit (1 GiB by default, after gzip
+  is decoded; `LEXCORE_INGEST_MAX_BYTES` or `Fetcher(max_bytes=...)`) (#92).
 
 ## 0.1.0
 

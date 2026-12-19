@@ -56,11 +56,13 @@ instruments:
     type: statute
     binding: true
     url: "https://laws.e-gov.go.jp/law/323AC0000000025"
+    english_url: "https://www.japaneselawtranslation.go.jp/en/laws/view/5278"
+    english_authoritative: false
     as_at: "2026-12"
     machine_readable: true
     formalisation_value: high
     verified: opened
-    notes: "Disclosure, private placement exemptions, advertising rules (Art. 37), conduct. A 2026 amending Act (promulgated July 2026) moves crypto-asset regulation from the PSA into the FIEA, in force within one year; e-Gov shows a revision effective 2026-11-30. Re-pin when crypto provisions commence. Pinned 2026-12-16 (version in force from 2026-11-30, revision 323AC0000000025_20261130_505AC0000000079): Art. 29 (registration) and Art. 33-2 (registration of financial institutions), corpus/egov/, formalised in Lexcore/JP/FIEA/Art29.lean. Japanese Law Translation pages could not be opened by script (the site redirects direct links to its home page), so no english_url yet (#21)."
+    notes: "Disclosure, private placement exemptions, advertising rules (Art. 37), conduct. A 2026 amending Act (promulgated July 2026) moves crypto-asset regulation from the PSA into the FIEA, in force within one year; e-Gov shows a revision effective 2026-11-30. Re-pin when crypto provisions commence. Pinned 2026-12-16 (version in force from 2026-11-30, revision 323AC0000000025_20261130_505AC0000000079): Art. 29 (registration) and Art. 33-2 (registration of financial institutions), corpus/egov/, formalised in Lexcore/JP/FIEA/Art29.lean. JLT tentative English translation (checked 2026-12-19) reflects Amendment of Act No. 32 of 2024 (translated 2025-07-10), so it predates the 2026 crypto-asset amendments."
   - id: jp-fib-order
     title: "金融商品取引業等に関する内閣府令 Cabinet Office Order on Financial Instruments Business, etc. (Cabinet Office Order No. 52 of 2007)"
     domain: [consumer, securities, outsourcing]
@@ -92,11 +94,13 @@ instruments:
     type: statute
     binding: true
     url: "https://laws.e-gov.go.jp/law/421AC0000000059"
+    english_url: "https://www.japaneselawtranslation.go.jp/en/laws/view/4477"
+    english_authoritative: false
     as_at: "2026-12"
     machine_readable: true
     formalisation_value: high
     verified: opened
-    notes: "Crypto-asset exchange service providers and electronic payment instruments (stablecoins). Crypto-asset provisions to move to FIEA under the 2026 amendment; stablecoins remain here."
+    notes: "Crypto-asset exchange service providers and electronic payment instruments (stablecoins). Crypto-asset provisions to move to FIEA under the 2026 amendment; stablecoins remain here. JLT English translation (checked 2026-12-19) reflects Amendment of Act No. 61 of 2022 (translated 2023-05-12)."
   - id: jp-crypto-order
     title: "暗号資産交換業者に関する内閣府令 Cabinet Office Order on Crypto-Asset Exchange Service Providers (Cabinet Office Order No. 7 of 2017)"
     domain: [crypto, consumer]
@@ -128,11 +132,13 @@ instruments:
     type: statute
     binding: true
     url: "https://laws.e-gov.go.jp/law/415AC0000000057"
+    english_url: "https://www.japaneselawtranslation.go.jp/en/laws/view/4241"
+    english_authoritative: false
     as_at: "2026-12"
     machine_readable: true
     formalisation_value: medium
     verified: opened
-    notes: "No explicit automated-decision right. Triennial review amendments under discussion; e-Gov shows revision effective 2026-11-02."
+    notes: "No explicit automated-decision right. Triennial review amendments under discussion; e-Gov shows revision effective 2026-11-02. JLT English translation (checked 2026-12-19, marked partly unenforced) reflects Amendment of Act No. 37 of 2021 (translated 2021-11-05)."
   - id: jp-criminal-proceeds
     title: "犯罪による収益の移転防止に関する法律 Act on Prevention of Transfer of Criminal Proceeds (Act No. 22 of 2007)"
     domain: [aml, crypto]
@@ -144,7 +150,7 @@ instruments:
     machine_readable: true
     formalisation_value: high
     verified: opened
-    notes: "Customer verification, suspicious transaction reports, crypto travel rule. Enumerated verification methods - high formalisation value."
+    notes: "Customer verification, suspicious transaction reports, crypto travel rule. Enumerated verification methods - high formalisation value. No English translation exists on Japanese Law Translation (checked 2026-12-19; https://www.japaneselawtranslation.go.jp/en/laws/view/1659 is an untranslated stub pointing back to e-Gov)."
   - id: jp-fin-services-act
     title: "金融サービスの提供及び利用環境の整備等に関する法律 Act on the Provision of Financial Services and Improvement of the Usage Environment (Act No. 101 of 2000)"
     domain: [consumer]

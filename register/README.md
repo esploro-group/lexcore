@@ -20,8 +20,8 @@ African Union). The register was compiled on 2026-12-16. Every instrument carrie
 | `priority` | The roadmap tier: 1, 2 or 3 (see the roadmap below). |
 
 Some files add fields: `eu_member` and `eu_layer` (France, Germany, Italy), `au_member` (South Africa),
-`record_only` (Russia), `regional_organisation` and `no_financial_regulator` (African Union), and `note` inside
-`official_english`.
+`record_only` (Russia), `regional_organisation` and `no_financial_regulator` (African Union), `note` inside
+`official_english`, and `english_url` and `english_authoritative` on individual instruments (Japan).
 
 Domain keys: `ai` = AI and model risk; `outsourcing` = outsourcing and third-party/ICT risk; `resilience` =
 operational resilience and incident reporting; `data` = data protection and automated decisions; `consumer` =

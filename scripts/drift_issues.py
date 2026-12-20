@@ -96,6 +96,33 @@ def upsert(repo: str, label: str, marker: str, title: str, body: str, dry: bool)
     return f"opened {url}: {title}"
 
 
+def close_resolved(repo: str, results: list[drift.DocDrift], run_url: str, dry: bool) -> list[str]:
+    unchanged = {drift.issue_marker(r): r for r in results if r.status == "unchanged"}
+    if not unchanged:
+        return []
+    if dry:
+        return [
+            f"would comment on and close the source-drift issue for {r.path} "
+            "(document unchanged again)"
+            for r in unchanged.values()
+        ]
+    actions = []
+    for issue in open_issues(repo, DRIFT_LABEL[0]):
+        body = issue.get("body") or ""
+        match = next((r for marker, r in unchanged.items() if marker in body), None)
+        if not match:
+            continue
+        run = f" ({run_url})" if run_url else ""
+        comment = (
+            f"The latest check{run} found this document identical to its pinned hash "
+            "again; closing."
+        )
+        gh("issue", "comment", str(issue["number"]), "-R", repo, "--body", comment)
+        gh("issue", "close", str(issue["number"]), "-R", repo)
+        actions.append(f"closed #{issue['number']}: {match.path} unchanged again")
+    return actions
+
+
 def check_by_hand_body(docs: list[drift.DocDrift], run_url: str) -> str:
     w = [
         CHECK_MARKER,
@@ -153,6 +180,7 @@ def main(argv: list[str] | None = None) -> int:
             )
             if a.dry_run:
                 print(body)
+    actions += close_resolved(a.repo, results, a.run_url, a.dry_run)
     by_hand = [r for r in results if r.status in ("check_by_hand", "error")]
     if by_hand:
         if not a.dry_run:

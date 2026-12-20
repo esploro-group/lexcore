@@ -50,3 +50,46 @@ def test_upsert_updates_the_existing_issue(monkeypatch):
     msg = drift_issues.upsert("o/r", "source-drift", "<!-- m -->", "T", "B", dry=False)
     assert msg.startswith("updated #7")
     assert not any(c[:2] == ("issue", "create") for c in calls)
+
+
+def _issue_for(doc, number=7):
+    marker = drift.issue_marker(doc)
+    return {"number": number, "title": "t", "body": f"x {marker} y"}
+
+
+def test_close_resolved_closes_unchanged_only(monkeypatch):
+    unchanged = drift.DocDrift("a/b.jsonl", "a", "b", "unchanged")
+    not_checked = drift.DocDrift("c/d.jsonl", "c", "d", "error", "fetch failed")
+    still = drift.DocDrift("e/f.jsonl", "e", "f", "drift")
+    calls = []
+
+    def fake_gh(*args, input=None):
+        calls.append(args)
+        if args[:2] == ("issue", "list"):
+            return json.dumps(
+                [_issue_for(unchanged, 7), _issue_for(not_checked, 8), _issue_for(still, 9)]
+            )
+        return ""
+
+    monkeypatch.setattr(drift_issues, "gh", fake_gh)
+    actions = drift_issues.close_resolved(
+        "o/r", [unchanged, not_checked, still], "https://example.com/run/1", dry=False
+    )
+    assert actions == ["closed #7: a/b.jsonl unchanged again"]
+    assert ("issue", "comment", "7", "-R", "o/r", "--body", calls[1][-1]) in calls
+    assert "identical to its pinned hash" in calls[1][-1]
+    assert "https://example.com/run/1" in calls[1][-1]
+    assert ("issue", "close", "7", "-R", "o/r") in calls
+    assert not any("8" in c or "9" in c for c in calls[1:])
+
+
+def test_close_resolved_dry_run_prints_without_gh(monkeypatch):
+    unchanged = drift.DocDrift("a/b.jsonl", "a", "b", "unchanged")
+
+    def no_gh(*a, **k):
+        raise AssertionError("dry run must not call gh")
+
+    monkeypatch.setattr(drift_issues, "gh", no_gh)
+    actions = drift_issues.close_resolved("o/r", [unchanged], "", dry=True)
+    assert actions and "would comment on and close" in actions[0]
+    assert "a/b.jsonl" in actions[0]

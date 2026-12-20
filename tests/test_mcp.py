@@ -1,6 +1,7 @@
 import io
 import json
 
+from lexcore import registry
 from lexcore.lookup import Lookup
 from lexcore.mcp import TOOLS, Server
 
@@ -110,3 +111,62 @@ def test_jurisdiction_is_inferred_from_the_register_for_new_sources():
     for url, code in cases.items():
         assert lk.jurisdiction_of_source("not-in-the-table", url) == code, url
     assert lk.jurisdiction_of_source("not-in-the-table", "https://example.org/x") is None
+
+
+def test_resources_list_read_and_unknown_uri():
+    init = {"jsonrpc": "2.0", "id": 1, "method": "initialize"}
+    init["params"] = {"protocolVersion": "2025-06-18", "capabilities": {}}
+    r = rpc(
+        init,
+        {"jsonrpc": "2.0", "id": 2, "method": "resources/list"},
+        {
+            "jsonrpc": "2.0",
+            "id": 3,
+            "method": "resources/read",
+            "params": {"uri": "lexcore://docs/FORMALISATION.md"},
+        },
+        {
+            "jsonrpc": "2.0",
+            "id": 4,
+            "method": "resources/read",
+            "params": {"uri": "lexcore://docs/SEMANTICS.md"},
+        },
+        {
+            "jsonrpc": "2.0",
+            "id": 5,
+            "method": "resources/read",
+            "params": {"uri": "lexcore://observations/Lexcore.UK.FSMA.S21"},
+        },
+        {
+            "jsonrpc": "2.0",
+            "id": 6,
+            "method": "resources/read",
+            "params": {"uri": "lexcore://docs/DOES_NOT_EXIST.md"},
+        },
+        {
+            "jsonrpc": "2.0",
+            "id": 7,
+            "method": "resources/read",
+            "params": {"uri": "lexcore://observations/Lexcore.NoSuchModule"},
+        },
+    )
+    assert "resources" in r[0]["result"]["capabilities"]
+    uris = {item["uri"] for item in r[1]["result"]["resources"]}
+    assert "lexcore://docs/FORMALISATION.md" in uris
+    assert "lexcore://docs/SEMANTICS.md" in uris
+    assert "lexcore://observations/Lexcore.UK.FSMA.S21" in uris
+
+    form = r[2]["result"]["contents"][0]
+    assert form["mimeType"] == "text/markdown"
+    assert form["text"] == (CORPUS.parent / "FORMALISATION.md").read_text(encoding="utf-8")
+
+    sem = r[3]["result"]["contents"][0]
+    assert sem["mimeType"] == "text/markdown"
+    assert sem["text"] == (CORPUS.parent / "SEMANTICS.md").read_text(encoding="utf-8")
+
+    obs = r[4]["result"]["contents"][0]
+    assert obs["mimeType"] == "text/plain"
+    assert obs["text"] == registry.render_observations(CORPUS.parent, "Lexcore.UK.FSMA.S21")
+
+    assert r[5]["error"]["code"] == -32002
+    assert r[6]["error"]["code"] == -32002

@@ -17,7 +17,7 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import Any, TextIO
 
-from . import __version__
+from . import __version__, registry
 from .lookup import Lookup
 
 PROTOCOL_VERSIONS = ("2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05")
@@ -121,6 +121,27 @@ for _t in TOOLS:
         "openWorldHint": False,
     }
 
+_OBS_URI_PREFIX = "lexcore://observations/"
+
+DOC_RESOURCES: tuple[dict[str, str], ...] = (
+    {
+        "uri": "lexcore://docs/FORMALISATION.md",
+        "name": "FORMALISATION.md",
+        "description": (
+            "How lexcore formalises legal provisions in Lean 4 and records observations."
+        ),
+        "mimeType": "text/markdown",
+        "filename": "FORMALISATION.md",
+    },
+    {
+        "uri": "lexcore://docs/SEMANTICS.md",
+        "name": "SEMANTICS.md",
+        "description": "Corpus layout, pinning semantics, and core lexcore design.",
+        "mimeType": "text/markdown",
+        "filename": "SEMANTICS.md",
+    },
+)
+
 
 class ToolError(Exception):
     pass
@@ -192,6 +213,46 @@ class Server:
     def tool_drift_status(self, days: int = 30) -> dict:
         return self.lookup.drift_status(days)
 
+    # -- resources --------------------------------------------------------------------------
+
+    def list_resources(self) -> list[dict[str, str]]:
+        items = [
+            {k: v for k, v in doc.items() if k != "filename"}
+            for doc in DOC_RESOURCES
+            if (self.corpus.parent / doc["filename"]).is_file()
+        ]
+        for m in self.lookup.modules():
+            mod = m["module"]
+            items.append(
+                {
+                    "uri": f"{_OBS_URI_PREFIX}{mod}",
+                    "name": f"Observations: {mod}",
+                    "description": f"Recorded interpretive observations for {mod}.",
+                    "mimeType": "text/plain",
+                }
+            )
+        return items
+
+    def read_resource(self, uri: str) -> dict[str, str]:
+        for doc in DOC_RESOURCES:
+            if uri == doc["uri"]:
+                path = self.corpus.parent / doc["filename"]
+                if not path.is_file():
+                    raise KeyError(uri)
+                return {
+                    "uri": uri,
+                    "mimeType": doc["mimeType"],
+                    "text": path.read_text(encoding="utf-8"),
+                }
+        if uri.startswith(_OBS_URI_PREFIX):
+            module = uri.removeprefix(_OBS_URI_PREFIX)
+            known = {m["module"] for m in self.lookup.modules()}
+            if module not in known:
+                raise KeyError(uri)
+            text = registry.render_observations(self.corpus.parent, module) or "no observations"
+            return {"uri": uri, "mimeType": "text/plain", "text": text}
+        raise KeyError(uri)
+
     # -- JSON-RPC ---------------------------------------------------------------------------
 
     def handle(self, msg: Any) -> dict | None:
@@ -211,7 +272,10 @@ class Server:
                         "protocolVersion": asked
                         if asked in PROTOCOL_VERSIONS
                         else PROTOCOL_VERSIONS[0],
-                        "capabilities": {"tools": {"listChanged": False}},
+                        "capabilities": {
+                            "tools": {"listChanged": False},
+                            "resources": {"subscribe": False, "listChanged": False},
+                        },
                         "serverInfo": {"name": "lexcore", "version": __version__},
                         "instructions": INSTRUCTIONS,
                     },
@@ -220,6 +284,17 @@ class Server:
                 return _result(mid, {})
             if method == "tools/list":
                 return _result(mid, {"tools": TOOLS})
+            if method == "resources/list":
+                return _result(mid, {"resources": self.list_resources()})
+            if method == "resources/read":
+                uri = params.get("uri")
+                if not isinstance(uri, str) or not uri:
+                    return _error(mid, -32602, "missing or invalid 'uri'")
+                try:
+                    item = self.read_resource(uri)
+                except KeyError:
+                    return _error(mid, -32002, f"unknown resource {uri!r}")
+                return _result(mid, {"contents": [item]})
             if method == "tools/call":
                 name, args = params.get("name"), params.get("arguments") or {}
                 try:

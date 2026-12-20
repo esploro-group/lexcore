@@ -45,6 +45,8 @@ packages = ["src/lexcore"]
 "corpus" = "lexcore/_corpus"
 "index/registry.json" = "lexcore/index/registry.json"
 "register" = "lexcore/register"
+"FORMALISATION.md" = "lexcore/FORMALISATION.md"
+"SEMANTICS.md" = "lexcore/SEMANTICS.md"
 
 [tool.ruff]
 line-length = 100

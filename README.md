@@ -289,6 +289,8 @@ p = c.get("legislation-uk:ukpga/2000/8/section/21(3)")
 assert text_sha256(p.text) == p.sha256
 ```
 
+**Used by [shadowdesk](https://github.com/esploro-group/shadowdesk).** `shadowdesk kb pin-lexcore` runs `lexcore show ID --json` and stores the provision id and its `lexcore-sha256` hash as a draft item in the desk's knowledge base, so trade decisions can cite the exact text. It refuses article-level container ids and stores the verbatim text only when lexcore's `store_text` allows it.
+
 ## How to read an observation
 
 An observation sits next to the code it explains. It records one interpretive choice:

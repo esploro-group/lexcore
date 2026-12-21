@@ -377,15 +377,19 @@ security issues privately as described in [SECURITY.md](SECURITY.md).
 Related projects: [carveout](https://github.com/esploro-group/carveout) (fail-closed rule packs
 whose decisions the Lean kernel checks, built on lexcore) and
 [regulog](https://github.com/esploro-group/regulog) (compliance checks inside agent frameworks,
-which can use carveout packs).
+which can use carveout packs). [regllm](https://github.com/esploro-group/regllm) turns regulation
+text into fine-tuning and test data for language models; reading lexcore's pinned corpus as a
+regllm source is planned ([regllm#31](https://github.com/esploro-group/regllm/issues/31)).
 
 ```mermaid
 flowchart LR
     lexcore["lexcore: pinned regulation text and Lean readings"]
     carveout["carveout: fail-closed rule packs, decisions checked by the Lean kernel"]
     regulog["regulog: compliance checks inside agent frameworks"]
+    regllm["regllm: fine-tuning and test data from regulation text"]
     lexcore -->|"semantics and corpus"| carveout
     carveout -->|"rule packs"| regulog
+    lexcore -.->|"pinned corpus (planned)"| regllm
 ```
 
 <!-- contributors:start -->

@@ -378,8 +378,9 @@ Related projects: [carveout](https://github.com/esploro-group/carveout) (fail-cl
 whose decisions the Lean kernel checks, built on lexcore) and
 [regulog](https://github.com/esploro-group/regulog) (compliance checks inside agent frameworks,
 which can use carveout packs). [regllm](https://github.com/esploro-group/regllm) turns regulation
-text into fine-tuning and test data for language models; reading lexcore's pinned corpus as a
-regllm source is planned ([regllm#31](https://github.com/esploro-group/regllm/issues/31)).
+text into fine-tuning and test data for language models; `regllm --source lexcore` reads lexcore's
+pinned corpus and refuses any provision whose text no longer matches its hash
+([regllm#31](https://github.com/esploro-group/regllm/issues/31)).
 
 ```mermaid
 flowchart LR
@@ -389,7 +390,7 @@ flowchart LR
     regllm["regllm: fine-tuning and test data from regulation text"]
     lexcore -->|"semantics and corpus"| carveout
     carveout -->|"rule packs"| regulog
-    lexcore -.->|"pinned corpus (planned)"| regllm
+    lexcore -->|"pinned corpus"| regllm
 ```
 
 <!-- contributors:start -->

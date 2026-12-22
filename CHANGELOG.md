@@ -7,6 +7,11 @@ Lake package, the Python package and the agent plugin. Release tags are `v0.x.y`
 
 ## Unreleased
 
+- Container provisions (an article whose text is in its paragraphs) no longer carry the
+  empty-string hash (#100). They are marked `"container": true` and their `sha256` is derived from
+  their children's ids and hashes (SEMANTICS.md, "Container provisions"), so a pin on one moves when
+  a paragraph changes; `lexcore verify` rejects `sha256("")` on any other row with stored text, and
+  a marker on a container has `"span": null` (it covers the whole container) instead of `[0, 0]`.
 - `lexcore export --jsonl` writes stored provisions as JSON Lines in id order, with `--filter` on
   `doc`, `id` and slash-separated `path` (#112).
 - Lean toolchain `v4.37.0`, read by CI from `lean-toolchain`.

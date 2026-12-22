@@ -204,6 +204,9 @@ def hydrate(provisions: list[dict], export_text: str, doc: str) -> list[dict]:
     out = []
     for p in provisions:
         q = dict(p)
+        if p.get("container"):  # no text of its own; its hash is derived from its children
+            out.append(q)
+            continue
         f = by_id.get(p["id"])
         if f is None or sha256_text(f["text"]) != p["sha256"]:
             stale.append(p["id"])

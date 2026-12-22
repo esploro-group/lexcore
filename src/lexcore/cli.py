@@ -29,7 +29,8 @@ def cmd_verify(a) -> int:
         state = "OK" if rep.ok else f"FAILED ({len(rep.errors)} errors)"
         print(
             f"{state}: {rep.docs} documents, {rep.provisions} provisions "
-            f"({rep.hashed} re-hashed, {rep.withheld} with text withheld under their licence)"
+            f"({rep.hashed} re-hashed, {rep.containers} containers hashed from their children, "
+            f"{rep.withheld} with text withheld under their licence)"
         )
     return 0 if rep.ok else 1
 
@@ -67,12 +68,22 @@ def cmd_show(a) -> int:
     print(f"{out['id']}  [{out['kind']}]  {out['heading'] or ''}")
     print(f"  doc {out['doc']}, as of {out['as_of']}, licence {out['licence']}")
     check = {True: "verified", False: "MISMATCH", None: "text withheld"}[hash_ok]
+    if out["container"] and hash_ok:
+        check = "verified, derived from its children"
     print(f"  sha256 {out['sha256']} ({check})")
     print(f"  source {out['source_url']}")
     print(f"  lean   {out['lean']}")
     print()
-    print(out["text"] if out["store_text"] else "(text not redistributed under its licence)")
+    if out["container"]:
+        print("(container: no text of its own; its text is in its children)")
+        for c in out["children"]:
+            print(f"  child {c}")
+    else:
+        print(out["text"] if out["store_text"] else "(text not redistributed under its licence)")
     for m in out["exception_markers"]:
+        if m["span"] is None and out["container"]:
+            print(f"  marker {m['marker_id']} [{m['kind']}]: covers the whole container")
+            continue
         print(f"  marker {m['marker_id']} [{m['kind']}]: {m['text'] if out['store_text'] else ''}")
     for c in cited:
         print(f"  cited by {c['what']} {c['name']} in {c['module']}")

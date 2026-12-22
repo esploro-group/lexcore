@@ -14,7 +14,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
-from .hashing import text_sha256
+from .hashing import child_ids, container_sha256, text_sha256
 
 MarkerKind = Literal[
     "unless",
@@ -46,6 +46,7 @@ class ExceptionMarker(BaseModel):
 
     marker_id: str
     kind: MarkerKind
+    # None on a container's marker: it covers the whole container (SEMANTICS.md).
     span: tuple[int, int] | None = None
     text: str = ""
     refs: list[str] = Field(default_factory=list)
@@ -70,10 +71,14 @@ class Provision(BaseModel):
     store_text: bool = True
     exception_markers: list[ExceptionMarker] = Field(default_factory=list)
     refs: list[str] = Field(default_factory=list)
+    # True for a row with no text of its own whose text is in its children; its sha256 is then
+    # derived from its children's ids and hashes (SEMANTICS.md, "Container provisions").
+    container: bool = False
 
     def computed_sha256(self) -> str | None:
-        """Hash recomputed from the stored text, or None when the text is not redistributed."""
-        if not self.store_text:
+        """Hash recomputed from the stored text, or None when the text is not redistributed or
+        the row is a container (its hash comes from its children: ``Corpus.computed_sha256``)."""
+        if not self.store_text or self.container:
             return None
         return text_sha256(self.text)
 
@@ -131,7 +136,10 @@ def write_jsonl(path: str | Path, provisions: Iterable[Provision]) -> None:
     p.parent.mkdir(parents=True, exist_ok=True)
     with p.open("w", encoding="utf-8") as fh:
         for prov in provisions:
-            fh.write(json.dumps(prov.model_dump(mode="json"), ensure_ascii=False) + "\n")
+            row = prov.model_dump(mode="json")
+            if not row.get("container"):
+                row.pop("container", None)  # written only on container rows
+            fh.write(json.dumps(row, ensure_ascii=False) + "\n")
 
 
 class Corpus:
@@ -144,6 +152,7 @@ class Corpus:
         self.errors: list[str] = []
         self.duplicates: list[str] = []
         self._origin: dict[str, str] = {}  # provision id -> doc key
+        self._children: dict[str, dict[str, list[str]]] = {}  # doc key -> child index
 
     @classmethod
     def from_provisions(cls, provisions: Iterable[Provision], doc: str = "<memory>") -> Corpus:
@@ -172,6 +181,7 @@ class Corpus:
         return c
 
     def _add(self, doc: str, provisions: Iterable[Provision]) -> None:
+        self._children.pop(doc, None)
         for p in provisions:
             if p.id in self.provisions:
                 self.duplicates.append(p.id)
@@ -191,6 +201,31 @@ class Corpus:
 
     def doc_of(self, provision_id: str) -> str | None:
         return self._origin.get(provision_id)
+
+    def children(self, provision_id: str) -> list[str]:
+        """Ids of a provision's direct children (same document), in document order."""
+        doc = self._origin.get(provision_id)
+        if doc is None:
+            return []
+        if doc not in self._children:
+            rows = [
+                (p.id, p.path) for pid, p in self.provisions.items() if self._origin[pid] == doc
+            ]
+            self._children[doc] = child_ids(rows)
+        return self._children[doc].get(provision_id, [])
+
+    def computed_sha256(self, provision_id: str) -> str | None:
+        """The hash a provision should carry, recomputed: from its text, or for a container from
+        its children (nested containers resolved bottom-up). None if unknown or text withheld."""
+        p = self.provisions.get(provision_id)
+        if p is None:
+            return None
+        if not p.container:
+            return p.computed_sha256()
+        return container_sha256(
+            (c, self.computed_sha256(c) or self.provisions[c].sha256)
+            for c in self.children(provision_id)
+        )
 
 
 def export_lines(root: Path, filters: list[tuple[str, str]]) -> list[bytes]:

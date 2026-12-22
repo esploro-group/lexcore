@@ -180,7 +180,7 @@ lexcore is pre-1.0 and was extracted from carveout in December 2026.
 
 | guarantee | how it is enforced |
 |---|---|
-| Corpus texts are verbatim and unchanged | `lexcore verify` re-hashes every provision (sha256 of the whitespace-normalised UTF-8 text) and every manifest entry (CI) |
+| Corpus texts are verbatim and unchanged | `lexcore verify` re-hashes every provision (sha256 of the whitespace-normalised UTF-8 text; for a container row with no text of its own, a hash derived from its children) and every manifest entry (CI) |
 | Licences are respected | each document records `licence`, `attribution` and `store_text`; text whose licence does not allow redistribution is never committed (`verify` fails if it is) |
 | A formalisation cites only pinned provisions | each module pins its citations with literal hashes, and `decide` proves them equal to the generated corpus; re-pinning the corpus breaks `lake build` until the module is reviewed (CI tests this) |
 | Observations quote the law, not a paraphrase | `lexcore registry --check` checks that every quote appears verbatim in its provision and that every observation hash matches (CI) |

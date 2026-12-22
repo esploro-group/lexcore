@@ -27,7 +27,9 @@ INSTRUCTIONS = (
     "with written observations on every interpretive choice. All tools are read-only lookups. "
     "Quote legal text only from get_provision, always with its id and sha256; never paraphrase "
     "it as a quote or compute a hash yourself. Provisions with store_text=false have their text "
-    "withheld under their licence: cite them by id and hash only. Formalisations are readings of "
+    "withheld under their licence: cite them by id and hash only. A container=true provision has "
+    "no text of its own (its text is in its children); its sha256 is derived from its children's "
+    "ids and hashes. Formalisations are readings of "
     "the text, not legal advice, and have had no legal review unless a module says so."
 )
 

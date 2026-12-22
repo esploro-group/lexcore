@@ -27,9 +27,41 @@ you do.
     {"marker_id": "m1", "kind": "unless", "span": [120, 188], "text": "unless the firm ...",
      "refs": ["ecfr:17-CFR-240.15l-1(b)"]}        // resolved cross-references, if any
   ],
-  "refs": ["..."]                                   // all cross-references found in the text
+  "refs": ["..."],                                  // all cross-references found in the text
+  "container": true                                 // only on container rows (see below); absent otherwise
 }
 ```
+
+### Container provisions
+
+Some rows have no text of their own: an article, regulation or section whose text sits in its
+numbered children (`eurlex:32024R1689:art12`, `legislation-uk:uksi/2005/1529/article/12`). Such a
+row is marked `"container": true`, has `"text": ""`, and has at least one child. A row's
+*children* are the rows of the same document whose nearest ancestor row (the row whose `path` is
+the longest proper prefix of theirs) is that row.
+
+A container's `sha256` is not a text hash. It is derived from its direct children, in document
+order:
+
+```
+sha256( "lexcore-container/1\n" + concat( child.id + " " + child.sha256 + "\n"  for each child ) )
+```
+
+A child that is itself a container contributes its own derived hash, so any change to the text of
+any descendant, and any child added, removed or re-ordered, changes the container's hash. A pin on a
+container therefore moves when its paragraphs change. The `lexcore-container/1` prefix keeps a
+derived hash apart from any text hash. The rule is implemented once, in `lexcore.hashing`
+(`container_sha256`, `derived_hashes`), and is the same whether or not the document's text is
+redistributed (children keep their hashes when their text is withheld).
+
+`sha256("")` (`e3b0c442...b855`) pins nothing. `lexcore verify` rejects it on every row whose text
+is redistributed: a row with no text must be marked as a container, and a container must carry its
+derived hash.
+
+A marker on a container (in practice an `exemption` from the container's heading, such as an
+article of the UK Financial Promotion Order 2005 headed as an exemption) covers the container as a
+whole, that is all of its children. It has `"span": null` and `"text": ""` rather than a
+zero-width span over no text. Its `marker_id` is unchanged, so references to it stay valid.
 
 Marker `kind` is one of: `unless`, `except`, `does_not_apply`, `other_than`, `subject_to`,
 `notwithstanding`, `provided_that`, `save_where`, `exemption`, `cross_ref_exception`
@@ -58,7 +90,7 @@ document a translation renders). See FORMALISATION.md, "Translations".
 (version at source), `checked_at` (last date the pinned text was confirmed identical to the
 source, or `null`), `licence`, `store_text`, `attribution`, `lang`, `authoritative`, the
 provision and marker counts, and `content_digest` (sha256 of the lines `"<id> <sha256>"` in
-file order). Everything except `checked_at` is derived from the file; `lexcore verify` checks
+file order; a container contributes its derived hash). Everything except `checked_at` is derived from the file; `lexcore verify` checks
 it.
 
 ## Rules, exceptions and conditions

@@ -37,7 +37,7 @@
         "reasonable_belief": 0,
         "member_state_option": 0
       },
-      "content_digest": "f27652f8ea644d2fc2988c55e0021cc86b06b138cdf37ad21d3783f1b57197de"
+      "content_digest": "83b0b4ab036c0814c6654b6bb831d243ae095f5c3cb4b01f36f974d5fe169e8f"
     },
     {
       "path": "ecfr/17-CFR-230.500.jsonl",
@@ -147,7 +147,7 @@
         "reasonable_belief": 0,
         "member_state_option": 0
       },
-      "content_digest": "9e657180f262c936502d3fe549f1dd40866c37766a13e0fbb31f7fe5cf1a22eb"
+      "content_digest": "4695d69391bc778461f9649adbd8842e61481f5d5da3402725a9924153cefc19"
     },
     {
       "path": "ecfr/17-CFR-230.503.jsonl",
@@ -184,7 +184,7 @@
         "reasonable_belief": 0,
         "member_state_option": 0
       },
-      "content_digest": "10788775f17509ca93524066ca0604f2ce0f874005f3abf3075fd10e297941fa"
+      "content_digest": "a8268cebc5f87cb96e954ea1450bd0736a3f11fe81f5afa4d9a0935adaa4b230"
     },
     {
       "path": "ecfr/17-CFR-230.504.jsonl",
@@ -221,7 +221,7 @@
         "reasonable_belief": 0,
         "member_state_option": 0
       },
-      "content_digest": "45a70e8dd4b12f7e8ef8c0ebfa0ebdf814559f02b85bdec9ee91900e0b3f5ed8"
+      "content_digest": "d7e91e52013ee99385906c75080db9935694da322f407ab3028ded5d0dad63e7"
     },
     {
       "path": "ecfr/17-CFR-230.506.jsonl",
@@ -258,7 +258,7 @@
         "reasonable_belief": 4,
         "member_state_option": 0
       },
-      "content_digest": "5bd26559ed14c1228f9c6a569611ebe1b34b1ead4cf464e7fb256cfcd6faee2c"
+      "content_digest": "e683213cfdc8ec9831c7b5615cc953947c75e64758137afb2cd7a7fc68842805"
     },
     {
       "path": "ecfr/17-CFR-230.507.jsonl",
@@ -294,7 +294,7 @@
         "reasonable_belief": 0,
         "member_state_option": 0
       },
-      "content_digest": "47142afe0d755570886a591afb03a6bf1f0ed742119b0355337f0010903c2d70"
+      "content_digest": "7fe13637a2c0bb6377e961fa28b4f892d732412760cc6a74817a2a3343860eed"
     },
     {
       "path": "ecfr/17-CFR-230.508.jsonl",
@@ -330,7 +330,7 @@
         "reasonable_belief": 0,
         "member_state_option": 0
       },
-      "content_digest": "9bfb5e8ca728e5ba6ce37339bb98757cb180444319fd84f685ff560daca21aa2"
+      "content_digest": "0af3777b56e9313e006c31f5c5e92c64e4fefa7a1829e713d3a4c03cdf9a625f"
     },
     {
       "path": "ecfr/17-CFR-230.901.jsonl",
@@ -402,7 +402,7 @@
         "reasonable_belief": 1,
         "member_state_option": 0
       },
-      "content_digest": "88ac5dbd68928d2c648bd5f084e5b2249318987226b8349904c7138ab53ff50a"
+      "content_digest": "8b4e42656233467cd7e79556cdbb5a5e158cb5ab8fa6d4ebda4f5fba2b7c5122"
     },
     {
       "path": "ecfr/17-CFR-230.903.jsonl",
@@ -439,7 +439,7 @@
         "reasonable_belief": 1,
         "member_state_option": 0
       },
-      "content_digest": "1622cfb3067da9253279074cff70f546e5bc182dfb07e4c2177533734f352d7f"
+      "content_digest": "5c25031afddbabba3822e8abcbe088087fa17e20f52ef7022b2dfdd0331678ef"
     },
     {
       "path": "ecfr/17-CFR-230.904.jsonl",
@@ -475,7 +475,7 @@
         "reasonable_belief": 0,
         "member_state_option": 0
       },
-      "content_digest": "bd3f1c4ccb5851f5120b6463bf4ac397c8e69d817ffec1ceeda36e6702477203"
+      "content_digest": "028e8fb2177c5031f43c55c17b594d1cb65e9b45b6716211c2d65a3d844201e5"
     },
     {
       "path": "ecfr/17-CFR-230.905.jsonl",
@@ -548,7 +548,7 @@
         "reasonable_belief": 0,
         "member_state_option": 0
       },
-      "content_digest": "01d9e423dbe452b321cfb9394cfcb9fe3ae7087a496c9dbca839941c71b55d5e"
+      "content_digest": "1f340e7d123cbf5616b854beb9dc63c1e01d6e92cd33ce9549e10d7d5d241d16"
     },
     {
       "path": "ecfr/17-CFR-240.15l-1.jsonl",
@@ -585,7 +585,7 @@
         "reasonable_belief": 0,
         "member_state_option": 0
       },
-      "content_digest": "bca3ecc04e661de71491db85a9b79140191e0677befee0b7a50373526e495cc6"
+      "content_digest": "3e5b0cb64c2a5a280ffd39daef9fbd96c581b2db50c0a98670b36a40bf06147d"
     },
     {
       "path": "ecfr/17-CFR-240.17a-14.jsonl",
@@ -622,7 +622,7 @@
         "reasonable_belief": 0,
         "member_state_option": 0
       },
-      "content_digest": "14639f17dc8fadc85a15d1814cb89266646c16f4342d8c57db15c12cabb206db"
+      "content_digest": "0d8e1b63e0879cb50c5d17863b8ecf7a2bbfe7732a55115218f98655a8024742"
     },
     {
       "path": "ecfr/17-CFR-275.204-5.jsonl",
@@ -659,7 +659,7 @@
         "reasonable_belief": 0,
         "member_state_option": 0
       },
-      "content_digest": "5ef6ee5dcd4019bd3aa71af1945cd5a94b1fe7d60a516cdf8bae474d812df129"
+      "content_digest": "be7f1ea7edb16fbefca41368f0d0a3689140bf44f5d9cf507b873ca976587079"
     },
     {
       "path": "ecfr/17-CFR-275.206-4-1.jsonl",
@@ -696,7 +696,7 @@
         "reasonable_belief": 3,
         "member_state_option": 0
       },
-      "content_digest": "4d3718b8ee2aaaf4019b235438d3aee21522fe22024cc4a884e30f9073d2255c"
+      "content_digest": "3dfa9b8277f2b745113875b1ba46e17db0e7b20fe1d5c4f555064dee7a62287e"
     },
     {
       "path": "egov/323AC0000000025-article-29.jsonl",
@@ -732,7 +732,7 @@
         "reasonable_belief": 0,
         "member_state_option": 0
       },
-      "content_digest": "933fb9b457a0a4cc31ca7ea48e1560d2eaaaace4810e1ff36ec845b64ca4af6a"
+      "content_digest": "6fe609461f894363bbcf16df46467d31567fadf707c8022dad6516e9c7c3d5f4"
     },
     {
       "path": "egov/323AC0000000025-article-33-2.jsonl",
@@ -768,7 +768,7 @@
         "reasonable_belief": 0,
         "member_state_option": 0
       },
-      "content_digest": "1b1ab4ec84c697a2cdf4098da611e8c73a2ea7cf5a392db2378071b414e92bf3"
+      "content_digest": "917a259aad3aadf4680ccb20ca1c87df9705abb8919d3b6af6963aa41ee11093"
     },
     {
       "path": "eurlex/32022R2554.jsonl",
@@ -806,7 +806,7 @@
         "reasonable_belief": 0,
         "member_state_option": 1
       },
-      "content_digest": "7ebfe4f1b9a9337c0a9c65827bff896d16d37e62560af9676d7763f581bf2372"
+      "content_digest": "2b9c361e84ec10e3371b03fe802be3e7a0de72f3515f8d4ec2909a7af0e136f4"
     },
     {
       "path": "eurlex/32023R1113.jsonl",
@@ -844,7 +844,7 @@
         "reasonable_belief": 0,
         "member_state_option": 2
       },
-      "content_digest": "45a5bf996002e0a468e96d544bd8935e5e7e9a414027de8eabdbbc3d20c650b0"
+      "content_digest": "6d379842dce5428b2019be79e28c2f865eb7cf702a931a6ae0d53c59e0a0da25"
     },
     {
       "path": "eurlex/32023R1114.jsonl",
@@ -882,7 +882,7 @@
         "reasonable_belief": 3,
         "member_state_option": 4
       },
-      "content_digest": "39d933312fc62eba882c1d7eaaa1e57d416406831d4998d29d69732c4b861489",
+      "content_digest": "6e82f0f85371ca7144a5e254f715c60c73bf033c8ca6b2715a81c1109c568f4c",
       "as_of_values": [
         "2023-06-09",
         "2024-01-09"
@@ -924,7 +924,7 @@
         "reasonable_belief": 0,
         "member_state_option": 9
       },
-      "content_digest": "ff66016a4549249cd9442d01760733efa3cd8d09cdb7710743b03cd163e7b69c"
+      "content_digest": "c48deccf7851f29a5ceace57e350ee882b765897015a747ca41adb3a581f9588"
     },
     {
       "path": "eurlex/32024R1689.jsonl",
@@ -962,7 +962,7 @@
         "reasonable_belief": 0,
         "member_state_option": 0
       },
-      "content_digest": "4759cabebc0991e36364aeadf7d8459e5b5c528a6e364884ce22901d68e16c34",
+      "content_digest": "c1d94341debaf5b600ee4eb1bf875862ed6b11fdb797eea171c007144e2dbb2d",
       "as_of_values": [
         "2024-07-12",
         "2026-07-27"
@@ -1002,7 +1002,7 @@
         "reasonable_belief": 2,
         "member_state_option": 0
       },
-      "content_digest": "831b114c8b6bfe9ee43f79a977d3f71abbbeba1fd23a133530c1fa8ffee83fcc"
+      "content_digest": "d078dd5baaba6ae416545491541de610fe0bf54c6bc310e450e8b3713141ba10"
     },
     {
       "path": "hkel/zh-Hant-cap571-section-114.jsonl",
@@ -1038,7 +1038,7 @@
         "reasonable_belief": 0,
         "member_state_option": 0
       },
-      "content_digest": "4843bb90826e1dd0fc6f1e07735e776e15ee93ddd1bee913c4d611bfd67a7ec6"
+      "content_digest": "c8aad66da5e2368102e84814a7bbf8d097d4c886cee2174f8c26cde5314c0c8f"
     },
     {
       "path": "justice-ca/eng-acts-B-1.01-section-413.jsonl",
@@ -1074,7 +1074,7 @@
         "reasonable_belief": 0,
         "member_state_option": 0
       },
-      "content_digest": "a3ae6acf76dac9ea257e17a4155dab33493cfab6decbab41e671e4276223e28f"
+      "content_digest": "a56b4a1d6aa2eee9ff6cc89d975f794ae40fe8465cc1086f3d651323ce2f704c"
     },
     {
       "path": "justice-ca/fra-lois-B-1.01-article-413.jsonl",
@@ -1110,7 +1110,7 @@
         "reasonable_belief": 0,
         "member_state_option": 0
       },
-      "content_digest": "6a55ac4e35008ce64711d0a340aa8f6b17aa926c5219c47b939f9e1a06c1ecd3"
+      "content_digest": "16ce257591e7f7aa7956e5983603892387a61d88324eae72fb122cc31b7d5193"
     },
     {
       "path": "legislation-au/C2004A00818-section-911A.jsonl",
@@ -1148,7 +1148,7 @@
         "reasonable_belief": 0,
         "member_state_option": 0
       },
-      "content_digest": "90f9456583660cb37ca02f7d2349a6ef8cd170d7ed3a5ec8b7a202a3fa537919"
+      "content_digest": "1897673f8c586601357e7c31c23e5db683a80cfab7bba33ace83bbd1636cd112"
     },
     {
       "path": "legislation-uk/ukpga-2000-8-section-21.jsonl",
@@ -1185,7 +1185,7 @@
         "reasonable_belief": 0,
         "member_state_option": 0
       },
-      "content_digest": "b3753979573dc7a821722197204e4e76dc06444cbef37c4962b38e7d46d10266"
+      "content_digest": "ccb20c38302ff0eff10925106467795fcd99fe87f17249912bb82a3ab5f2c9e4"
     },
     {
       "path": "legislation-uk/uksi-2005-1529.jsonl",
@@ -1222,7 +1222,7 @@
         "reasonable_belief": 12,
         "member_state_option": 0
       },
-      "content_digest": "8cccc0e11bd0d2f749c11645365cb90fc05b8967004bdab03e56848264f30a82"
+      "content_digest": "ed7165a4f311b0794edc9da20625d787a836f4293cb3257fb29e9d740ba5d6e5"
     },
     {
       "path": "legislation-uk/uksi-2017-692.jsonl",
@@ -1259,7 +1259,7 @@
         "reasonable_belief": 7,
         "member_state_option": 0
       },
-      "content_digest": "931727acc3c19af79788c716829aa10593238d95d201148423213d3f1e00ff92"
+      "content_digest": "98a2534690285af73731039a6e9c46bdaa7113bf5f3cf114b13a9b47efb86b67"
     },
     {
       "path": "uscode/15-USC-77e.jsonl",
@@ -1295,7 +1295,7 @@
         "reasonable_belief": 0,
         "member_state_option": 0
       },
-      "content_digest": "04dc83da225ab13d0cb3c783bf4d1bd4d355f644e7a2602597694294b58cd2a3"
+      "content_digest": "04117d1358beb70785f0141662aa9c63cf213ee6b21826786ec7b9381a4cfd2f"
     },
     {
       "path": "uscode/15-USC-77q.jsonl",
@@ -1331,7 +1331,7 @@
         "reasonable_belief": 0,
         "member_state_option": 0
       },
-      "content_digest": "316d13ccef27f6d2b2f9d199bb87c9dd0d70d16496e474e356386fca58f68997"
+      "content_digest": "d5da8d26a11dc1b4b3b53d750c0b8b29317fc5b103a7b7a491b57bbb58f96f82"
     }
   ],
   "totals": {

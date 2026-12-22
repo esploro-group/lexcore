@@ -7,8 +7,15 @@ import pytest
 
 lxml = pytest.importorskip("lxml")  # the source parsers need the ingest extra
 
+from lexcore.hashing import EMPTY_SHA256, child_ids, derived_hashes  # noqa: E402
 from lexcore.ingest import read_corpus, sha256_text, write_corpus  # noqa: E402
-from lexcore.ingest.core import DOC_FIELDS, FIELD_ORDER, PROVISION_KINDS  # noqa: E402
+from lexcore.ingest.core import (  # noqa: E402
+    DOC_FIELDS,
+    FIELD_ORDER,
+    PROVISION_KINDS,
+    ROW_FLAGS,
+    finalize,
+)
 from lexcore.ingest.diff import diff_provisions  # noqa: E402
 from lexcore.ingest.diff import main as diff_main  # noqa: E402
 from lexcore.ingest.eval import SPLITS, evaluate, load_labels, predictions  # noqa: E402
@@ -31,13 +38,22 @@ def test_committed_corpus_conforms_to_spec(path):
     assert provs
     ids = [p["id"] for p in provs]
     assert len(ids) == len(set(ids))
+    kids = child_ids((p["id"], p["path"]) for p in provs)
+    derived = derived_hashes(provs)
     for p in provs:
-        assert tuple(k for k in p if k not in DOC_FIELDS) == FIELD_ORDER
+        assert tuple(k for k in p if k not in DOC_FIELDS + ROW_FLAGS) == FIELD_ORDER
         assert tuple(p)[: len(FIELD_ORDER)] == FIELD_ORDER
+        assert all(p[k] is True for k in ROW_FLAGS if k in p)  # flags are written only when true
         assert p["id"].startswith(p["source"].split("-")[0])
         assert p["kind"] in PROVISION_KINDS
+        if p.get("container"):
+            assert p["text"] == "" and kids[p["id"]]
+            assert p["sha256"] == derived[p["id"]] != EMPTY_SHA256
+            assert all(m["span"] is None and m["text"] == "" for m in p["exception_markers"])
+            continue
         if p["store_text"]:
             assert p["sha256"] == sha256_text(p["text"])
+            assert p["sha256"] != EMPTY_SHA256, f"{p['id']}: empty text, not marked container"
         mids = [m["marker_id"] for m in p["exception_markers"]]
         assert len(mids) == len(set(mids))
         for m in p["exception_markers"]:
@@ -158,3 +174,55 @@ def test_committed_migration_report_is_current():
     fresh = migration(CORPUS, None)
     assert committed["docs"] == fresh["docs"]
     assert committed["totals"] == fresh["totals"]
+
+
+def test_finalize_flags_containers_and_derives_their_hash():
+    """#100: a row with no text but with children is a container; its hash is derived from its
+    children, a change to a grandchild moves it, and its heading marker covers it whole."""
+    from lexcore.ingest.core import DocMeta, Draft
+
+    def mk(i, path, text, heading="Exemption for overseas communications"):
+        return Draft(i, path, "rule", heading, text, "u", headings=[heading])
+
+    def drafts(point_text):
+        return [
+            mk("t:art1", ["art1"], ""),
+            mk("t:art1(1)", ["art1", "(1)"], ""),
+            mk("t:art1(1)(a)", ["art1", "(1)", "(a)"], point_text),
+            mk("t:art1(2)", ["art1", "(2)"], "Second paragraph."),
+            mk("t:art2", ["art2"], "Leaf article with text.", heading="Scope"),
+        ]
+
+    meta = DocMeta(source="t", doc="T", as_of="2026-01-01", retrieved_at="x", licence="l")
+    a = {p["id"]: p for p in finalize(drafts("First point."), meta)}
+    b = {p["id"]: p for p in finalize(drafts("First point, amended."), meta)}
+    assert a["t:art1"]["container"] and a["t:art1(1)"]["container"]
+    assert "container" not in a["t:art2"] and "container" not in a["t:art1(2)"]
+    for p in a.values():
+        assert p["sha256"] != EMPTY_SHA256
+    assert a["t:art1"]["sha256"] == derived_hashes(list(a.values()))["t:art1"]
+    # a grandchild's text change moves the nested container and the article; siblings stay
+    assert a["t:art1(1)"]["sha256"] != b["t:art1(1)"]["sha256"]
+    assert a["t:art1"]["sha256"] != b["t:art1"]["sha256"]
+    assert a["t:art1(2)"]["sha256"] == b["t:art1(2)"]["sha256"]
+    assert a["t:art2"]["sha256"] == b["t:art2"]["sha256"]
+    # the heading's exemption marker sits on the article, whole, not as a zero-width span
+    (m,) = a["t:art1"]["exception_markers"]
+    assert m["kind"] == "exemption" and m["span"] is None and m["text"] == ""
+
+
+def test_finalize_withheld_text_still_derives_container_hashes():
+    from lexcore.ingest.core import DocMeta, Draft
+
+    d = [
+        Draft(id="t:s1", path=["s1"], kind="rule", heading="h", text="", source_url="u"),
+        Draft(
+            id="t:s1(a)", path=["s1", "(a)"], kind="rule", heading="h", text="A.", source_url="u"
+        ),
+    ]
+    meta = DocMeta(
+        source="t", doc="T", as_of="2026-01-01", retrieved_at="x", licence="l", store_text=False
+    )
+    out = finalize(d, meta)
+    assert out[0]["container"] and out[0]["sha256"] == derived_hashes(out)["t:s1"]
+    assert out[1]["text"] == "" and out[1]["sha256"] == sha256_text("A.")

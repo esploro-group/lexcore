@@ -90,12 +90,17 @@ def test_search_observations_coverage_drift():
 
 def test_withheld_text_is_never_returned():
     lk = Lookup(CORPUS)
-    p = next(iter(lk.corpus.provisions.values()))
+    p = next(q for q in lk.corpus.provisions.values() if not q.container)
     p.store_text = False
     rec = lk.provision(p.id)
     assert rec["text"] is None and rec["sha256_verified"] is None
     hits = lk.search(p.id)
     assert hits and hits[0]["snippet"] is None
+    # a container has no text to withhold: its hash is checked against its children's hashes
+    c = next(q for q in lk.corpus.provisions.values() if q.container)
+    c.store_text = False
+    rec = lk.provision(c.id)
+    assert rec["text"] is None and rec["container"] and rec["sha256_verified"] is True
 
 
 def test_jurisdiction_is_inferred_from_the_register_for_new_sources():

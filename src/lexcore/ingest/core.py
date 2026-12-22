@@ -11,6 +11,7 @@ from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
 
+from ..hashing import child_ids, derived_hashes
 from .markers import RefHit, detect_markers
 from .normalize import normalize_ws, sha256_text, slugify
 
@@ -32,6 +33,10 @@ FIELD_ORDER = (
     "exception_markers",
     "refs",
 )
+# Optional per-provision flags, written right after FIELD_ORDER and only when true: ``container``
+# marks a row with no text of its own whose sha256 is derived from its children (SEMANTICS.md,
+# "Container provisions").
+ROW_FLAGS = ("container",)
 # Optional per-document fields (SEMANTICS.md), written after FIELD_ORDER when a connector sets
 # them: the language of the text, whether it has legal force, and the document it translates.
 DOC_FIELDS = ("lang", "authoritative", "translation_of")
@@ -126,6 +131,12 @@ def finalize(drafts: list[Draft], meta: DocMeta, resolver: Resolver | None = Non
             "refs": refs,
         }
         out.append(prov)
+    # A row with no text of its own but with child rows is a container: its text is in its
+    # children, and its hash is derived from theirs (set by ``annotate``), never sha256("").
+    kids = child_ids((p["id"], p["path"]) for p in out)
+    for prov in out:
+        if not prov["text"] and kids[prov["id"]]:
+            prov["container"] = True
     annotate(out, context)
     sink = _CONTEXT_SINK.get()
     if sink is not None:
@@ -162,6 +173,25 @@ def annotate(provisions: list[dict], context: dict[str, dict]) -> list[dict]:
             inherited_headings=headings[parent] if parent else [],
         )
     propagate_exclusions(provisions)
+    mark_containers(provisions)
+    return provisions
+
+
+def mark_containers(provisions: list[dict]) -> list[dict]:
+    """Give every row flagged ``container`` its derived hash and whole-container markers, in place.
+
+    A container has no text, so a marker on it (an ``exemption`` from its heading) covers the
+    container as a whole, that is all of its children: its ``span`` is ``null`` and its ``text``
+    empty, rather than a zero-width span over no text. Marker ids do not change."""
+    for p in provisions:
+        if p.get("container"):
+            for mk in p["exception_markers"]:
+                mk["span"] = None
+                mk["text"] = ""
+    derived = derived_hashes(provisions)
+    for p in provisions:
+        if p["id"] in derived:
+            p["sha256"] = derived[p["id"]]
     return provisions
 
 
@@ -290,7 +320,8 @@ def doc_slug(source: str, doc: str) -> str:
 
 def _ordered(prov: dict) -> dict:
     out = {k: prov[k] for k in FIELD_ORDER if k in prov}
-    out.update({k: v for k, v in prov.items() if k not in out})
+    out.update({k: True for k in ROW_FLAGS if prov.get(k)})
+    out.update({k: v for k, v in prov.items() if k not in out and k not in ROW_FLAGS})
     out["exception_markers"] = [
         {k: mk[k] for k in ("marker_id", "kind", "span", "text", "refs") if k in mk}
         for mk in prov.get("exception_markers", [])

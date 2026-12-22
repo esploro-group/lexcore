@@ -175,6 +175,11 @@ def emit_doc(entry: dict, provs: list[Provision]) -> str:
         body = p.text if p.store_text else "(text not redistributed: see the source URL)"
         w.append(f"/-- `{doc_comment(p.id)}`{doc_comment(heading)}")
         w.append("")
+        if p.container:
+            body = (
+                "(container: no text of its own; its text is in its children, and `sha256` is "
+                'derived from their ids and hashes: SEMANTICS.md, "Container provisions")'
+            )
         w.append(doc_comment(body) if body else "(no text of its own: a heading or container)")
         w.append("-/")
         w.append(f"def {names[p.id]} : Provision where")

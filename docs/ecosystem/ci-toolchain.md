@@ -23,7 +23,7 @@ _Checked 2026-12-16._
 | `lint` | `lake lint`. See [dependencies and linters](dependencies-linters.md) for running it from the nested tooling package via `lake-package-directory` |
 | `axiom-audit`, `axiom-audit-allow`, `axiom-audit-root: Lexcore` | Overlaps with `scripts/AuditAxioms.lean`. Optional second opinion |
 | `leanchecker`, `nanoda`, `nanoda-allow-sorry: false` | Independent kernel replay |
-| `check-reservoir-eligibility` | Turn on ([#71](https://github.com/esploro-group/lexcore/issues/71)) |
+| `check-reservoir-eligibility` | Turn on, advisory only: the step runs with `continue-on-error: true` because the 2-star criterion is outside the repo ([#71](https://github.com/esploro-group/lexcore/issues/71)) |
 | `use-mathlib-cache: false` | No Mathlib |
 | `use-github-cache` | Default on |
 

@@ -130,16 +130,17 @@ jobs:
           python3 -c 'import json,sys; r=[json.loads(l) for l in open("mcp.out")]; p=r[1]["result"]["structuredContent"]; assert p["sha256_verified"] is True, p; print("ok", p["id"], p["sha256"])'
 
   reservoir:
-    name: reservoir eligibility (lean-action; non-blocking while the repo is private)
+    name: reservoir eligibility (lean-action; advisory, does not block)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       # lean-action's check needs: public repo, root lake-manifest.json, an OSI licence GitHub
-      # detects, and at least 2 stars. The first and last cannot hold before launch, so the step
-      # only reports while the repo is private; it becomes blocking as soon as it is public.
+      # detects, and at least 2 stars. The repo is public and the manifest and Apache-2.0 licence
+      # are in place, but the star count is outside the repo's control, so the step only reports:
+      # read its log for the verdict. The job never fails a run or a pull request.
       # Enabling the check publishes nothing (Reservoir indexes public repos on its own).
       - uses: leanprover/lean-action@v1
-        continue-on-error: ${{ github.event.repository.private }}
+        continue-on-error: true
         with:
           auto-config: false
           build: false

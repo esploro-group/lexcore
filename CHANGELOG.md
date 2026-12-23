@@ -7,6 +7,8 @@ Lake package, the Python package and the agent plugin. Release tags are `v0.x.y`
 
 ## Unreleased
 
+- `lexcore mcp` exposes `FORMALISATION.md`, `SEMANTICS.md` and per-module
+  observation reports as read-only MCP resources (#84).
 - Container provisions (an article whose text is in its paragraphs) no longer carry the
   empty-string hash (#100). They are marked `"container": true` and their `sha256` is derived from
   their children's ids and hashes (SEMANTICS.md, "Container provisions"), so a pin on one moves when

@@ -43,6 +43,8 @@ packages = ["src/lexcore"]
 # (the parent of the corpus directory), so `lexcore mcp` answers fully from an installed wheel.
 [tool.hatch.build.targets.wheel.force-include]
 "corpus" = "lexcore/_corpus"
+"FORMALISATION.md" = "lexcore/FORMALISATION.md"
+"SEMANTICS.md" = "lexcore/SEMANTICS.md"
 "index/registry.json" = "lexcore/index/registry.json"
 "register" = "lexcore/register"
 

@@ -1,6 +1,7 @@
 import io
 import json
 
+from lexcore import registry
 from lexcore.lookup import Lookup
 from lexcore.mcp import TOOLS, Server
 
@@ -21,6 +22,15 @@ def call(name, i=1, **args):
     return msg
 
 
+def read_resource(uri):
+    return {"jsonrpc": "2.0", "id": 1, "method": "resources/read", "params": {"uri": uri}}
+
+
+def listed_resources():
+    (reply,) = rpc({"jsonrpc": "2.0", "id": 1, "method": "resources/list"})
+    return {r["uri"]: r for r in reply["result"]["resources"]}
+
+
 def test_handshake_and_tools_are_read_only():
     init = {"jsonrpc": "2.0", "id": 1, "method": "initialize"}
     init["params"] = {"protocolVersion": "2025-06-18", "capabilities": {}}
@@ -29,6 +39,7 @@ def test_handshake_and_tools_are_read_only():
     assert len(r) == 2  # no reply to the notification
     assert r[0]["result"]["protocolVersion"] == "2025-06-18"
     assert r[0]["result"]["serverInfo"]["name"] == "lexcore"
+    assert "resources" in r[0]["result"]["capabilities"]
     tools = r[1]["result"]["tools"]
     assert {t["name"] for t in tools} == {
         "get_provision",
@@ -39,6 +50,56 @@ def test_handshake_and_tools_are_read_only():
         "drift_status",
     }
     assert all(t["annotations"]["readOnlyHint"] for t in TOOLS)
+
+
+def test_markdown_resources():
+    resources = listed_resources()
+    for name in ("FORMALISATION.md", "SEMANTICS.md"):
+        uri = f"lexcore://docs/{name}"
+        assert resources[uri]["mimeType"] == "text/markdown"
+        (reply,) = rpc(read_resource(uri))
+        text = (CORPUS.resolve().parent / name).read_text(encoding="utf-8")
+        assert reply["result"]["contents"] == [
+            {"uri": uri, "mimeType": "text/markdown", "text": text}
+        ]
+
+
+def test_observation_resource_matches_cli_report():
+    module = "Lexcore.UK.FSMA.S21"
+    uri = f"lexcore://observations/{module}"
+    assert listed_resources()[uri]["mimeType"] == "text/plain"
+    (reply,) = rpc(read_resource(uri))
+    report = registry.render_observations(CORPUS.resolve().parent, module)
+    assert report.strip()
+    assert reply["result"]["contents"] == [{"uri": uri, "mimeType": "text/plain", "text": report}]
+
+
+def test_module_without_report_returns_not_found(monkeypatch):
+    # The CLI accepts prefixes. A child report must not stand in for the parent's.
+    module = "Lexcore.UK.FSMA"
+    modules = [
+        {"module": module, "observations": []},
+        {"module": f"{module}.S21", "observations": [{"id": "example"}]},
+    ]
+    monkeypatch.setattr(Lookup, "modules", lambda self: modules)
+    uri = f"lexcore://observations/{module}"
+    assert uri not in listed_resources()
+    (reply,) = rpc(read_resource(uri))
+    assert "result" not in reply
+    assert reply["error"]["code"] == -32002
+    assert "not found" in reply["error"]["message"].lower()
+    assert uri in reply["error"]["message"]
+
+
+def test_unknown_resource():
+    for uri in ("lexcore://docs/../README.md", "lexcore://observations/Unknown"):
+        (reply,) = rpc(read_resource(uri))
+        assert reply["error"]["code"] == -32002
+
+
+def test_invalid_resource_uri():
+    (reply,) = rpc(read_resource(42))
+    assert reply["error"]["code"] == -32602
 
 
 def test_get_provision_returns_verbatim_text_and_hash():

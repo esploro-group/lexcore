@@ -3,7 +3,8 @@
 Lookup only: provisions by id (verbatim text and sha256), search, observations, carve-out
 marker coverage, a jurisdiction coverage summary and the source-drift status. It answers from
 the committed corpus, ``index/registry.json`` and ``register/`` through :mod:`lexcore.lookup`;
-it never writes a file, fetches from the network or runs Lean.
+it never writes a file, fetches from the network or runs Lean. Resources expose the two
+formalisation guides and per-module observation reports.
 
 The transport is newline-delimited JSON-RPC 2.0 on stdin/stdout (the MCP stdio transport),
 implemented here with the standard library so the server adds no dependency.
@@ -17,10 +18,13 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import Any, TextIO
 
-from . import __version__
+from . import __version__, registry
 from .lookup import Lookup
 
 PROTOCOL_VERSIONS = ("2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05")
+
+_DOCS = {f"lexcore://docs/{name}": name for name in ("FORMALISATION.md", "SEMANTICS.md")}
+_OBSERVATIONS = "lexcore://observations/"
 
 INSTRUCTIONS = (
     "lexcore: financial regulation pinned to verbatim source text by sha256, formalised in Lean 4 "
@@ -194,6 +198,40 @@ class Server:
     def tool_drift_status(self, days: int = 30) -> dict:
         return self.lookup.drift_status(days)
 
+    # -- resources --------------------------------------------------------------------------
+
+    def _report_modules(self) -> set[str]:
+        return {m["module"] for m in self.lookup.modules() if m.get("observations")}
+
+    def list_resources(self) -> list[dict]:
+        docs = [
+            {"uri": uri, "name": name, "mimeType": "text/markdown"}
+            for uri, name in _DOCS.items()
+            if (self.lookup.root / name).is_file()
+        ]
+        reports = [
+            {"uri": _OBSERVATIONS + module, "name": module, "mimeType": "text/plain"}
+            for module in sorted(self._report_modules())
+        ]
+        return docs + reports
+
+    def read_resource(self, uri: str) -> dict | None:
+        if uri in _DOCS:
+            # Only open the two known filenames, never a path supplied by the client.
+            try:
+                text = (self.lookup.root / _DOCS[uri]).read_text(encoding="utf-8")
+            except FileNotFoundError:
+                return None
+            return {"uri": uri, "mimeType": "text/markdown", "text": text}
+        if uri.startswith(_OBSERVATIONS):
+            module = uri.removeprefix(_OBSERVATIONS)
+            # The CLI renderer accepts prefixes, but a resource names an exact module.
+            if module in self._report_modules():
+                text = registry.render_observations(self.lookup.root, module)
+                if text and text.strip():
+                    return {"uri": uri, "mimeType": "text/plain", "text": text}
+        return None
+
     # -- JSON-RPC ---------------------------------------------------------------------------
 
     def handle(self, msg: Any) -> dict | None:
@@ -213,13 +251,23 @@ class Server:
                         "protocolVersion": asked
                         if asked in PROTOCOL_VERSIONS
                         else PROTOCOL_VERSIONS[0],
-                        "capabilities": {"tools": {"listChanged": False}},
+                        "capabilities": {"tools": {"listChanged": False}, "resources": {}},
                         "serverInfo": {"name": "lexcore", "version": __version__},
                         "instructions": INSTRUCTIONS,
                     },
                 )
             if method == "ping":
                 return _result(mid, {})
+            if method == "resources/list":
+                return _result(mid, {"resources": self.list_resources()})
+            if method == "resources/read":
+                uri = params.get("uri") if isinstance(params, dict) else None
+                if not isinstance(uri, str) or not uri:
+                    return _error(mid, -32602, "resources/read requires a URI string")
+                content = self.read_resource(uri)
+                if content is None:
+                    return _error(mid, -32002, f"resource not found: {uri}")
+                return _result(mid, {"contents": [content]})
             if method == "tools/list":
                 return _result(mid, {"tools": TOOLS})
             if method == "tools/call":

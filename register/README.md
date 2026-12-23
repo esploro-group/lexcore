@@ -1,12 +1,14 @@
 # Jurisdiction register
 
-This register lists, for each G20 member and for Singapore, Hong Kong and the UAE, the official sources and
-instruments that lexcore could pin and formalise. It covers the nine domains Esploro's work touches. It plans work
-only: nothing here is pinned text, and nothing here is legal advice. Pinned text enters the repository through
-`python -m lexcore.ingest` and `corpus/` (see [AGENTS.md](../AGENTS.md)), never through this directory.
+This register lists, for each G20 member and for Singapore, Hong Kong, the UAE and New Zealand, the official
+sources and instruments that lexcore could pin and formalise. It covers the nine domains Esploro's work touches. It
+plans work only: nothing here is pinned text, and nothing here is legal advice. Pinned text enters the repository
+through `python -m lexcore.ingest` and `corpus/` (see [AGENTS.md](../AGENTS.md)), never through this directory.
 
 One file per jurisdiction: `register/<code>.yml` (ISO 3166-1 alpha-2; `eu` for the European Union; `au-union` for the
-African Union). The register was compiled on 2026-12-16. Every instrument carries `as_at: "2026-12"`.
+African Union). The register was compiled on 2026-12-16. Every instrument carries `as_at: "2026-12"`. New Zealand
+(`nz.yml`, added 2026-12-23) is outside the G20; like Singapore, Hong Kong and the UAE, it is in the register by the
+owner's decision.
 
 ## How to read an entry
 
@@ -47,6 +49,7 @@ domain counts add up to more than the total.
 | Hong Kong SAR, China | `hk` | 2 | 1 | 3 | 2 | 1 | 4 | 3 | 4 | 2 | 3 | 11 | 10 / 1 / 0 | yes |
 | Japan | `jp` | 2 | 3 | 3 | 1 | 1 | 7 | 3 | 4 | 2 | 1 | 13 | 11 / 1 / 1 | yes |
 | South Korea | `kr` | 2 | 3 | 4 | 2 | 3 | 4 | 2 | 2 | 1 | 1 | 12 | 12 / 0 / 0 | yes |
+| New Zealand | `nz` | 2 | 4 | 3 | 2 | 3 | 4 | 2 | - | 2 | 1 | 14 | 3 / 11 / 0 | yes |
 | African Union | `au-union` | 3 | 1 | - | 1 | 2 | - | 1 | - | - | - | 5 | 3 / 2 / 0 | unclear |
 | Argentina | `ar` | 3 | - | 2 | 1 | 1 | 4 | 2 | 3 | 2 | - | 8 | 2 / 2 / 4 | unclear |
 | Brazil | `br` | 3 | 2 | 1 | 1 | 1 | 5 | 3 | 2 | 4 | 1 | 12 | 7 / 2 / 3 | yes |
@@ -59,7 +62,7 @@ domain counts add up to more than the total.
 | South Africa | `za` | 3 | 2 | 2 | 3 | 1 | 3 | 1 | 2 | 1 | 1 | 8 | 2 / 1 / 5 | yes |
 | Türkiye | `tr` | 3 | 1 | 2 | 1 | 1 | 3 | 1 | 3 | 1 | 1 | 8 | 6 / 1 / 1 | yes |
 | United Arab Emirates | `ae` | 3 | 1 | 2 | - | 1 | 4 | 2 | 5 | 1 | 2 | 8 | 1 / 2 / 5 | unclear |
-| **All (24)** | | | **45** | **54** | **41** | **35** | **82** | **49** | **60** | **38** | **28** | **238** | **135 / 36 / 67** | |
+| **All (25)** | | | **49** | **57** | **43** | **38** | **86** | **51** | **60** | **40** | **29** | **252** | **138 / 47 / 67** | |
 
 Gaps worth knowing about:
 
@@ -104,13 +107,19 @@ The order is set by three tests, in this order:
 | Australia | CC BY 4.0 for the Federal Register, APRA and ASIC (opened) | OData API for metadata (opened); text as HTML/DOCX/PDF (no XML text found) | Authoritative | **Phase 2** |
 | Japan | Copyright Act Art. 13, plus e-Gov terms: PDL1.0, CC BY 4.0-compatible (read) | e-Gov API v2, JSON/XML, no key; all law IDs opened; connector `egov` | Unofficial (MOJ JLT, not authoritative) | **Phase 2** |
 | South Korea | Copyright Act Art. 7, plus MOLEG free-use statement incl. commercial (opened) | Open API; it needs registration of the server IP and domain (tested) | Unofficial (KLRI, reference only) | **Phase 2** |
+| New Zealand | Copyright Act 1994 s.27, plus the legislation.govt.nz copyright page: free reproduction in any format without permission (seen, not opened) | PCO source XML with a published schema, and a JSON API (`api.legislation.govt.nz/v0`) that needs a key requested by email (401 without one, tested). The website answers scripts with an AWS WAF challenge (tested) | Authoritative (enacted in English) | **Phase 2 (added)**, with Australia |
 | Germany | UrhG s.5 (statutory); portal permits download | Per-law XML and a daily `gii-toc.xml` (opened) | Partial unofficial (BDSG yes; KWG/WpHG only via BaFin) | **Phase 2 (added)** |
 | France | Licence Ouverte for LEGI (data.gouv.fr API: licence `fr-lo`) | LEGI XML dumps; PISTE API (OAuth); legifrance.gouv.fr returns 403 to scripts | Minimal, not authoritative | **Phase 2 (added), last** |
 | Brazil | Lei 9.610/1998 art. 8 IV (opened) | **Not verified.** Planalto is HTML only, the LexML SRU sits behind a security check, and normas.leg.br has no documented API | No official English | **Moved to Phase 3**, first in the queue |
 
+New Zealand passes the first and third tests outright: s.27 removes copyright from Acts and regulations and the law
+is in English. The second test passes only with a PCO API key, because the website blocks scripted fetches, so its
+place is conditional on getting one (as Korea's is on server registration). Until then nothing can be pinned, and
+the copyright page must still be opened and quoted. RBNZ and FMA documents stay hash-only.
+
 Germany and France were not on the candidate list, but they meet both Phase 2 tests. They also carry the national
 layer on top of the EU corpus that already exists, so they come at little extra cost. Within Phase 2 the order
-follows English availability: authoritative-English jurisdictions (HK, CA, AU) first, translation-only ones
+follows English availability: authoritative-English jurisdictions (HK, CA, AU, NZ) first, translation-only ones
 (JP, KR, DE) next, and FR last.
 
 ### Phase 3: the rest
@@ -142,6 +151,7 @@ These findings decide `store_text` for every document. The rule in [AGENTS.md](.
 | Singapore | SSO Terms clause 13: conditional, **revocable**, extraction 03:00 to 07:00 SGT only | opened |
 | United States | 17 U.S.C. 105 (public domain) | statutory |
 | Japan | Copyright Act Art. 13 plus e-Gov terms: PDL1.0 (source statement; CC BY 4.0-compatible) | statutory; terms read in a browser (2026-12-17) |
+| New Zealand | Copyright Act 1994 s.27 (no copyright in Acts, regulations, Bills) plus the legislation.govt.nz copyright page and API terms: reproduce in any format or media, free, without permission | statutory; terms seen in search results only (site blocks scripts) |
 
 **2. Storage allowed by a statutory exclusion of official texts from copyright (no portal licence needed, but quote the
 provision in the corpus `licence` field):** Germany (UrhG s.5), Brazil (Lei 9.610 art. 8 IV, opened), Türkiye (Law
@@ -158,7 +168,7 @@ copyright URLs return 404).
 licence and should default to hash-only until checked: the FCA Handbook, FINRA rules, OSFI guidelines and CSA/OSC
 instruments, BaFin circulars (MaRisk, BAIT), the AMF General Regulation and ACPR doctrine, Banca d'Italia circulars and
 CONSOB regulations, RBI and SEBI directions, MAS notices and guidelines, HKMA and SFC guidance, SAMA rules, CBUAE
-regulations, and Bank of England/PRA statements. The exceptions are APRA and ASIC (CC BY 4.0), US agencies (public
+regulations, Bank of England/PRA statements, and RBNZ and FMA documents. The exceptions are APRA and ASIC (CC BY 4.0), US agencies (public
 domain), Korean FSC administrative rules on law.go.kr (Art. 7), Turkish communiqués and circulars (Art. 31) and
 Brazilian CMN/BCB/CVM acts (art. 8 IV, as atos oficiais).
 
@@ -169,7 +179,7 @@ lexcore pins the authoritative language. An English translation is pinned only a
 
 | Jurisdiction | Official English | Authoritative | Policy |
 |---|---|---|---|
-| United Kingdom, United States, Australia | Yes (the law is in English) | Yes | Pin English. |
+| United Kingdom, United States, Australia, New Zealand | Yes (the law is in English) | Yes | Pin English. |
 | European Union | Yes (one of 24 authentic languages) | Yes | Pin EN; check other language versions when a reading turns on wording. |
 | Canada | Yes | Yes, equally with French | Pin EN and FR together; an observation should note bilingual reading where relevant. |
 | Hong Kong | Yes | Yes, equally with Chinese (Cap. 5) | Pin EN and zh-Hant from the same XML release. |
@@ -256,6 +266,10 @@ stays `unverified`. Revisit only if the maintainers decide to.
 - **[kr] Build a law.go.kr Open API connector.** Register the server, then pin the FCPA, FSCMA, PIPA Art. 37-2,
   Credit Information Act Art. 36-2 and the AI Basic Act. Include the FSC administrative rules (outsourcing,
   e-finance).
+- **[nz] Build a New Zealand Legislation API connector.** Request a PCO API key, then read version records from
+  `api.legislation.govt.nz/v0` and fetch the PCO XML. Pin FMC Act Schedule 1 cl. 3 and subpart 6A (CoFI), the FMC
+  Regulations 2014, AML/CFT Act ss.58-59 and Privacy Act s.22 (IPPs incl. 3A). RBNZ BS11 and FMA material stay
+  hash-only.
 - **[de] Add a gesetze-im-internet XML connector for the German national layer.** Pin KWG s.25a-25c, WpHG s.63,
   VermAnlG, KMAG and GwG. Record the BAIT repeal (end-2026). Keep MaRisk hash-only until BaFin's terms are known.
 - **[fr] Ingest the French national layer from the LEGI dump.** Pin CMF L.533-12, the arrêté of 3 November 2014 and

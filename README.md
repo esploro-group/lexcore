@@ -171,7 +171,8 @@ lexcore is pre-1.0 and was extracted from carveout in December 2026.
 - **Coverage is still partial.** The corpus covers seven jurisdictions (UK, EU, US, Canada,
   Australia, Hong Kong and Japan), but only for selected documents, and only the formalisations
   listed above exist. The [register](register/README.md) lists the sources planned for the other
-  G20 economies, Singapore and the UAE, and what blocks each one (often the reuse licence).
+  G20 economies, Singapore, the UAE and New Zealand, and what blocks each one (often the reuse
+  licence).
 - **No legal review yet.** The S21 and Rule 144 readings have not been reviewed by a lawyer
   ([#13](https://github.com/esploro-group/lexcore/issues/13)).
 - **The Lean API may change** before 1.0, including the module layout and the toolchain version.

@@ -1,0 +1,220 @@
+jurisdiction: New Zealand
+code: nz
+g20: false
+regulators:
+  - {name: "Financial Markets Authority", url: "https://www.fma.govt.nz/"}
+  - {name: "Reserve Bank of New Zealand - Te Pūtea Matua", url: "https://www.rbnz.govt.nz/"}
+  - {name: "Department of Internal Affairs (sole AML/CFT supervisor from 1 July 2026)", url: "https://www.dia.govt.nz/"}
+  - {name: "Office of the Privacy Commissioner", url: "https://www.privacy.org.nz/"}
+  - {name: "Ministry of Business, Innovation and Employment", url: "https://www.mbie.govt.nz/"}
+  - {name: "Ministry of Justice (AML/CFT policy)", url: "https://www.justice.govt.nz/"}
+official_language: en
+law_portal:
+  name: "New Zealand Legislation (Parliamentary Counsel Office)"
+  url: "https://www.legislation.govt.nz/"
+  api: true
+  api_url: "https://api.legislation.govt.nz/"
+  formats: [xml, html, pdf, json]
+text_licence:
+  summary: "Copyright Act 1994 s.27: no copyright in Acts, regulations, Bills and other listed works. The legislation.govt.nz copyright page adds that all legislation on the site may be reproduced in any format or media, free of charge, without specific permission; the API terms say the same for API data."
+  url: "https://www.legislation.govt.nz/copyright/"
+  verbatim_storage_ok: "yes"
+  notes: >-
+    Not opened: legislation.govt.nz answers every scripted request (site pages, robots.txt, .xml URLs, the copyright
+    page) with HTTP 202, an empty body and the header x-amzn-waf-action: challenge (AWS WAF JavaScript challenge;
+    tested 2026-12-23 with plain curl and with WebFetch, which got 403). The licence wording below comes from search
+    results on the official domain (2026-12-23), so it is `seen`, not read. Copyright page
+    (legislation.govt.nz/copyright/): under s.27 of the Copyright Act 1994 there is no copyright in New Zealand
+    legislation, including legislation published by PCO on the site and agency-published legislation made available
+    through it; all legislation (including Bills, Amendment Papers and Supplementary Order Papers) may be reproduced in
+    any format or media, free of charge, without specific permission. Two limits: s.27 does not affect copyright in a
+    work incorporated by reference, and limited restrictions may apply to agency-published legislation where overseas
+    copyright is asserted. Other site content is Crown copyright, reproducible free of charge if reproduced accurately,
+    not used in a misleading context, and with source and copyright status acknowledged. s.27 itself:
+    legislation.govt.nz/act/public/1994/0143/latest/DLM345939.html (seen; s.27(1)(b) replaced 28 October 2021 by the
+    Secondary Legislation Act 2021). API terms (legislation.govt.nz/learn-more/legislation-data/api-terms-of-use/,
+    seen): legislation and legislation data from the API may be reproduced in any format or media, free of charge,
+    without specific permission; an API key is required. Developer API page (seen) lists /v0/works,
+    /v0/works/{work_id}/versions and /v0/versions/{version_id}, keys by email to PCO; api.legislation.govt.nz answered
+    an unauthenticated /v0/works query with HTTP 401 {"error":"API key is required"} (tested 2026-12-23). The XML data
+    page (legislation.govt.nz/learn-more/legislation-data/xml-data/, seen) says appending .xml to a page URL returns
+    the PCO source XML and that a schema and DTDs are published; from a script the .xml URLs hit the same WAF challenge,
+    so the connector needs an API key. Statute layer is clear; re-open the copyright page in a browser and quote it
+    before setting store_text: true. RBNZ and FMA sites returned 403 to scripts and their reuse terms were not read:
+    their documents default to hash-only.
+official_english:
+  available: "yes"
+  authoritative: true
+  url: "https://www.legislation.govt.nz/"
+  licence: "Copyright Act 1994 s.27; legislation.govt.nz copyright page (seen)"
+  note: "Legislation is enacted and published in English. Te reo Māori is also an official language; whether any Māori-language text exists for the instruments below was not checked."
+instruments:
+  - id: nz-fmc-act
+    title: "Financial Markets Conduct Act 2013 (2013 No 69)"
+    domain: [securities, consumer]
+    issuer: Parliament / FMA / MBIE
+    type: statute
+    binding: true
+    url: "https://www.legislation.govt.nz/act/public/2013/69/en/latest/"
+    as_at: "2026-12"
+    machine_readable: true
+    formalisation_value: high
+    verified: seen
+    notes: "Search result on the official domain (2026-12-23): assent 13 September 2013, in force, latest version as at 19 September 2026, administered by MBIE. Part 2 fair dealing, Part 3 disclosure (PDS), Schedule 1 exclusions (cl. 3 offer to wholesale investor - strong formalisation target), Part 6 market services licensing, subpart 6A conduct of financial institutions (CoFI). Old-format URLs (/act/public/2013/0069/latest/whole.html) still show the 1 July 2025 version - pin from the API version record."
+  - id: nz-fmc-regs
+    title: "Financial Markets Conduct Regulations 2014 (LI 2014/326)"
+    domain: [securities, consumer]
+    issuer: Governor-General in Council / MBIE
+    type: regulation
+    binding: true
+    url: "https://legislation.govt.nz/secondary-legislation/pco-drafted/2014/326/en/latest/"
+    as_at: "2026-12"
+    machine_readable: true
+    formalisation_value: high
+    verified: seen
+    notes: "Search results (2026-12-23): in force from 1 December 2014, latest version as at 1 July 2026 (amended by the Credit Contracts and Consumer Finance Amendment Act 2026, 2026 No 29). PDS content and length limits, fund updates, licence conditions for market services, fair conduct programme and incentives rules for financial institutions."
+  - id: nz-cofi-act
+    title: "Financial Markets (Conduct of Institutions) Amendment Act 2022 (2022 No 36)"
+    domain: [consumer]
+    issuer: Parliament / FMA
+    type: statute
+    binding: true
+    url: "https://legislation.govt.nz/act/public/2022/36/en/latest/"
+    as_at: "2026-12"
+    machine_readable: true
+    formalisation_value: medium
+    verified: seen
+    notes: "Assent 29 June 2022; inserted subpart 6A into the FMC Act on 31 March 2025 (fair conduct principle s.446C, fair conduct programme ss.446G, 446I, 446J; ban on volume or value sales incentives). Financial institution licence needed from 31 March 2025 (FMA CoFI pages, seen). Pin the FMC Act sections, not this amending Act. MBIE's 2024 reform proposals would adjust fair conduct programme requirements, possibly in force in 2026 - check whether an amending Act passed."
+  - id: nz-bpsa
+    title: "Banking (Prudential Supervision) Act 1989 (1989 No 157)"
+    domain: [outsourcing]
+    issuer: Parliament / RBNZ
+    type: statute
+    binding: true
+    url: "https://legislation.govt.nz/act/public/1989/157/en/latest/"
+    as_at: "2026-12"
+    machine_readable: true
+    formalisation_value: medium
+    verified: seen
+    notes: "Search results (2026-12-23): latest version as at 1 March 2024, administered by RBNZ; renamed from the Reserve Bank of New Zealand Act 1989 on 1 July 2022. Part 5: registration and prudential supervision of banks (s.67), conditions of registration (s.74, the hook for BS11), disclosure statements (s.81), statutory management (ss.117 ff.). To be repealed by s.477(a) of the Deposit Takers Act 2023 on full commencement."
+  - id: nz-dta
+    title: "Deposit Takers Act 2023 (2023 No 35)"
+    domain: [accountability]
+    issuer: Parliament / RBNZ
+    type: statute
+    binding: true
+    url: "https://www.legislation.govt.nz/act/public/2023/35/en/latest/"
+    as_at: "2026-12"
+    machine_readable: true
+    formalisation_value: medium
+    verified: seen
+    notes: "Assent 6 July 2023; some provisions in force 7 July 2023; Deposit Takers Act Commencement Order 2025 (SL 2025/2, made 28 January 2025) commenced the Depositor Compensation Scheme provisions on 1 April and 1 July 2025 (seen). Rest by Order in Council: RBNZ states full commencement is expected on 1 December 2028 (June 2026 news item, seen), licensing expected to begin 1 June 2027; no Order in Council fixing those dates found. Single regime for banks and NBDTs with prudential standards; the directors' due diligence duty is from background knowledge (section to pin). Pin the operative provisions only once commencement is fixed."
+  - id: nz-amlcft-act
+    title: "Anti-Money Laundering and Countering Financing of Terrorism Act 2009 (2009 No 35)"
+    domain: [aml]
+    issuer: Parliament / Ministry of Justice / DIA
+    type: statute
+    binding: true
+    url: "https://www.legislation.govt.nz/act/public/2009/35/en/latest/"
+    as_at: "2026-12"
+    machine_readable: true
+    formalisation_value: high
+    verified: seen
+    notes: "Search results (2026-12-23): assent 16 October 2009, latest version as at 1 July 2026, administered by the Ministry of Justice. s.58 risk assessment, s.59 audit every 2 years, s.51 record keeping (5 years), s.92 suspicious activity reports within 3 working days, s.48A prescribed transaction reports within 20 working days - all section numbers from search snippets, check against the pinned text. Supervisor definition in s.5(1) changed by the 2026 supervisor amendment (see nz-amlcft-amendments-2026)."
+  - id: nz-amlcft-amendments-2026
+    title: "Anti-Money Laundering and Countering Financing of Terrorism Amendment Act 2026 and AML/CFT (Supervisor, Levy, and Other Matters) Amendment Act 2026"
+    domain: [aml]
+    issuer: Parliament / Ministry of Justice
+    type: statute
+    binding: true
+    url: "https://www.justice.govt.nz/justice-sector-policy/key-initiatives/aml-cft/legislate-changes/"
+    as_at: "2026-12"
+    machine_readable: true
+    formalisation_value: medium
+    verified: opened
+    notes: "Ministry of Justice page opened 2026-12-23: both Acts passed into law on 18 May 2026; the Amendment Act 2026 took effect immediately (risk-based changes); the Supervisor Act's changes took effect on 1 July 2026 (levy subject to Cabinet approval), making DIA the single supervisor in place of DIA, FMA and RBNZ. The same page lists the Statutes Amendment Bill as passed on 26 November 2025 (removes address verification for standard simple low-risk transactions). Act numbers and legislation.govt.nz URLs to pin; the changes land in the consolidated nz-amlcft-act."
+  - id: nz-privacy-act
+    title: "Privacy Act 2020 (2020 No 31) - s.22 information privacy principles"
+    domain: [data, ai]
+    issuer: Parliament / Office of the Privacy Commissioner
+    type: statute
+    binding: true
+    url: "https://www.legislation.govt.nz/act/public/2020/31/en/latest/"
+    as_at: "2026-12"
+    machine_readable: true
+    formalisation_value: medium
+    verified: seen
+    notes: "Assent 30 June 2020. The 13 IPPs are in s.22; IPP 3A (notice when personal information is collected from another source) inserted on 1 May 2026 by s.4 of the Privacy Amendment Act 2025 (2025 No 53) (search result). OPC principles page (privacy.org.nz/privacy-principles/, opened 2026-12-23) lists IPPs 1 to 13 including 3A, and the IPP 3A page says it came into force in May 2026. No automated-decision provision found: the IPP list has no right equivalent to GDPR Art. 22, so AI use is governed through IPPs 1-3A, 8 (accuracy) and 10-11. IPP 12 (disclosure outside NZ) relevant to offshore outsourcing."
+  - id: nz-credit-reporting-code
+    title: "Credit Reporting Privacy Code 2020"
+    domain: [data, consumer]
+    issuer: Privacy Commissioner
+    type: regulation
+    binding: true
+    url: "https://www.privacy.org.nz/privacy-principles/codes-of-practice/"
+    as_at: "2026-12"
+    machine_readable: false
+    formalisation_value: medium
+    verified: opened
+    notes: "Listed on the OPC codes of practice page (opened 2026-12-23; title only). A code of practice under Part 3 of the Privacy Act modifying the IPPs for credit reporters. Direct URL and legislation.govt.nz record to pin; whether the copyright page's 'agency-published legislation' wording covers OPC codes is to confirm."
+  - id: nz-biometric-code
+    title: "Biometric Processing Privacy Code 2025"
+    domain: [data, ai]
+    issuer: Privacy Commissioner
+    type: regulation
+    binding: true
+    url: "https://www.privacy.org.nz/privacy-principles/codes-of-practice/"
+    as_at: "2026-12"
+    machine_readable: false
+    formalisation_value: medium
+    verified: opened
+    notes: "Listed on the OPC codes of practice page (opened 2026-12-23; title only). Relevant to biometric identity verification in onboarding. Commencement dates and direct URL to pin."
+  - id: nz-rbnz-bs11
+    title: "RBNZ BS11 Outsourcing Policy (Banking Prudential Requirements, September 2022)"
+    domain: [outsourcing, resilience]
+    issuer: RBNZ
+    type: regulation
+    binding: true
+    url: "https://www.rbnz.govt.nz/-/media/project/sites/rbnz/files/regulation-and-supervision/banks/banking-supervision-handbook/bs11-sept-2022.pdf"
+    as_at: "2026-12"
+    machine_readable: false
+    formalisation_value: high
+    verified: seen
+    notes: "rbnz.govt.nz returned 403 to scripts (2026-12-23); URL and content from search results on the official domain. Binding on large banks through their conditions of registration (BPSA s.74). Non-objection before outsourcing arrangements outside B3.1(2), backup so disrupted transactions are processed within 48 hours, separation plan, compendium; exempt list (September 2022). Likely to be replaced by DTA standards - check. RBNZ reuse terms not read: hash-only."
+  - id: nz-rbnz-cyber
+    title: "RBNZ Guidance on Cyber Resilience and cyber resilience data collection (material cyber incident notification)"
+    domain: [resilience, outsourcing]
+    issuer: RBNZ
+    type: guidance
+    binding: false
+    url: "https://www.rbnz.govt.nz/regulation-and-supervision/cross-sector-oversight/improving-cyber-resilience-for-regular-entities"
+    as_at: "2026-12"
+    machine_readable: false
+    formalisation_value: medium
+    verified: seen
+    notes: "Search results on the official domain (2026-12-23): banks, NBDTs and insurers report a material cyber incident within 72 hours (from 8 April 2024), periodic reporting of all incidents (from 1 October 2024), and a capability self-assessment against the Guidance; third-party incidents count if material. Template shared with the FMA. The legal basis of the reporting requirement and the guidance date to confirm; a DTA reporting standard exposure draft would move this into a standard. Hash-only."
+  - id: nz-ai-strategy
+    title: "New Zealand's Strategy for Artificial Intelligence: Investing with confidence (MBIE, July 2025) and Responsible AI Guidance for Businesses"
+    domain: [ai]
+    issuer: MBIE
+    type: guidance
+    binding: false
+    url: "https://www.mbie.govt.nz/dmsdocument/30888-new-zealands-strategy-for-artificial-intelligence-investing-with-confidence"
+    as_at: "2026-12"
+    machine_readable: false
+    formalisation_value: low
+    verified: seen
+    notes: "New Zealand has no AI statute. Search results on mbie.govt.nz and beehive.govt.nz (2026-12-23): published July 2025; light-touch, principles-based approach; confirms adoption of the OECD AI Principles. The Responsible AI Guidance for Businesses was published alongside it as a voluntary tool. mbie.govt.nz served a bot-protection page to scripts, so the documents were not opened."
+  - id: nz-public-service-ai-framework
+    title: "Public Service AI Framework (Government Chief Digital Officer)"
+    domain: [ai]
+    issuer: Department of Internal Affairs (GCDO)
+    type: guidance
+    binding: false
+    url: "https://www.digital.govt.nz/standards-and-guidance/technology-and-architecture/artificial-intelligence/public-service-artificial-intelligence-framework"
+    as_at: "2026-12"
+    machine_readable: false
+    formalisation_value: low
+    verified: seen
+    notes: "Search result on digital.govt.nz (2026-12-23): five principles for public service AI use and six pillars of the GCDO work programme, following a June 2024 Cabinet decision on strategic direction. Applies to public service agencies, not financial firms; recorded for context only. Publication date to confirm."
+priority: 2

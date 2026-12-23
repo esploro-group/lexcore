@@ -7,6 +7,9 @@ Lake package, the Python package and the agent plugin. Release tags are `v0.x.y`
 
 ## Unreleased
 
+- `lexcore observations [MODULE-PREFIX] --format markdown` renders recorded observations as
+  Markdown with linked provision source URLs, blockquoted verbatim quotes, rejected
+  alternatives, effects and affected definitions (#3).
 - `lexcore guide` shows `--corpus DIR` before the command (`lexcore [--corpus DIR] verify`), where
   the CLI accepts it, and lists it under a new `global_options` key (#127).
 - `lexcore mcp` rejects `true`/`false` for integer arguments, and `search_provisions` declares

@@ -78,8 +78,8 @@ GUIDE: dict[str, Any] = {
         },
         {
             "name": "observations",
-            "usage": "lexcore observations [MODULE-PREFIX]",
-            "does": "Print the observations recorded in the registry.",
+            "usage": "lexcore observations [MODULE-PREFIX] [--format text|markdown]",
+            "does": "Print the observations recorded in the registry as text or Markdown.",
         },
         {
             "name": "check-imports",

@@ -200,7 +200,12 @@ def cmd_registry(a) -> int:
 
 
 def cmd_observations(a) -> int:
-    text = registry.render_observations(_root(a.corpus), a.prefix or "")
+    root = _root(a.corpus)
+    prefix = a.prefix or ""
+    if a.format == "markdown":
+        text = registry.render_observations_markdown(root, prefix, corpus=a.corpus)
+    else:
+        text = registry.render_observations(root, prefix)
     print(text or "no observations")
     return 0
 
@@ -291,6 +296,12 @@ def build_parser() -> argparse.ArgumentParser:
 
     s = sub.add_parser("observations", help="print recorded observations")
     s.add_argument("prefix", nargs="?", help="only modules starting with this")
+    s.add_argument(
+        "--format",
+        choices=["text", "markdown"],
+        default="text",
+        help="output format (default: text)",
+    )
     s.set_defaults(func=cmd_observations)
 
     s = sub.add_parser(

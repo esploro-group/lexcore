@@ -140,3 +140,45 @@ def render_observations(root: Path, prefix: str = "") -> str:
             lines.append(f"  declared: {o['decl']} ({m['module']})")
             blocks.append("\n".join(lines))
     return "\n\n".join(blocks)
+
+
+def _source_urls(root: Path, corpus: Path | None = None) -> dict[str, str]:
+    corpus_dir = corpus or root / "corpus"
+    if not (corpus_dir / "MANIFEST.json").is_file():
+        return {}
+    c = load_corpus(corpus_dir)
+    return {pid: p.source_url for pid, p in c.provisions.items() if p.source_url}
+
+
+def render_observations_markdown(root: Path, prefix: str = "", corpus: Path | None = None) -> str:
+    """The registry's observations formatted as Markdown for reviews, issues and docs."""
+    urls = _source_urls(root, corpus)
+    blocks: list[str] = []
+    for m in load(root).get("modules", []):
+        if prefix and not m["module"].startswith(prefix):
+            continue
+        for o in m.get("observations", []):
+            pid = o["provision"]
+            url = o.get("source_url") or urls.get(pid)
+            prov_ref = f"[`{pid}`]({url})" if url else f"`{pid}`"
+            lines = [
+                f"### `{o['id']}` (`{o['kind']}`)",
+                "",
+                f"- **Provision:** {prov_ref} (`sha256 {o['sha256']}`)",
+                f"- **Declared:** `{o['decl']}` (`{m['module']}`)",
+                "",
+            ]
+            quote_lines = o["quote"].splitlines() or [""]
+            lines.extend(f"> {ql}" if ql else ">" for ql in quote_lines)
+            lines.extend(["", f"**Interpretation:** {o['interpretation']}"])
+            if o.get("alternatives"):
+                lines.append("")
+                lines.append("**Alternatives rejected:**")
+                for a in o["alternatives"]:
+                    lines.append(f"- {a['reading']} — rejected: {a['rejected_because']}")
+            lines.extend(["", f"**Effect:** {o['effect']}"])
+            if o.get("affects"):
+                affected = ", ".join(f"`{name}`" for name in o["affects"])
+                lines.extend(["", f"**Affects:** {affected}"])
+            blocks.append("\n".join(lines))
+    return "\n\n".join(blocks)

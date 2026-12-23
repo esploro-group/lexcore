@@ -80,3 +80,19 @@ def test_checked_at_survives_a_rebuild(corpus_copy):
     path.write_text(json.dumps(data))
     assert build_manifest(corpus_copy)["docs"][0]["checked_at"] == "2026-12-01"
     assert verify(corpus_copy).ok
+
+
+@pytest.mark.parametrize("bad", [b'{"id": "x"', b"[]", b'{"id": "\xe2\x80'])
+def test_malformed_line_is_reported_and_other_documents_are_checked(corpus_copy, bad):
+    f = corpus_copy / "legislation-uk" / "ukpga-2000-8-section-21.jsonl"
+    lineno = len(f.read_bytes().splitlines()) + 1
+    with f.open("ab") as fh:
+        fh.write(bad + b"\n")
+    other = corpus_copy / "ecfr" / "17-CFR-230.503.jsonl"
+    other.write_bytes(other.read_bytes() + b"{\n")
+    rep = verify(corpus_copy)
+    assert not rep.ok
+    assert len(rep.errors) == 2
+    assert any(f"{f.name}:{lineno}: invalid JSON" in e for e in rep.errors)
+    assert any(other.name in e for e in rep.errors)
+    assert rep.docs == len(load_manifest(corpus_copy)["docs"])

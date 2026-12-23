@@ -2,8 +2,9 @@
 
 Checks, for every document listed in ``corpus/MANIFEST.json``:
 
-* the file exists, and its manifest entry (counts, content digest, licence, attribution, ...) is
-  exactly what the file yields today (``checked_at`` excepted: it is recorded, not derived);
+* the file exists and every line in it is a JSON object;
+* its manifest entry (counts, content digest, licence, attribution, ...) is exactly what the file
+  yields today (``checked_at`` excepted: it is recorded, not derived);
 * every provision whose text is redistributed (``store_text``) has
   ``sha256 == sha256(normalise(text))``, and every marker's text is the span it claims;
 * no such provision has empty text (``sha256("")``, the hash of nothing) unless it is marked
@@ -22,6 +23,7 @@ import json
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from .corpus import CorpusError
 from .hashing import child_ids, derived_hashes, normalise_text, text_sha256
 from .ingest.core import read_corpus
 from .ingest.manifest import ManifestError, doc_entry, load_manifest
@@ -70,7 +72,12 @@ def verify(corpus: str | Path) -> VerifyReport:
             rep.errors.append(f"{rel}: listed in the manifest but missing")
             continue
         rep.docs += 1
-        fresh = doc_entry(path, root, entry.get("checked_at"))
+        try:
+            fresh = doc_entry(path, root, entry.get("checked_at"))
+            provs = read_corpus(path)
+        except CorpusError as e:
+            rep.errors.append(str(e))
+            continue
         for k in sorted(set(fresh) | set(entry)):
             if fresh.get(k) != entry.get(k):
                 rep.errors.append(
@@ -80,7 +87,6 @@ def verify(corpus: str | Path) -> VerifyReport:
             rep.errors.append(f"{rel}: no licence recorded")
         if not entry.get("attribution"):
             rep.errors.append(f"{rel}: no attribution recorded")
-        provs = read_corpus(path)
         rep.errors.extend(check_containers(provs))
         for p in provs:
             rep.provisions += 1

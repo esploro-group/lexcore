@@ -27,3 +27,13 @@ def test_export(tmp_path, capsys):
     with pytest.raises(SystemExit) as exc:
         main([*args, "--filter", "unknown=value"])
     assert exc.value.code == 2
+
+
+def test_export_names_the_malformed_line(tmp_path, capsys):
+    bad = tmp_path / "input.jsonl"
+    bad.write_text('{"id": "a"}\n\n{"id": "x"\n', encoding="utf-8")
+    assert main(["--corpus", str(tmp_path), "export", "--jsonl"]) == 1
+    result = capsys.readouterr()
+    assert result.out == ""
+    assert result.err.startswith(f"error: {bad}:3: invalid JSON (")
+    assert result.err.count("\n") == 1

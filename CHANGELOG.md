@@ -7,6 +7,8 @@ Lake package, the Python package and the agent plugin. Release tags are `v0.x.y`
 
 ## Unreleased
 
+- `lexcore verify` and `lexcore export --jsonl` name the file and line of a malformed corpus line
+  instead of crashing with a traceback; `verify` still checks the other documents (#123).
 - `lexcore observations [MODULE-PREFIX] --format markdown` renders recorded observations as
   Markdown with linked provision source URLs, blockquoted verbatim quotes, rejected
   alternatives, effects and affected definitions (#3).

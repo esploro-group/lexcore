@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 from . import drift, leangen, registry
-from .corpus import default_corpus_dir
+from .corpus import CorpusError, default_corpus_dir
 from .ingest.manifest import load_manifest
 from .verify import verify
 
@@ -324,7 +324,7 @@ def main(argv: list[str] | None = None) -> int:
         a.corpus = default_corpus_dir(local_dir=Path("corpus"))
     try:
         return a.func(a)
-    except FileNotFoundError as e:
+    except (FileNotFoundError, CorpusError) as e:
         print(f"error: {e}", file=sys.stderr)
         return 1
 

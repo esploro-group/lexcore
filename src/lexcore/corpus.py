@@ -121,6 +121,17 @@ def split_marker_ref(ref: str) -> tuple[str, str]:
     return pid, mid
 
 
+def parse_line(line: bytes, path: str | Path, lineno: int) -> dict:
+    """One corpus line as a JSON object, or a ``CorpusError`` naming the file and the line."""
+    try:
+        row = json.loads(line.decode("utf-8"))
+    except ValueError as e:  # JSONDecodeError or UnicodeDecodeError (a truncated character)
+        raise CorpusError(f"{path}:{lineno}: invalid JSON ({e})") from e
+    if not isinstance(row, dict):
+        raise CorpusError(f"{path}:{lineno}: invalid JSON (not an object)")
+    return row
+
+
 def read_jsonl(path: str | Path) -> list[Provision]:
     out: list[Provision] = []
     p = Path(path)
@@ -239,10 +250,10 @@ def export_lines(root: Path, filters: list[tuple[str, str]]) -> list[bytes]:
     rows = []
     for file in root.rglob("*.jsonl"):
         with file.open("rb") as stream:
-            for line in stream:
+            for lineno, line in enumerate(stream, 1):
                 if not line.strip():
                     continue
-                record = json.loads(line)
+                record = parse_line(line, file, lineno)
                 if all(
                     fnmatchcase("/".join(record["path"]) if key == "path" else record[key], pattern)
                     for key, pattern in filters

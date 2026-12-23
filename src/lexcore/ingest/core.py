@@ -11,6 +11,7 @@ from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
 
+from ..corpus import parse_line
 from ..hashing import child_ids, derived_hashes
 from .markers import RefHit, detect_markers
 from .normalize import normalize_ws, sha256_text, slugify
@@ -333,7 +334,8 @@ def read_corpus(path: str | os.PathLike) -> list[dict]:
     p = Path(path)
     if not p.exists():
         return []
-    return [json.loads(line) for line in p.read_text(encoding="utf-8").splitlines() if line.strip()]
+    lines = p.read_bytes().splitlines()
+    return [parse_line(line, p, n) for n, line in enumerate(lines, 1) if line.strip()]
 
 
 def write_corpus(provisions: list[dict], path: str | os.PathLike) -> Path:

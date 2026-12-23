@@ -30,6 +30,9 @@ from .ingest.core import read_corpus
 from .ingest.manifest import load_manifest
 
 MAX_DIFF_LINES = 40
+MAX_CHANGED_LINES = 20
+MAX_DIFF_PREVIEW_LINES = 12
+MAX_LISTED = 50
 
 
 @dataclass
@@ -94,6 +97,36 @@ def compare(entry: dict, pinned: list[dict], fresh: list[dict]) -> DocDrift:
     if d.changed or d.added or d.removed:
         d.status = "drift"
     return d
+
+
+def result_lines(d: DocDrift, json_path: str | None = None) -> list[str]:
+    """Console lines for one document from ``lexcore fetch``.
+
+    A changed-provision list or diff that is cut short ends with a line saying how much was
+    left out; nothing is added when the list fits.
+    """
+    line = f"{d.status:14} {d.source} {d.doc}"
+    if d.status == "drift":
+        line += f": {len(d.changed)} changed, {len(d.added)} added, {len(d.removed)} removed"
+    elif d.reason:
+        line += f": {d.reason}"
+    lines = [line]
+    for c in d.changed[:MAX_CHANGED_LINES]:
+        lines.append(f"    changed {c['id']}")
+        diff = c.get("diff", [])
+        for ln in diff[:MAX_DIFF_PREVIEW_LINES]:
+            lines.append(f"      {ln}")
+        if len(diff) > MAX_DIFF_PREVIEW_LINES:
+            left = len(diff) - MAX_DIFF_PREVIEW_LINES
+            unit = "line" if left == 1 else "lines"
+            lines.append(f"      ... {left} more diff {unit}")
+    extra = len(d.changed) - MAX_CHANGED_LINES
+    if extra > 0:
+        noun = "provision" if extra == 1 else "provisions"
+        lines.append(
+            f"    ... and {extra} more changed {noun} (see --json {json_path or 'PATH'} for all)"
+        )
+    return lines
 
 
 def check_doc(corpus: Path, entry: dict, fetcher=None) -> DocDrift:
@@ -205,6 +238,7 @@ def issue_body(d: DocDrift, citers: dict[str, list[dict]], run_url: str = "") ->
         w.append("### Changed provisions")
         w.append("")
         lines_left = MAX_DIFF_LINES * 4
+        skipped = 0
         for c in d.changed:
             w.append(f"#### `{c['id']}`")
             w.append(f"pinned `{c['pinned_sha256']}` → source `{c['source_sha256']}`")
@@ -212,15 +246,37 @@ def issue_body(d: DocDrift, citers: dict[str, list[dict]], run_url: str = "") ->
                 diff = c["diff"][:MAX_DIFF_LINES]
                 lines_left -= len(diff)
                 w += ["", "```diff", *diff, "```"]
+                if len(c["diff"]) > MAX_DIFF_LINES:
+                    w.append(f"... diff cut after {MAX_DIFF_LINES} lines")
+            elif "diff" in c:
+                skipped += 1
             elif not d.store_text:
                 w.append("(text not redistributed under its licence: compare at the source)")
             w.append("")
+        if skipped:
+            noun = "provision" if skipped == 1 else "provisions"
+            w.append(
+                f"... diffs for {skipped} more changed {noun} not shown: the "
+                f"{MAX_DIFF_LINES * 4}-line diff budget for this issue ran out "
+                f"(run lexcore fetch {d.doc} --json PATH for the full list)"
+            )
+            w.append("")
     if d.added:
         w.append("### Added at source")
-        w += [f"- `{pid}`" for pid in d.added[:50]]
+        w += [f"- `{pid}`" for pid in d.added[:MAX_LISTED]]
+        if len(d.added) > MAX_LISTED:
+            w.append(
+                f"- ... and {len(d.added) - MAX_LISTED} more "
+                f"(run lexcore fetch {d.doc} --json PATH for the full list)"
+            )
         w.append("")
     if d.removed:
         w.append("### Removed at source")
-        w += [f"- `{pid}`" for pid in d.removed[:50]]
+        w += [f"- `{pid}`" for pid in d.removed[:MAX_LISTED]]
+        if len(d.removed) > MAX_LISTED:
+            w.append(
+                f"- ... and {len(d.removed) - MAX_LISTED} more "
+                f"(run lexcore fetch {d.doc} --json PATH for the full list)"
+            )
         w.append("")
     return "\n".join(w).rstrip() + "\n"

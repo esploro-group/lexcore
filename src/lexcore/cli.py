@@ -139,16 +139,8 @@ def cmd_fetch(a) -> int:
     finally:
         fetcher.close()
     for r in results:
-        line = f"{r.status:14} {r.source} {r.doc}"
-        if r.status == "drift":
-            line += f": {len(r.changed)} changed, {len(r.added)} added, {len(r.removed)} removed"
-        elif r.reason:
-            line += f": {r.reason}"
-        print(line)
-        for c in r.changed[:20]:
-            print(f"    changed {c['id']}")
-            for ln in c.get("diff", [])[:12]:
-                print(f"      {ln}")
+        for ln in drift.result_lines(r, a.json):
+            print(ln)
     if a.json:
         Path(a.json).write_text(
             json.dumps([r.as_dict() for r in results], indent=2, ensure_ascii=False) + "\n",

@@ -65,6 +65,153 @@ def test_withheld_text_is_never_put_in_an_issue():
     assert "likely to have" not in drift.issue_body(d, {})
 
 
+def test_withheld_text_has_no_diff_or_cut_note():
+    pinned, fresh = amended()
+    e = {**entry(), "store_text": False}
+    d = drift.compare(e, pinned, fresh)
+    assert d.changed and "diff" not in d.changed[0]
+    body = drift.issue_body(d, {})
+    assert "```diff" not in body
+    assert "likely to have" not in body
+    assert "diff cut" not in body
+    assert "diffs for" not in body
+
+
+def test_issue_body_says_when_added_and_removed_lists_are_cut():
+    d = drift.DocDrift(S21, "legislation-uk", "ukpga/2000/8/section/21", "drift")
+    d.added = [f"uk:{i}" for i in range(60)]
+    d.removed = [f"uk:old-{i}" for i in range(55)]
+    body = drift.issue_body(d, {})
+    added_section, removed_section = body.split("### Removed at source")
+    fetch = "run lexcore fetch ukpga/2000/8/section/21 --json PATH for the full list"
+    assert added_section.count("- `uk:") == 50
+    assert f"- ... and 10 more ({fetch})" in added_section
+    assert removed_section.count("- `uk:old-") == 50
+    assert f"- ... and 5 more ({fetch})" in removed_section
+
+
+def test_issue_body_says_when_a_diff_is_cut():
+    pinned, fresh = amended()
+    d = drift.compare(entry(), pinned, fresh)
+    d.changed[0]["diff"] = [f"+line {i}" for i in range(drift.MAX_DIFF_LINES + 3)]
+    body = drift.issue_body(d, {})
+    assert "```diff" in body
+    assert f"... diff cut after {drift.MAX_DIFF_LINES} lines" in body
+    assert f"+line {drift.MAX_DIFF_LINES - 1}" in body
+    assert f"+line {drift.MAX_DIFF_LINES}" not in body
+
+
+def test_issue_body_says_when_the_diff_budget_runs_out():
+    d = drift.DocDrift(S21, "legislation-uk", "ukpga/2000/8/section/21", "drift")
+    d.changed = [
+        {
+            "id": f"uk:{i}",
+            "pinned_sha256": "a",
+            "source_sha256": "b",
+            "diff": [f"+{i}-{j}" for j in range(drift.MAX_DIFF_LINES)],
+        }
+        for i in range(6)
+    ]
+    body = drift.issue_body(d, {})
+    assert body.count("```diff") == 4
+    assert "diffs for 2 more changed provisions not shown" in body
+    assert "160-line diff budget" in body
+
+
+def test_result_lines_say_when_the_changed_list_is_cut():
+    d = drift.DocDrift(S21, "legislation-uk", "ukpga/2000/8/section/21", "drift")
+    d.changed = [
+        {"id": f"uk:{i}", "pinned_sha256": "a", "source_sha256": "b", "diff": []} for i in range(25)
+    ]
+    lines = drift.result_lines(d)
+    assert lines[0].endswith("25 changed, 0 added, 0 removed")
+    assert sum(1 for ln in lines if ln.startswith("    changed ")) == 20
+    assert "    ... and 5 more changed provisions (see --json PATH for all)" in lines
+    assert "uk:20" not in "\n".join(lines)
+
+
+def test_result_lines_say_when_a_diff_is_cut():
+    d = drift.DocDrift(S21, "legislation-uk", "ukpga/2000/8/section/21", "drift")
+    d.changed = [
+        {
+            "id": "uk:1",
+            "pinned_sha256": "a",
+            "source_sha256": "b",
+            "diff": [f"+{i}" for i in range(drift.MAX_DIFF_PREVIEW_LINES + 18)],
+        }
+    ]
+    lines = drift.result_lines(d)
+    assert sum(1 for ln in lines if ln.startswith("      +")) == drift.MAX_DIFF_PREVIEW_LINES
+    assert "      ... 18 more diff lines" in lines
+
+
+def test_result_lines_add_no_cut_note_when_the_list_fits():
+    pinned, fresh = amended()
+    d = drift.compare(entry(), pinned, fresh)
+    lines = drift.result_lines(d)
+    assert not any("more" in ln for ln in lines)
+    body = drift.issue_body(d, {})
+    assert "more (" not in body and "diff cut" not in body and "diffs for" not in body
+
+
+def test_result_lines_use_the_json_path_when_one_is_given():
+    d = drift.DocDrift(S21, "legislation-uk", "ukpga/2000/8/section/21", "drift")
+    d.changed = [
+        {"id": f"uk:{i}", "pinned_sha256": "a", "source_sha256": "b", "diff": []} for i in range(21)
+    ]
+    lines = drift.result_lines(d, "drift.json")
+    assert "    ... and 1 more changed provision (see --json drift.json for all)" in lines
+
+
+def drift_with_changed(n, diff_lines=0):
+    d = drift.DocDrift(S21, "legislation-uk", "ukpga/2000/8/section/21", "drift")
+    d.changed = [
+        {
+            "id": f"uk:{i}",
+            "pinned_sha256": "a",
+            "source_sha256": "b",
+            "diff": [f"+{i}-{j}" for j in range(diff_lines)],
+        }
+        for i in range(n)
+    ]
+    return d
+
+
+def test_changed_list_has_no_cut_note_at_20_and_one_at_21():
+    lines20 = drift.result_lines(drift_with_changed(20))
+    assert sum(1 for ln in lines20 if ln.startswith("    changed ")) == 20
+    assert not any("more changed" in ln for ln in lines20)
+    lines21 = drift.result_lines(drift_with_changed(21))
+    assert sum(1 for ln in lines21 if ln.startswith("    changed ")) == 20
+    assert "    ... and 1 more changed provision (see --json PATH for all)" in lines21
+
+
+def test_diff_preview_has_no_cut_note_at_12_lines_and_one_at_13():
+    lines12 = drift.result_lines(drift_with_changed(1, 12))
+    assert not any("more diff line" in ln for ln in lines12)
+    lines13 = drift.result_lines(drift_with_changed(1, 13))
+    assert "      ... 1 more diff line" in lines13
+
+
+def test_issue_diff_cut_note_absent_at_40_lines_and_present_at_41():
+    d40 = drift_with_changed(1, drift.MAX_DIFF_LINES)
+    assert "diff cut" not in drift.issue_body(d40, {})
+    d41 = drift_with_changed(1, drift.MAX_DIFF_LINES + 1)
+    assert f"... diff cut after {drift.MAX_DIFF_LINES} lines" in drift.issue_body(d41, {})
+
+
+def test_added_and_removed_lists_are_cut_only_past_50():
+    d = drift_with_changed(1)
+    d.added = [f"uk:new-{i}" for i in range(50)]
+    d.removed = [f"uk:old-{i}" for i in range(50)]
+    body50 = drift.issue_body(d, {})
+    assert "more (run lexcore fetch" not in body50
+    d.added.append("uk:new-50")
+    d.removed.append("uk:old-50")
+    body51 = drift.issue_body(d, {})
+    assert body51.count("- ... and 1 more (run lexcore fetch") == 2
+
+
 @pytest.mark.parametrize(
     "exc,status",
     [

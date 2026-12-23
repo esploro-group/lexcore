@@ -7,6 +7,8 @@ Lake package, the Python package and the agent plugin. Release tags are `v0.x.y`
 
 ## Unreleased
 
+- `lexcore fetch` and source-drift issues say how many changed, added or removed provisions and
+  diff lines were left out when a list is cut short (#128).
 - `lexcore verify` and `lexcore export --jsonl` name the file and line of a malformed corpus line
   instead of crashing with a traceback; `verify` still checks the other documents (#123).
 - `lexcore observations [MODULE-PREFIX] --format markdown` renders recorded observations as

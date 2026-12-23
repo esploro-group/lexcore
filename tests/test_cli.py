@@ -1,6 +1,9 @@
 import json
+import shutil
 
 from lexcore.cli import main
+
+from .conftest import CORPUS
 
 
 def test_verify(capsys):
@@ -23,6 +26,23 @@ def test_show(capsys):
     assert out["lean"] == "Lexcore.Corpus.LegislationUK.Ukpga_2000_8_s21.s21_2_a"
     assert any(c["module"] == "Lexcore.UK.FSMA.S21" for c in out["cited_by"])
     assert main(["show", "no:such"]) == 1
+
+
+def test_show_exits_nonzero_when_text_does_not_match_hash(tmp_path, capsys):
+    corpus = tmp_path / "corpus"
+    shutil.copytree(CORPUS, corpus)
+    f = corpus / "legislation-uk" / "ukpga-2000-8-section-21.jsonl"
+    rows = [json.loads(line) for line in f.read_text(encoding="utf-8").splitlines()]
+    for row in rows:
+        if row["id"].endswith("section/21(1)"):
+            row["text"] += " TAMPERED"
+    f.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
+    pid = "legislation-uk:ukpga/2000/8/section/21(1)"
+    assert main(["--corpus", str(corpus), "show", pid]) == 1
+    capsys.readouterr()
+    assert main(["--corpus", str(corpus), "show", pid, "--json"]) == 1
+    out = json.loads(capsys.readouterr().out)
+    assert out["sha256_verified"] is False
 
 
 def test_gen_lean_check_registry_and_observations(capsys):

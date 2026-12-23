@@ -64,7 +64,7 @@ def cmd_show(a) -> int:
     hash_ok, cited = out["sha256_verified"], out["cited_by"]
     if a.json:
         print(json.dumps(out, indent=2, ensure_ascii=False))
-        return 0
+        return 0 if hash_ok is not False else 1
     print(f"{out['id']}  [{out['kind']}]  {out['heading'] or ''}")
     print(f"  doc {out['doc']}, as of {out['as_of']}, licence {out['licence']}")
     check = {True: "verified", False: "MISMATCH", None: "text withheld"}[hash_ok]

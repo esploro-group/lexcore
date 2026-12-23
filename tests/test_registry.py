@@ -54,3 +54,56 @@ def test_citers_index():
     assert any(r["what"].startswith("observation") for r in refs)
     text = registry.render_observations(REPO, "Lexcore.UK")
     assert "[scope] uk.fsma.s21.territorial-limit" in text
+
+
+def test_render_observations_markdown_fixture(tmp_path):
+    root = tmp_path / "repo"
+    (root / "index").mkdir(parents=True)
+    reg = {
+        "schema": "lexcore-registry/1",
+        "modules": [
+            {
+                "module": "Lexcore.Example.Rule",
+                "citations": [],
+                "observations": [
+                    {
+                        "id": "ex.rule.test-obs",
+                        "kind": "ambiguity",
+                        "provision": "example:doc/section/1",
+                        "sha256": "a" * 64,
+                        "provision_sha256": "a" * 64,
+                        "source_url": "https://example.test/doc#s1",
+                        "quote": "A firm must keep records.",
+                        "interpretation": "Applies to every regulated firm.",
+                        "alternatives": [
+                            {
+                                "reading": "Limit to retail firms only.",
+                                "rejected_because": "The section text draws no retail boundary.",
+                            },
+                            {
+                                "reading": "Make recordkeeping optional.",
+                                "rejected_because": "'must' is mandatory.",
+                            },
+                        ],
+                        "effect": "Sets `mustKeepRecords = true`.",
+                        "affects": ["Lexcore.Example.Rule.mustKeepRecords"],
+                        "decl": "Lexcore.Example.Rule.obs1",
+                    }
+                ],
+            }
+        ],
+    }
+    (root / "index" / "registry.json").write_text(json.dumps(reg), encoding="utf-8")
+
+    md = registry.render_observations_markdown(root, "Lexcore.Example")
+    assert "### `ex.rule.test-obs` (`ambiguity`)" in md
+    assert "[`example:doc/section/1`](https://example.test/doc#s1)" in md
+    assert "> A firm must keep records." in md
+    assert "**Interpretation:** Applies to every regulated firm." in md
+    assert "**Alternatives rejected:**" in md
+    assert (
+        "- Limit to retail firms only. — rejected: The section text draws no retail boundary." in md
+    )
+    assert "- Make recordkeeping optional. — rejected: 'must' is mandatory." in md
+    assert "**Effect:** Sets `mustKeepRecords = true`." in md
+    assert "**Affects:** `Lexcore.Example.Rule.mustKeepRecords`" in md

@@ -101,6 +101,12 @@ def test_gen_lean_check_registry_and_observations(capsys):
     assert main(["registry", "--check"]) == 0
     assert main(["observations", "Lexcore.UK.FSMA.S21"]) == 0
     assert "[carve-out] uk.fsma.s21.authorised-person" in capsys.readouterr().out
+    assert main(["observations", "Lexcore.UK.FSMA.S21", "--format", "markdown"]) == 0
+    md = capsys.readouterr().out
+    assert "### `uk.fsma.s21.authorised-person` (`carve-out`)" in md
+    assert "https://www.legislation.gov.uk/" in md
+    assert "**Interpretation:**" in md
+    assert "**Affects:**" in md
 
 
 def test_guide(capsys):

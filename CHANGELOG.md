@@ -7,6 +7,8 @@ Lake package, the Python package and the agent plugin. Release tags are `v0.x.y`
 
 ## Unreleased
 
+- `tests/test_registry.py` checks that every cited provision with exception markers has an
+  observation in the same module. The 30 current gaps are listed as known, each with a reason (#1).
 - `lexcore fetch` and source-drift issues say how many changed, added or removed provisions and
   diff lines were left out when a list is cut short (#128).
 - `lexcore verify` and `lexcore export --jsonl` name the file and line of a malformed corpus line

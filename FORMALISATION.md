@@ -71,6 +71,8 @@ The structure of `Observation` enforces some of this, and so do the checks:
   the text ("the text says 'applies only if'"), not to convenience.
 - `effect` names the facts, conditions or exceptions the choice creates. `affects` lists them as
   ``` ``name ``` so they must exist.
+- `tests/test_registry.py` fails when a module cites a provision with exception markers and has no
+  observation on that provision, unless the gap is in its list of known gaps.
 
 If you are unsure whether something needs an observation, it does.
 

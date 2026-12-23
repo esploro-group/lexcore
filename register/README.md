@@ -266,7 +266,8 @@ stays `unverified`. Revisit only if the maintainers decide to.
 - **[kr] Build a law.go.kr Open API connector.** Register the server, then pin the FCPA, FSCMA, PIPA Art. 37-2,
   Credit Information Act Art. 36-2 and the AI Basic Act. Include the FSC administrative rules (outsourcing,
   e-finance).
-- **[nz] Build a New Zealand Legislation API connector.** Request a PCO API key, then read version records from
+- **[nz] Build a New Zealand Legislation API connector**
+  ([#131](https://github.com/esploro-group/lexcore/issues/131)). Request a PCO API key, then read version records from
   `api.legislation.govt.nz/v0` and fetch the PCO XML. Pin FMC Act Schedule 1 cl. 3 and subpart 6A (CoFI), the FMC
   Regulations 2014, AML/CFT Act ss.58-59 and Privacy Act s.22 (IPPs incl. 3A). RBNZ BS11 and FMA material stay
   hash-only.

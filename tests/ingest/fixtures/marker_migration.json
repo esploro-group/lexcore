@@ -4,7 +4,7 @@
  "totals": {
   "added": 0,
   "removed": 0,
-  "unchanged": 3541,
+  "unchanged": 3602,
   "reclassified": 0
  },
  "docs": [
@@ -472,6 +472,112 @@
    },
    "after_by_kind": {
     "transitional": 2
+   }
+  },
+  {
+   "path": "ecfr/17-CFR-242.105.jsonl",
+   "doc": "17 CFR 242.105",
+   "provisions": 18,
+   "provisions_without_context": 0,
+   "markers_before": 10,
+   "markers_after": 10,
+   "added": 0,
+   "removed": 0,
+   "unchanged": 10,
+   "reclassified": 0,
+   "added_by_kind": {},
+   "removed_by_kind": {},
+   "before_by_kind": {
+    "does_not_apply": 4,
+    "exemption": 6
+   },
+   "after_by_kind": {
+    "does_not_apply": 4,
+    "exemption": 6
+   }
+  },
+  {
+   "path": "ecfr/17-CFR-242.200.jsonl",
+   "doc": "17 CFR 242.200",
+   "provisions": 28,
+   "provisions_without_context": 0,
+   "markers_before": 8,
+   "markers_after": 8,
+   "added": 0,
+   "removed": 0,
+   "unchanged": 8,
+   "reclassified": 0,
+   "added_by_kind": {},
+   "removed_by_kind": {},
+   "before_by_kind": {
+    "exemption": 1,
+    "provided_that": 6,
+    "unless": 1
+   },
+   "after_by_kind": {
+    "exemption": 1,
+    "provided_that": 6,
+    "unless": 1
+   }
+  },
+  {
+   "path": "ecfr/17-CFR-242.203.jsonl",
+   "doc": "17 CFR 242.203",
+   "provisions": 39,
+   "provisions_without_context": 0,
+   "markers_before": 32,
+   "markers_after": 32,
+   "added": 0,
+   "removed": 0,
+   "unchanged": 32,
+   "reclassified": 0,
+   "added_by_kind": {},
+   "removed_by_kind": {},
+   "before_by_kind": {
+    "does_not_apply": 3,
+    "except": 5,
+    "exemption": 14,
+    "provided_that": 5,
+    "reasonable_belief": 2,
+    "transitional": 1,
+    "unless": 2
+   },
+   "after_by_kind": {
+    "does_not_apply": 3,
+    "except": 5,
+    "exemption": 14,
+    "provided_that": 5,
+    "reasonable_belief": 2,
+    "transitional": 1,
+    "unless": 2
+   }
+  },
+  {
+   "path": "ecfr/17-CFR-242.204.jsonl",
+   "doc": "17 CFR 242.204",
+   "provisions": 19,
+   "provisions_without_context": 0,
+   "markers_before": 11,
+   "markers_after": 11,
+   "added": 0,
+   "removed": 0,
+   "unchanged": 11,
+   "reclassified": 0,
+   "added_by_kind": {},
+   "removed_by_kind": {},
+   "before_by_kind": {
+    "does_not_apply": 3,
+    "except": 2,
+    "exemption": 2,
+    "provided_that": 3,
+    "subject_to": 1
+   },
+   "after_by_kind": {
+    "does_not_apply": 3,
+    "except": 2,
+    "exemption": 2,
+    "provided_that": 3,
+    "subject_to": 1
    }
   },
   {

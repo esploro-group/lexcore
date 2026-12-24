@@ -87,6 +87,35 @@ instruments:
     formalisation_value: medium
     verified: opened
     notes: "Disclosure, care, conflict of interest and compliance obligations. Form CRS at 240.17a-14. Esploro Reg BI rule pack."
+  - id: us-reg-sho
+    title: "Regulation SHO - Rules 200, 203 and 204 (17 CFR 242.200, 242.203 and 242.204)"
+    domain: [securities]
+    issuer: SEC
+    type: regulation
+    binding: true
+    url: "https://www.ecfr.gov/current/title-17/chapter-II/part-242"
+    as_at: "2026-12-04"
+    machine_readable: true
+    formalisation_value: high
+    verified: opened
+    notes: >-
+      Short-sale definitions and marking, locate and delivery requirements, and close-out requirements.
+      Pinned from the GovInfo eCFR volume dated 2026-12-04, retrieved on 2026-12-24. The connector records section versions
+      2016-12-31 for Rules 200 and 203, and 2024-06-14 for Rule 204.
+  - id: us-rule105
+    title: "Rule 105 - Short selling in connection with a public offering (17 CFR 242.105)"
+    domain: [securities]
+    issuer: SEC
+    type: regulation
+    binding: true
+    url: "https://www.ecfr.gov/current/title-17/section-242.105"
+    as_at: "2026-12-04"
+    machine_readable: true
+    formalisation_value: high
+    verified: opened
+    notes: >-
+      Pinned from the GovInfo eCFR volume dated 2026-12-04, retrieved on 2026-12-24.
+      The connector records section version 2024-06-14.
   - id: us-ia-marketing
     title: "Investment Adviser Marketing Rule (17 CFR 275.206(4)-1)"
     domain: [consumer]

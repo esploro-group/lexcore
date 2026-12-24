@@ -15,6 +15,10 @@ import Lexcore.Corpus.Ecfr.CFR17_230_905
 import Lexcore.Corpus.Ecfr.CFR17_240_15c3_5
 import Lexcore.Corpus.Ecfr.CFR17_240_15l_1
 import Lexcore.Corpus.Ecfr.CFR17_240_17a_14
+import Lexcore.Corpus.Ecfr.CFR17_242_105
+import Lexcore.Corpus.Ecfr.CFR17_242_200
+import Lexcore.Corpus.Ecfr.CFR17_242_203
+import Lexcore.Corpus.Ecfr.CFR17_242_204
 import Lexcore.Corpus.Ecfr.CFR17_275_204_5
 import Lexcore.Corpus.Ecfr.CFR17_275_206_4_1
 import Lexcore.Corpus.Egov.Fiea_art29
@@ -65,6 +69,10 @@ def all : List Provision :=
   Lexcore.Corpus.Ecfr.CFR17_240_15c3_5.all ++
   Lexcore.Corpus.Ecfr.CFR17_240_15l_1.all ++
   Lexcore.Corpus.Ecfr.CFR17_240_17a_14.all ++
+  Lexcore.Corpus.Ecfr.CFR17_242_105.all ++
+  Lexcore.Corpus.Ecfr.CFR17_242_200.all ++
+  Lexcore.Corpus.Ecfr.CFR17_242_203.all ++
+  Lexcore.Corpus.Ecfr.CFR17_242_204.all ++
   Lexcore.Corpus.Ecfr.CFR17_275_204_5.all ++
   Lexcore.Corpus.Ecfr.CFR17_275_206_4_1.all ++
   Lexcore.Corpus.Egov.Fiea_art29.all ++

@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="344" viewBox="0 0 1200 344"
-  role="img" aria-label="Coverage by jurisdiction. 36 documents · 12,056 provisions, each hash-checked · 13 Lean modules · 162 written observations.">
+  role="img" aria-label="Coverage by jurisdiction. 40 documents · 12,160 provisions, each hash-checked · 13 Lean modules · 162 written observations.">
 <rect x="0.5" y="0.5" width="1199" height="343" rx="18" fill="#fbfaf7" stroke="#e4dfd2"/>
 <text x="40" y="56" font-family="Georgia, 'Times New Roman', serif" font-size="28" font-weight="700" fill="#14324f">What the corpus covers today</text>
-<text x="40" y="86" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#5b6b7b">36 documents · 12,056 provisions, each hash-checked · 13 Lean modules · 162 written observations</text>
+<text x="40" y="86" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#5b6b7b">40 documents · 12,160 provisions, each hash-checked · 13 Lean modules · 162 written observations</text>
 <g transform="translate(40 112)">
   <rect width="152" height="176" rx="12" fill="#ffffff" stroke="#e4dfd2"/>
   <rect width="152" height="6" rx="3" fill="#b79b52"/>
@@ -28,8 +28,8 @@
   <rect width="152" height="6" rx="3" fill="#b79b52"/>
   <text x="16" y="46" font-family="Georgia, 'Times New Roman', serif" font-size="30" font-weight="700" fill="#14324f">US</text>
   <text x="16" y="68" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#5b6b7b">United States</text>
-  <text x="16" y="102" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#14324f"><tspan font-weight="700">21</tspan> documents</text>
-  <text x="16" y="124" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#14324f"><tspan font-weight="700">720</tspan> provisions</text>
+  <text x="16" y="102" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#14324f"><tspan font-weight="700">25</tspan> documents</text>
+  <text x="16" y="124" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#14324f"><tspan font-weight="700">824</tspan> provisions</text>
   <text x="16" y="146" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#14324f"><tspan font-weight="700">3</tspan> Lean modules</text>
   <text x="16" y="164" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#5b6b7b">41 observations</text>
 </g>

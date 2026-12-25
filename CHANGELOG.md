@@ -7,6 +7,9 @@ Lake package, the Python package and the agent plugin. Release tags are `v0.x.y`
 
 ## Unreleased
 
+- Draft formalisation of the Rule 203(b)(1) locate and documentation requirements,
+  with pinned observations and fail-closed verdict examples.
+
 - Corpus: pin 17 CFR 242.105, 242.200, 242.203 and 242.204 (Rule 105 and Regulation SHO)
   from the GovInfo eCFR volume dated 2026-12-04 and retrieved on 2026-12-24 (#110).
 - `tests/test_registry.py` checks that every cited provision with exception markers has an

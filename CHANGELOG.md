@@ -7,6 +7,9 @@ Lake package, the Python package and the agent plugin. Release tags are `v0.x.y`
 
 ## Unreleased
 
+- `lexcore-ref/1` (`schemas/lexcore-ref-1.json`), a schema for a stored reference to a provision,
+  and `lexcore verify-ref FILE`, which reports each reference as ok, changed or unknown. The MCP
+  server has the same check as `verify_ref` (#111).
 - `corpus/MANIFEST.json` has a top-level `corpus_digest`, one sha256 for the whole corpus
   (SEMANTICS.md, "Manifest"), and `lexcore verify` fails if it does not match (#109).
 - Corpus: pin 17 CFR 242.105, 242.200, 242.203 and 242.204 (Rule 105 and Regulation SHO)

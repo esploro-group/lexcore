@@ -20,6 +20,7 @@ from typing import Any, TextIO
 
 from . import __version__, registry
 from .lookup import Lookup
+from .refs import RefError, check_ref, validate_ref
 
 PROTOCOL_VERSIONS = ("2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05")
 
@@ -62,6 +63,16 @@ TOOLS: list[dict] = [
             "the formalisations and observations that cite it."
         ),
         "inputSchema": _schema({"id": _STR}, ("id",)),
+    },
+    {
+        "name": "verify_ref",
+        "title": "Check a stored reference",
+        "description": (
+            "Whether a stored provision id and sha256 still match the corpus: status 'ok', "
+            "'changed' (the corpus has another hash) or 'unknown' (no such id), with the "
+            "corpus's own hash and version date."
+        ),
+        "inputSchema": _schema({"id": _STR, "sha256": _STR}, ("id", "sha256")),
     },
     {
         "name": "search_provisions",
@@ -180,6 +191,14 @@ class Server:
                 + (f"; nearest ids: {', '.join(near)}" if near else "")
             )
         return rec
+
+    def tool_verify_ref(self, id: str, sha256: str) -> dict:
+        ref = {"id": id, "sha256": sha256}
+        try:
+            validate_ref(ref, "arguments")
+        except RefError as e:
+            raise ToolError(str(e)) from None
+        return check_ref(self.lookup.corpus, ref)
 
     def tool_search_provisions(
         self, query: str, source: str | None = None, jurisdiction: str | None = None, limit=20

@@ -58,6 +58,13 @@ GUIDE: dict[str, Any] = {
             "carve-out markers, its Lean name, and the formalisations that cite it.",
         },
         {
+            "name": "verify-ref",
+            "usage": "lexcore verify-ref FILE [--json]",
+            "does": "Check stored references (lexcore-ref/1: one JSON object, or JSON Lines; - for "
+            "stdin) against the corpus: ok, changed or unknown. Exits 1 unless all are ok, 2 if "
+            "FILE is not valid.",
+        },
+        {
             "name": "fetch",
             "usage": "lexcore fetch <doc>|--all [--record] [--json PATH] [--offline] "
             "[--cache-dir DIR]",
@@ -91,7 +98,7 @@ GUIDE: dict[str, Any] = {
         {
             "name": "mcp",
             "usage": "lexcore mcp",
-            "does": "Read-only MCP server on stdio: get_provision, search_provisions, "
+            "does": "Read-only MCP server on stdio: get_provision, verify_ref, search_provisions, "
             "list_observations, check_marker_coverage, coverage_summary, drift_status. Writes "
             "nothing, fetches nothing, runs no Lean.",
         },

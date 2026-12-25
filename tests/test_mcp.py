@@ -43,6 +43,7 @@ def test_handshake_and_tools_are_read_only():
     tools = r[1]["result"]["tools"]
     assert {t["name"] for t in tools} == {
         "get_provision",
+        "verify_ref",
         "search_provisions",
         "list_observations",
         "check_marker_coverage",

@@ -106,6 +106,28 @@ It changes when a document is added, removed or renamed, or when a provision's i
 position changes. It does not change with the code, or with the other manifest fields, such as
 `checked_at`, `as_of` and `licence`. `lexcore verify` recomputes it and fails if it does not match.
 
+## References
+
+A project that cites provisions can store each citation as a `lexcore-ref/1` reference
+(`schemas/lexcore-ref-1.json`), so that a later reader can check the cited text has not changed:
+
+```json
+{"schema": "lexcore-ref/1", "id": "eurlex:32024R1689:art12(1)", "sha256": "...",
+ "doc": "...", "as_of": "...", "content_digest": "...", "source_url": "...", "licence": "..."}
+```
+
+Only `id` and `sha256` are required. `doc`, `as_of`, `source_url` and `licence` are copied from the
+corpus row and `content_digest` from the document's manifest entry. Other keys are allowed and
+ignored.
+
+`lexcore verify-ref FILE` reads one reference, or a JSON Lines file of them, and reports each as
+`ok`, `changed` (the corpus has another hash for that id) or `unknown` (the id is not in the
+corpus). Only `id` and `sha256` decide the status. It exits 1 if any reference is `changed` or
+`unknown`, and 2 if the file has no references or one that does not follow the schema.
+
+A provision's hash covers its own text, not its sub-provisions: cite `art12(2)(a)` as well as
+`art12(2)` when both matter.
+
 ## Rules, exceptions and conditions
 
 A rule has an `applies` condition (A), a `violated` condition (V) and exceptions. Each exception

@@ -1,5 +1,5 @@
-"""``lexcore`` command line: verify, list, show, fetch, gen-lean, registry, observations,
-check-imports, mcp, guide."""
+"""``lexcore`` command line: verify, list, show, verify-ref, fetch, gen-lean, registry,
+observations, check-imports, mcp, guide."""
 
 from __future__ import annotations
 
@@ -88,6 +88,35 @@ def cmd_show(a) -> int:
     for c in cited:
         print(f"  cited by {c['what']} {c['name']} in {c['module']}")
     return 0 if hash_ok is not False else 1
+
+
+def cmd_verify_ref(a) -> int:
+    from .refs import RefError, check_ref, parse_refs
+
+    stdin = a.file == "-"
+    try:
+        raw = sys.stdin.buffer.read() if stdin else Path(a.file).read_bytes()
+        refs = parse_refs(raw.decode("utf-8-sig"), "<stdin>" if stdin else a.file)
+    except (OSError, UnicodeDecodeError, RefError) as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 2
+    corpus = registry.load_corpus(a.corpus)
+    results = [check_ref(corpus, r) for r in refs]
+    counts = {s: sum(r["status"] == s for r in results) for s in ("ok", "changed", "unknown")}
+    failed = counts["ok"] != len(results)
+    if a.json:
+        print(json.dumps({**counts, "references": results}, indent=2, ensure_ascii=False))
+        return int(failed)
+    for r in results:
+        print(f"{r['status']:8} {r['id']}")
+        if r["status"] == "changed":
+            print(f"         stored {r['sha256']}")
+            print(f"         corpus {r['corpus_sha256']}, as of {r['corpus_as_of']}")
+    print(
+        f"{'FAILED' if failed else 'OK'}: {len(results)} reference(s), {counts['ok']} ok, "
+        f"{counts['changed']} changed, {counts['unknown']} unknown"
+    )
+    return int(failed)
 
 
 def parse_filters(value: str) -> list[tuple[str, str]]:
@@ -267,6 +296,11 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("provision_id")
     s.add_argument("--json", action="store_true")
     s.set_defaults(func=cmd_show)
+
+    s = sub.add_parser("verify-ref", help="check stored references against the corpus")
+    s.add_argument("file", help="a lexcore-ref/1 JSON or JSON Lines file, or - for stdin")
+    s.add_argument("--json", action="store_true")
+    s.set_defaults(func=cmd_verify_ref)
 
     s = sub.add_parser("fetch", help="re-fetch from the primary source and report drift")
     s.add_argument("docs", nargs="*", help="doc name, corpus path or file stem")

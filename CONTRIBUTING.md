@@ -42,8 +42,8 @@ lake env lean scripts/AuditAxioms.lean
 uv run lexcore registry --export      # then commit index/registry.json if it changed
 ```
 
-`lakefile.toml`, `pyproject.toml`, `src/lexcore/__init__.py` and `.claude-plugin/plugin.json`
-must carry the same version (`tests/test_versions.py` checks it).
+`lakefile.toml`, `pyproject.toml`, `src/lexcore/__init__.py`, `.claude-plugin/plugin.json` and
+`CITATION.cff` must carry the same version (`tests/test_versions.py` checks it).
 
 The README images in `docs/assets/readme/` are generated: after a corpus or registry change, run
 `uv run python scripts/readme_assets.py` and commit the result. The session card is rendered from
@@ -88,7 +88,7 @@ One pull request, within a week of a stable Lean release (stable only, never an 
    wait for the tag. The same for any other nested package (Verso, Batteries)
    once there is one.
 3. The toolchain table in README.md ("Use it from a Lean project").
-4. A minor version bump in all four version files, and a CHANGELOG entry.
+4. A minor version bump in all five version files, and a CHANGELOG entry.
 5. `lake build`, the axiom audit and `uv run lexcore registry --export` must pass with no change
    to `index/registry.json` beyond what the release notes explain.
 

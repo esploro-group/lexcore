@@ -1,4 +1,4 @@
-"""The Lake package, the Python package and the agent plugin carry one version.
+"""The Lake package, Python package, agent plugin and citation carry one version.
 
 Reservoir reads ``v<version>`` tags as releases of the Lake package, so a release must not ship
 with mismatched numbers. On a tag push in CI, the tag must also be ``"v" + version``.
@@ -9,6 +9,7 @@ import os
 import re
 
 import pytest
+import yaml
 
 from lexcore import __version__
 
@@ -25,11 +26,13 @@ def toml_version(rel):
 
 def versions():
     plugin = json.loads((REPO / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
+    citation = yaml.safe_load((REPO / "CITATION.cff").read_text(encoding="utf-8"))
     return {
         "lakefile.toml": toml_version("lakefile.toml"),
         "pyproject.toml": toml_version("pyproject.toml"),
         "src/lexcore/__init__.py (__version__)": __version__,
         ".claude-plugin/plugin.json": plugin.get("version"),
+        "CITATION.cff": citation.get("version"),
     }
 
 

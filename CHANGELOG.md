@@ -7,6 +7,7 @@ Lake package, the Python package and the agent plugin. Release tags are `v0.x.y`
 
 ## Unreleased
 
+- Check that the release version in `CITATION.cff` matches the package versions (#149).
 - `corpus/MANIFEST.json` has a top-level `corpus_digest`, one sha256 for the whole corpus
   (SEMANTICS.md, "Manifest"), and `lexcore verify` fails if it does not match (#109).
 - Corpus: pin 17 CFR 242.105, 242.200, 242.203 and 242.204 (Rule 105 and Regulation SHO)

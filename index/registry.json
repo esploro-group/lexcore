@@ -4162,6 +4162,222 @@
     {
       "citations": [
         {
+          "decl": "Lexcore.US.CFR17.Rule203Locate.citations",
+          "id": "ecfr:17-CFR-242.203(b)(1)",
+          "provision_sha256": "bbb7fc627ff0cf66c6679c40145d0acc10eeb4a1a64053e9fe4875e9027ca799",
+          "sha256": "bbb7fc627ff0cf66c6679c40145d0acc10eeb4a1a64053e9fe4875e9027ca799"
+        },
+        {
+          "decl": "Lexcore.US.CFR17.Rule203Locate.citations",
+          "id": "ecfr:17-CFR-242.203(b)(1)(i)",
+          "provision_sha256": "da9c9ef6fdd7ddd1542801da8c548b446075d1d67e16b1c7cbf62039f928f83e",
+          "sha256": "da9c9ef6fdd7ddd1542801da8c548b446075d1d67e16b1c7cbf62039f928f83e"
+        },
+        {
+          "decl": "Lexcore.US.CFR17.Rule203Locate.citations",
+          "id": "ecfr:17-CFR-242.203(b)(1)(ii)",
+          "provision_sha256": "882d6bf3440f17cab3db8886805dfc5475fbcfe52263198b478e506a98598cf2",
+          "sha256": "882d6bf3440f17cab3db8886805dfc5475fbcfe52263198b478e506a98598cf2"
+        },
+        {
+          "decl": "Lexcore.US.CFR17.Rule203Locate.citations",
+          "id": "ecfr:17-CFR-242.203(b)(1)(iii)",
+          "provision_sha256": "4bfde7e887e9bad9bbf3fd313e6fc576b3d4066f8a1a8c67bec6a67aef025f23",
+          "sha256": "4bfde7e887e9bad9bbf3fd313e6fc576b3d4066f8a1a8c67bec6a67aef025f23"
+        },
+        {
+          "decl": "Lexcore.US.CFR17.Rule203Locate.citations",
+          "id": "ecfr:17-CFR-242.203(b)(2)",
+          "provision_sha256": "860589161883181745ec08eefeca11a965c239954a733456b832a021a3267d6d",
+          "sha256": "860589161883181745ec08eefeca11a965c239954a733456b832a021a3267d6d"
+        },
+        {
+          "decl": "Lexcore.US.CFR17.Rule203Locate.citations",
+          "id": "ecfr:17-CFR-242.203(d)",
+          "provision_sha256": "bcacefbabbd73e1579799fe4a6f9222d3c6ec31cd5a90ffd4d66492822dcbbbf",
+          "sha256": "bcacefbabbd73e1579799fe4a6f9222d3c6ec31cd5a90ffd4d66492822dcbbbf"
+        },
+        {
+          "decl": "Lexcore.US.CFR17.Rule203Locate.citations",
+          "id": "ecfr:17-CFR-242.203(b)(3)",
+          "provision_sha256": "0779a987159b0e7b11fbd17c75430a4221ce5ea31849d69df6d099a54c6caf00",
+          "sha256": "0779a987159b0e7b11fbd17c75430a4221ce5ea31849d69df6d099a54c6caf00"
+        }
+      ],
+      "module": "Lexcore.US.CFR17.Rule203Locate",
+      "observations": [
+        {
+          "affects": [
+            "Lexcore.US.CFR17.Rule203Locate.borrowedOrArranged",
+            "Lexcore.US.CFR17.Rule203Locate.locateBasis"
+          ],
+          "alternatives": [
+            {
+              "reading": "Treat any planned borrow as a qualifying arrangement.",
+              "rejected_because": "The text qualifies arrangement with bona-fide and requires that it has been entered into."
+            }
+          ],
+          "decl": "Lexcore.US.CFR17.Rule203Locate.obsBorrow",
+          "effect": "A known qualifying borrow or arrangement establishes the first locate basis.",
+          "id": "us.cfr17.rule203.borrow-or-arrange",
+          "interpretation": "One fact represents an actual borrow or an arrangement assessed as bona fide on the evidence.",
+          "kind": "ambiguity",
+          "provision": "ecfr:17-CFR-242.203(b)(1)(i)",
+          "provision_sha256": "da9c9ef6fdd7ddd1542801da8c548b446075d1d67e16b1c7cbf62039f928f83e",
+          "quote": "entered into a bona-fide arrangement to borrow the security",
+          "sha256": "da9c9ef6fdd7ddd1542801da8c548b446075d1d67e16b1c7cbf62039f928f83e"
+        },
+        {
+          "affects": [
+            "Lexcore.US.CFR17.Rule203Locate.pack"
+          ],
+          "alternatives": [
+            {
+              "reading": "Use a passing locate verdict as permission to trade when a close-out restriction applies.",
+              "rejected_because": "Paragraph (b)(3) imposes separate requirements tied to delivery failures and threshold securities."
+            }
+          ],
+          "decl": "Lexcore.US.CFR17.Rule203Locate.obsCloseOut",
+          "effect": "The verdict addresses only (b)(1).",
+          "id": "us.cfr17.rule203.separate-close-out",
+          "interpretation": "The pack has no verdict on the separate close-out and heightened borrow duties in (b)(3).",
+          "kind": "scope",
+          "provision": "ecfr:17-CFR-242.203(b)(3)",
+          "provision_sha256": "0779a987159b0e7b11fbd17c75430a4221ce5ea31849d69df6d099a54c6caf00",
+          "quote": "the participant shall immediately thereafter close out the fail to deliver position",
+          "sha256": "0779a987159b0e7b11fbd17c75430a4221ce5ea31849d69df6d099a54c6caf00"
+        },
+        {
+          "affects": [
+            "Lexcore.US.CFR17.Rule203Locate.commissionExemption",
+            "Lexcore.US.CFR17.Rule203Locate.scope"
+          ],
+          "alternatives": [
+            {
+              "reading": "Treat a pending application or a grant outside its terms as sufficient.",
+              "rejected_because": "The Commission may grant an exemption on specified terms, so a grant and its application to the facts matter."
+            }
+          ],
+          "decl": "Lexcore.US.CFR17.Rule203Locate.obsCommission",
+          "effect": "A known applicable grant excludes the action from this pack.",
+          "id": "us.cfr17.rule203.commission-exemption",
+          "interpretation": "A separate input records whether a granted exemption covers the action and its conditions are met.",
+          "kind": "discretion",
+          "provision": "ecfr:17-CFR-242.203(d)",
+          "provision_sha256": "bcacefbabbd73e1579799fe4a6f9222d3c6ec31cd5a90ffd4d66492822dcbbbf",
+          "quote": "either unconditionally or on specified terms and conditions",
+          "sha256": "bcacefbabbd73e1579799fe4a6f9222d3c6ec31cd5a90ffd4d66492822dcbbbf"
+        },
+        {
+          "affects": [
+            "Lexcore.US.CFR17.Rule203Locate.documented",
+            "Lexcore.US.CFR17.Rule203Locate.locateSatisfied"
+          ],
+          "alternatives": [
+            {
+              "reading": "Derive documentation automatically from a qualifying locate.",
+              "rejected_because": "Item (iii) separately requires that compliance has been documented."
+            }
+          ],
+          "decl": "Lexcore.US.CFR17.Rule203Locate.obsDocumentation",
+          "effect": "Documentation is a separate conjunct.",
+          "id": "us.cfr17.rule203.documentation",
+          "interpretation": "The evidence must show documentation of compliance with (b)(1). The model leaves the form and adequacy of the record to the caller.",
+          "kind": "ambiguity",
+          "provision": "ecfr:17-CFR-242.203(b)(1)(iii)",
+          "provision_sha256": "4bfde7e887e9bad9bbf3fd313e6fc576b3d4066f8a1a8c67bec6a67aef025f23",
+          "quote": "Documented compliance with this paragraph (b)(1).",
+          "sha256": "4bfde7e887e9bad9bbf3fd313e6fc576b3d4066f8a1a8c67bec6a67aef025f23"
+        },
+        {
+          "affects": [
+            "Lexcore.US.CFR17.Rule203Locate.reasonableGrounds",
+            "Lexcore.US.CFR17.Rule203Locate.locateBasis"
+          ],
+          "alternatives": [
+            {
+              "reading": "Count any expectation that the security can eventually be borrowed.",
+              "rejected_because": "The text calls for reasonable grounds and expressly ties borrowability to the delivery due date."
+            }
+          ],
+          "decl": "Lexcore.US.CFR17.Rule203Locate.obsGrounds",
+          "effect": "A known qualifying assessment establishes the second locate basis.",
+          "id": "us.cfr17.rule203.reasonable-grounds",
+          "interpretation": "Reasonableness and delivery by the due date are assessed together as an evidence-backed input.",
+          "kind": "ambiguity",
+          "provision": "ecfr:17-CFR-242.203(b)(1)(ii)",
+          "provision_sha256": "882d6bf3440f17cab3db8886805dfc5475fbcfe52263198b478e506a98598cf2",
+          "quote": "so that it can be delivered on the date delivery is due",
+          "sha256": "882d6bf3440f17cab3db8886805dfc5475fbcfe52263198b478e506a98598cf2"
+        },
+        {
+          "affects": [
+            "Lexcore.US.CFR17.Rule203Locate.locateSatisfied",
+            "Lexcore.US.CFR17.Rule203Locate.locateRequirement"
+          ],
+          "alternatives": [
+            {
+              "reading": "Treat documentation as a third alternative or allow it after the action.",
+              "rejected_because": "Item (i) ends in or, item (ii) ends in and, and the lead-in makes the facts prerequisites."
+            }
+          ],
+          "decl": "Lexcore.US.CFR17.Rule203Locate.obsLocate",
+          "effect": "The rule fires when the conjunction of a locate basis and documentation is false.",
+          "id": "us.cfr17.rule203.locate-and-record",
+          "interpretation": "The two locate bases are alternatives and documentation is required under either. The wording places both before the action.",
+          "kind": "carve-out",
+          "provision": "ecfr:17-CFR-242.203(b)(1)",
+          "provision_sha256": "bbb7fc627ff0cf66c6679c40145d0acc10eeb4a1a64053e9fe4875e9027ca799",
+          "quote": "unless the broker or dealer has",
+          "sha256": "bbb7fc627ff0cf66c6679c40145d0acc10eeb4a1a64053e9fe4875e9027ca799"
+        },
+        {
+          "affects": [
+            "Lexcore.US.CFR17.Rule203Locate.paragraphException",
+            "Lexcore.US.CFR17.Rule203Locate.scope"
+          ],
+          "alternatives": [
+            {
+              "reading": "Default the four exceptions to absent or treat them as permission under all of Rule 203.",
+              "rejected_because": "The lead-in disapplies only (b)(1), while (ii) separately specifies consequences for late delivery."
+            }
+          ],
+          "decl": "Lexcore.US.CFR17.Rule203Locate.obsParagraphException",
+          "effect": "Both carve-outs are evaluated as part of scope before the locate rule. A known applicable carve-out excludes the action regardless of the other input. If no fact rules the action out and scope is still unknown, the verdict escalates.",
+          "id": "us.cfr17.rule203.paragraph-exceptions",
+          "interpretation": "Applicability of any (b)(2) exception is an external determination, including its conditions. The separate 35-day duty in (ii) is outside scope.",
+          "kind": "carve-out",
+          "provision": "ecfr:17-CFR-242.203(b)(2)",
+          "provision_sha256": "860589161883181745ec08eefeca11a965c239954a733456b832a021a3267d6d",
+          "quote": "The provisions of paragraph (b)(1) of this section shall not apply to:",
+          "sha256": "860589161883181745ec08eefeca11a965c239954a733456b832a021a3267d6d"
+        },
+        {
+          "affects": [
+            "Lexcore.US.CFR17.Rule203Locate.scope",
+            "Lexcore.US.CFR17.Rule203Locate.coveredAction"
+          ],
+          "alternatives": [
+            {
+              "reading": "Cover every short sale without regard to actor, action or instrument.",
+              "rejected_because": "The sentence names a broker or dealer and separates order acceptance from own-account execution, both in equity securities."
+            }
+          ],
+          "decl": "Lexcore.US.CFR17.Rule203Locate.obsScope",
+          "effect": "The known action is required for applicability.",
+          "id": "us.cfr17.rule203.covered-action",
+          "interpretation": "The input describes one action. It is true when a broker or dealer accepts another person's equity short sale order or effects its own equity short sale.",
+          "kind": "scope",
+          "provision": "ecfr:17-CFR-242.203(b)(1)",
+          "provision_sha256": "bbb7fc627ff0cf66c6679c40145d0acc10eeb4a1a64053e9fe4875e9027ca799",
+          "quote": "accept a short sale order in an equity security from another person",
+          "sha256": "bbb7fc627ff0cf66c6679c40145d0acc10eeb4a1a64053e9fe4875e9027ca799"
+        }
+      ]
+    },
+    {
+      "citations": [
+        {
           "decl": "Lexcore.US.CFR17.Rule504.citations",
           "id": "ecfr:17-CFR-230.504(a)",
           "provision_sha256": "54a19da60cd88063a6d2d0cac1ed0afb17ab12c17f944469b7ba0bfee5f7cd7d",

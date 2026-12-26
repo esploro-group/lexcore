@@ -9,6 +9,8 @@ Lake package, the Python package and the agent plugin. Release tags are `v0.x.y`
 
 - `lexcore list --stale` and `drift_status` now flag future check dates as stale (#5).
 
+- Draft formalisation of the Rule 203(b)(1) locate and documentation requirements,
+  with pinned observations and fail-closed verdict examples.
 - `corpus/MANIFEST.json` has a top-level `corpus_digest`, one sha256 for the whole corpus
   (SEMANTICS.md, "Manifest"), and `lexcore verify` fails if it does not match (#109).
 - Corpus: pin 17 CFR 242.105, 242.200, 242.203 and 242.204 (Rule 105 and Regulation SHO)

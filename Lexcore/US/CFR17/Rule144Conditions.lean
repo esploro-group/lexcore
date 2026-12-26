@@ -41,8 +41,9 @@ indices), so a consumer can prove its own encoding equal to this one.
 * `non_affiliate_clears_e_f_h`, `debt_clears_manner`, `form144_thresholds` and
   `volume_equity_limit`: conditions (e), (f) and (h) bind affiliates only, (f) does not apply to
   debt securities, and the Form 144 thresholds are exclusive to the unit and the cent.
-* `compliant_stable`, `nothing_known_escalates`, worked examples, and the provenance theorems
-  `citations_pinned`, `rules_cite_only_pinned`, `observations_ok`.
+* `compliant_stable`, `nothing_known_escalates`, worked examples (including escalation when
+  affiliate status is unknown), and the provenance theorems `citations_pinned`,
+  `rules_cite_only_pinned`, `observations_ok`.
 
 No legal review: this is a reading of the text, recorded with its observations.
 -/
@@ -777,6 +778,12 @@ def exAffiliateNoForm144 : Env :=
     (8, true), (11, false), (14, false), (15, false), (18, false), (23, false)]
     [(4, 1), (13, 0), (19, 0)] [(10, 8), (16, 6000), (17, 3000000)]
 
+/-- The same 6,000-unit sale without Form 144, but with affiliate status unknown: escalate. -/
+def exAffiliateUnknown : Env :=
+  Env.ofLists [(0, true), (2, true), (3, false), (5, true), (6, true), (7, true),
+    (8, true), (11, false), (14, false), (15, false), (18, false), (23, false)]
+    [(4, 1), (13, 0), (19, 0)] [(10, 8), (16, 6000), (17, 3000000)]
+
 /-- A non-affiliate estate selling restricted securities of a former shell, never cured: the
 estate needs no holding period, but (i) still makes the harbour unavailable. -/
 def exEstateShell : Env :=
@@ -786,6 +793,7 @@ def exEstateShell : Env :=
 theorem exAffiliateOk_available : pack.verdict exAffiliateOk = .compliant := by decide
 theorem exAffiliateNoForm144_unavailable : pack.verdict exAffiliateNoForm144 = .violation := by
   decide
+theorem exAffiliateUnknown_escalate : pack.verdict exAffiliateUnknown = .escalate := by decide
 theorem exEstateShell_unavailable : pack.verdict exEstateShell = .violation := by decide
 
 /-! ## Conditions (e), (f) and (h) on their own (issue #4) -/

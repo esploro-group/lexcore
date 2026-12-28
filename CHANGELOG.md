@@ -11,7 +11,7 @@ Lake package, the Python package and the agent plugin. Release tags are `v0.x.y`
   product review, including event contracts. Add both parts to the US register. Section 40.1
   and Part 38 Appendix C remain unpinned (#115).
 
-- Close the remaining \`check_marker_coverage\` gaps: mark the MiCA Art 89(4) knowledge condition as a
+- Close the remaining `check_marker_coverage` gaps: mark the MiCA Art 89(4) knowledge condition as a
   scope observation and the Rule 15c3-5 (f) Commission exemption as a carve-out observation (#85).
 - Formalise MiCA Title VI (Arts 89, 91 and 92: insider dealing, market manipulation, prevention and
   detection) in `Lexcore/EU/MiCA/TitleVI.lean` and SEC Rule 15c3-5 (market access risk controls) in

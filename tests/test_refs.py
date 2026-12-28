@@ -1,3 +1,4 @@
+import io
 import json
 
 import pytest
@@ -122,3 +123,49 @@ def test_verify_ref_ignores_unknown_fields(tmp_path, capsys):
         f"ok  {OK_ID}",
         "1 ok, 0 changed, 0 unknown, 0 malformed",
     ]
+
+
+def test_verify_ref_reads_stdin(monkeypatch, capsys):
+    ref = json.dumps({"id": OK_ID, "sha256": OK_SHA}) + "\n"
+
+    monkeypatch.setattr("sys.stdin", io.StringIO(ref))
+    assert main(["verify-ref", "-"]) == 0
+    assert capsys.readouterr().out.splitlines()[0] == f"ok  {OK_ID}"
+
+    # the first StringIO has been read, so give the second call a fresh one
+    monkeypatch.setattr("sys.stdin", io.StringIO(ref))
+    assert main(["verify-ref"]) == 0
+    assert capsys.readouterr().out.splitlines()[0] == f"ok  {OK_ID}"
+
+
+def test_verify_ref_unreadable_file_exits_2(tmp_path, capsys):
+    missing = tmp_path / "missing.jsonl"
+
+    assert main(["verify-ref", str(missing)]) == 2
+
+    captured = capsys.readouterr()
+    assert captured.out == ""
+    # the reason after the path depends on the operating system, so only the start is checked
+    assert captured.err.startswith(f"lexcore verify-ref: cannot read {missing}")
+
+
+def test_verify_ref_without_references_exits_2(tmp_path, capsys):
+    path = tmp_path / "empty.jsonl"
+    path.write_text("\n\n", encoding="utf-8")
+
+    assert main(["verify-ref", str(path)]) == 2
+
+    captured = capsys.readouterr()
+    assert captured.out.splitlines() == ["0 ok, 0 changed, 0 unknown, 0 malformed"]
+    assert captured.err.strip() == "lexcore verify-ref: no references"
+
+
+def test_verify_ref_invalid_utf8_exits_2(tmp_path, capsys):
+    path = tmp_path / "bad.jsonl"
+    path.write_bytes(b"\xff\xfe\n")
+
+    assert main(["verify-ref", str(path)]) == 2
+
+    captured = capsys.readouterr()
+    assert captured.out == ""
+    assert captured.err.startswith(f"lexcore verify-ref: cannot read {path}")

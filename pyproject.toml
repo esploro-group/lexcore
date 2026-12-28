@@ -1,6 +1,6 @@
 [project]
 name = "lexcore"
-version = "0.1.0"
+version = "0.2.0"
 description = "Financial regulation pinned to verbatim source text, formalised in Lean 4 with written observations"
 readme = "README.md"
 requires-python = ">=3.10"

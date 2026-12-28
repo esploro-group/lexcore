@@ -140,9 +140,9 @@ instruments:
     formalisation_value: high
     verified: seen
     notes: >-
-      Product certification, voluntary approval and event-contract review. Sections 40.2, 40.3 and
-      40.11 pinned from GovInfo eCFR bulk XML on 2026-12-28. Section 40.1 awaits a fix for
-      numbered lists in definitions. The final rule adopted on 4 December 2026 amends 40.11
+      Definitions, product certification, voluntary approval and event-contract review.
+      Sections 40.1, 40.2, 40.3 and 40.11 pinned from GovInfo eCFR bulk XML on 2026-12-28.
+      The final rule adopted on 4 December 2026 amends 40.11
       (91 FR 80761, published 9 December 2026). Re-check after the effective date and re-pin separately.
   - id: us-cftc-part38
     title: "Designated Contract Markets (17 CFR Part 38)"

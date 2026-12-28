@@ -86,6 +86,17 @@ def test_ecfr_numbering_restarts_under_each_definition():
     assert children[box + "(2)"] == [box + "(2)(i)"]
 
 
+def test_ecfr_italic_continuation_stays_with_its_paragraph():
+    xml = """<DIV8 N="99.2" TYPE="SECTION">
+      <HEAD>§ 99.2 Definitions.</HEAD>
+      <P>(a) A sample.</P>
+      <P><I>For example,</I> a small one.</P>
+    </DIV8>"""
+    rows = ecfr.parse_section_xml(xml, "17", "2026-01-01")
+    assert len(rows) == 2
+    assert rows[1]["text"] == "A sample. For example, a small one."
+
+
 def test_ecfr_kinds(regbi, regd501):
     assert regbi["ecfr:17-CFR-240.15l-1(b)(1)"]["kind"] == "definition"
     assert regbi["ecfr:17-CFR-240.15l-1(a)(1)"]["kind"] == "rule"

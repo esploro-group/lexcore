@@ -6,7 +6,7 @@ Python side: the corpus model and loaders (``lexcore.corpus``), the hash rule
 (``lexcore.leangen``). See README.md and SEMANTICS.md.
 """
 
-__version__ = "0.2.0"
+__version__ = "0.1.0"
 
 from .corpus import (
     Corpus,

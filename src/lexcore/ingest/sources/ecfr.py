@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import json
 import re
+from collections import Counter
 from dataclasses import dataclass
 from datetime import date
 
@@ -322,15 +323,30 @@ def segment_section(div, title: str, as_of: str, source_url: str) -> list[Draft]
                     return None
         return None
 
+    occurrences: Counter[str] = Counter()
+
+    def duplicate_suffix(base: str) -> str:
+        occurrences[base] += 1
+        n = occurrences[base]
+        return f"[dup-{n}]" if n > 1 else ""
+
     def new_child(parent: Draft, tag: str, text: str, heading: str, kind: str) -> Draft:
         base = f"{parent.id}[{tag}]"
-        nid, n = base, 1
-        while nid in {d.id for d in drafts}:
-            n += 1
-            nid = f"{parent.id}[{tag}-{n}]"
+        if kind == "definition":
+            # Keep the suffix outside the slug so "Swap 2" can still use [def:swap-2].
+            suffix = duplicate_suffix(base)
+            nid = base + suffix
+            part = tag + suffix
+        else:
+            # Notes and instructions retain their existing [note-2] form.
+            nid, part, n = base, tag, 1
+            while nid in {d.id for d in drafts}:
+                n += 1
+                part = f"{tag}-{n}"
+                nid = f"{parent.id}[{part}]"
         d = Draft(
             id=nid,
-            path=[*parent.path, nid[len(parent.id) :].strip("[]")],
+            path=[*parent.path, part],
             kind=kind,
             heading=heading,
             text=text,
@@ -406,11 +422,7 @@ def segment_section(div, title: str, as_of: str, source_url: str) -> list[Draft]
                 h = ""
             own_head = h
             pid = scope.id + "".join(path)
-            if pid in {d.id for d in drafts}:
-                n = 2
-                while f"{pid}[dup-{n}]" in {d.id for d in drafts}:
-                    n += 1
-                pid = f"{pid}[dup-{n}]"
+            pid += duplicate_suffix(pid)
             inherited = [x for x in parent.headings if x]
             nearest = own_head or next(iter(inherited), sec_heading)
             kindp = "rule"

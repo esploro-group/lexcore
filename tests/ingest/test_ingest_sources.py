@@ -86,6 +86,28 @@ def test_ecfr_numbering_restarts_under_each_definition():
     assert children[box + "(2)"] == [box + "(2)(i)"]
 
 
+def test_ecfr_colliding_definition_slugs_keep_distinct_children():
+    xml = """<DIV8 N="99.3" TYPE="SECTION">
+      <HEAD>§ 99.3 Definitions.</HEAD>
+      <P><I>Swap</I> means the first case:</P>
+      <P>(1) First item.</P>
+      <P><I>SWAP</I> includes the second case:</P>
+      <P>(1) Second item.</P>
+      <P>(i) Nested item.</P>
+      <P><I>Swap</I> means the third case.</P>
+      <P><I>Swap 2</I> means a different term.</P>
+    </DIV8>"""
+    rows = ecfr.parse_section_xml(xml, "17", "2026-01-01")
+    root = "ecfr:17-CFR-99.3"
+    first = root + "[def:swap]"
+    second = first + "[dup-2]"
+    children = child_ids((p["id"], p["path"]) for p in rows)
+    assert children[root] == [first, second, first + "[dup-3]", root + "[def:swap-2]"]
+    assert children[first] == [first + "(1)"]
+    assert children[second] == [second + "(1)"]
+    assert children[second + "(1)"] == [second + "(1)(i)"]
+
+
 def test_ecfr_italic_continuation_stays_with_its_paragraph():
     xml = """<DIV8 N="99.2" TYPE="SECTION">
       <HEAD>§ 99.2 Definitions.</HEAD>

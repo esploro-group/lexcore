@@ -21,6 +21,19 @@ import Lexcore.Corpus.Ecfr.CFR17_242_203
 import Lexcore.Corpus.Ecfr.CFR17_242_204
 import Lexcore.Corpus.Ecfr.CFR17_275_204_5
 import Lexcore.Corpus.Ecfr.CFR17_275_206_4_1
+import Lexcore.Corpus.Ecfr.CFR17_38_150
+import Lexcore.Corpus.Ecfr.CFR17_38_152
+import Lexcore.Corpus.Ecfr.CFR17_38_155
+import Lexcore.Corpus.Ecfr.CFR17_38_156
+import Lexcore.Corpus.Ecfr.CFR17_38_200
+import Lexcore.Corpus.Ecfr.CFR17_38_201
+import Lexcore.Corpus.Ecfr.CFR17_38_250
+import Lexcore.Corpus.Ecfr.CFR17_38_251
+import Lexcore.Corpus.Ecfr.CFR17_38_253
+import Lexcore.Corpus.Ecfr.CFR17_38_254
+import Lexcore.Corpus.Ecfr.CFR17_40_11
+import Lexcore.Corpus.Ecfr.CFR17_40_2
+import Lexcore.Corpus.Ecfr.CFR17_40_3
 import Lexcore.Corpus.Egov.Fiea_art29
 import Lexcore.Corpus.Egov.Fiea_art33_2
 import Lexcore.Corpus.Eurlex.Celex32014L0065
@@ -77,6 +90,19 @@ def all : List Provision :=
   Lexcore.Corpus.Ecfr.CFR17_242_204.all ++
   Lexcore.Corpus.Ecfr.CFR17_275_204_5.all ++
   Lexcore.Corpus.Ecfr.CFR17_275_206_4_1.all ++
+  Lexcore.Corpus.Ecfr.CFR17_38_150.all ++
+  Lexcore.Corpus.Ecfr.CFR17_38_152.all ++
+  Lexcore.Corpus.Ecfr.CFR17_38_155.all ++
+  Lexcore.Corpus.Ecfr.CFR17_38_156.all ++
+  Lexcore.Corpus.Ecfr.CFR17_38_200.all ++
+  Lexcore.Corpus.Ecfr.CFR17_38_201.all ++
+  Lexcore.Corpus.Ecfr.CFR17_38_250.all ++
+  Lexcore.Corpus.Ecfr.CFR17_38_251.all ++
+  Lexcore.Corpus.Ecfr.CFR17_38_253.all ++
+  Lexcore.Corpus.Ecfr.CFR17_38_254.all ++
+  Lexcore.Corpus.Ecfr.CFR17_40_11.all ++
+  Lexcore.Corpus.Ecfr.CFR17_40_2.all ++
+  Lexcore.Corpus.Ecfr.CFR17_40_3.all ++
   Lexcore.Corpus.Egov.Fiea_art29.all ++
   Lexcore.Corpus.Egov.Fiea_art33_2.all ++
   Lexcore.Corpus.Eurlex.Celex32014L0065.all ++

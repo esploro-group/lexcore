@@ -3,10 +3,14 @@
 from __future__ import annotations
 
 import json
+import re
 from dataclasses import dataclass
 from pathlib import Path
 
 from .registry import load_corpus
+
+SCHEMA = "lexcore-ref/1"
+OPTIONAL_FIELDS = ("doc", "as_of", "content_digest", "source_url", "licence")
 
 
 @dataclass(frozen=True)
@@ -15,6 +19,27 @@ class RefResult:
     status: str
     id: str
     error: str | None = None
+
+
+def _problem(ref: object) -> str | None:
+    if not isinstance(ref, dict):
+        return "not a JSON object"
+    if "id" not in ref:
+        return "missing id"
+    if "sha256" not in ref:
+        return "missing sha256"
+    if not isinstance(ref["id"], str):
+        return "id must be a string"
+    if not ref["id"]:
+        return "id must not be empty"
+    if not isinstance(ref["sha256"], str) or not re.fullmatch(r"[0-9a-f]{64}", ref["sha256"]):
+        return "sha256 must be 64 lowercase hex characters"
+    if "schema" in ref and ref["schema"] != SCHEMA:
+        return f"schema must be {SCHEMA}"
+    for field in OPTIONAL_FIELDS:
+        if field in ref and not isinstance(ref[field], str):
+            return f"{field} must be a string"
+    return None
 
 
 def verify_refs(corpus_dir: Path | str, text: str) -> list[RefResult]:
@@ -29,21 +54,10 @@ def verify_refs(corpus_dir: Path | str, text: str) -> list[RefResult]:
         except json.JSONDecodeError:
             results.append(RefResult(lineno, "malformed", "", "invalid JSON"))
             continue
-        if not isinstance(ref, dict):
-            results.append(RefResult(lineno, "malformed", "", "not a JSON object"))
+        if (reason := _problem(ref)) is not None:
+            results.append(RefResult(lineno, "malformed", "", reason))
             continue
-        if "id" not in ref:
-            results.append(RefResult(lineno, "malformed", "", "missing id"))
-            continue
-        if "sha256" not in ref:
-            results.append(RefResult(lineno, "malformed", "", "missing sha256"))
-            continue
-        if not isinstance(ref["id"], str):
-            results.append(RefResult(lineno, "malformed", "", "id must be a string"))
-            continue
-        if not isinstance(ref["sha256"], str):
-            results.append(RefResult(lineno, "malformed", "", "sha256 must be a string"))
-            continue
+        assert isinstance(ref, dict)
         pid = ref["id"]
         provision = corpus.get(pid)
         if provision is None:

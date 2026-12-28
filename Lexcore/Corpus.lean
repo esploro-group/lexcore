@@ -31,6 +31,7 @@ import Lexcore.Corpus.Ecfr.CFR17_38_250
 import Lexcore.Corpus.Ecfr.CFR17_38_251
 import Lexcore.Corpus.Ecfr.CFR17_38_253
 import Lexcore.Corpus.Ecfr.CFR17_38_254
+import Lexcore.Corpus.Ecfr.CFR17_40_1
 import Lexcore.Corpus.Ecfr.CFR17_40_11
 import Lexcore.Corpus.Ecfr.CFR17_40_2
 import Lexcore.Corpus.Ecfr.CFR17_40_3
@@ -100,6 +101,7 @@ def all : List Provision :=
   Lexcore.Corpus.Ecfr.CFR17_38_251.all ++
   Lexcore.Corpus.Ecfr.CFR17_38_253.all ++
   Lexcore.Corpus.Ecfr.CFR17_38_254.all ++
+  Lexcore.Corpus.Ecfr.CFR17_40_1.all ++
   Lexcore.Corpus.Ecfr.CFR17_40_11.all ++
   Lexcore.Corpus.Ecfr.CFR17_40_2.all ++
   Lexcore.Corpus.Ecfr.CFR17_40_3.all ++

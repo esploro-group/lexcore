@@ -4,7 +4,7 @@
  "totals": {
   "added": 0,
   "removed": 0,
-  "unchanged": 4110,
+  "unchanged": 4115,
   "reclassified": 0
  },
  "docs": [
@@ -799,6 +799,30 @@
    "removed_by_kind": {},
    "before_by_kind": {},
    "after_by_kind": {}
+  },
+  {
+   "path": "ecfr/17-CFR-40.1.jsonl",
+   "doc": "17 CFR 40.1",
+   "provisions": 45,
+   "provisions_without_context": 0,
+   "markers_before": 5,
+   "markers_after": 5,
+   "added": 0,
+   "removed": 0,
+   "unchanged": 5,
+   "reclassified": 0,
+   "added_by_kind": {},
+   "removed_by_kind": {},
+   "before_by_kind": {
+    "except": 1,
+    "other_than": 1,
+    "provided_that": 3
+   },
+   "after_by_kind": {
+    "except": 1,
+    "other_than": 1,
+    "provided_that": 3
+   }
   },
   {
    "path": "ecfr/17-CFR-40.11.jsonl",

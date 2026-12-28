@@ -1,6 +1,6 @@
 {
   "schema": "lexcore-corpus-manifest/1",
-  "corpus_digest": "0741a4edd222104e2571d8e86dff0af176b1de9dad63010ef3cd9ca0cd1deacb",
+  "corpus_digest": "87b43f6f159558d8ffbdc33c38058f8ee7a9f143a8c0ac674cd22ce5570f7a85",
   "docs": [
     {
       "path": "ecfr/17-CFR-230.144.jsonl",
@@ -1206,6 +1206,42 @@
       "content_digest": "8c0afc68d6fd3d90f4d6861953782d6676ebfda4d0c885afe14a030da7edd851"
     },
     {
+      "path": "ecfr/17-CFR-40.1.jsonl",
+      "source": "ecfr",
+      "doc": "17 CFR 40.1",
+      "as_of": "2024-12-09",
+      "checked_at": null,
+      "licence": "public-domain",
+      "store_text": true,
+      "attribution": "US Government work (eCFR, Office of the Federal Register / GPO); public domain.",
+      "lang": "en",
+      "authoritative": true,
+      "provisions": 45,
+      "provisions_by_kind": {
+        "definition": 45
+      },
+      "provisions_with_markers": 5,
+      "markers": 5,
+      "markers_by_kind": {
+        "unless": 0,
+        "except": 1,
+        "does_not_apply": 0,
+        "other_than": 1,
+        "subject_to": 0,
+        "notwithstanding": 0,
+        "provided_that": 3,
+        "save_where": 0,
+        "exemption": 0,
+        "cross_ref_exception": 0,
+        "derogation": 0,
+        "without_prejudice": 0,
+        "transitional": 0,
+        "reasonable_belief": 0,
+        "member_state_option": 0
+      },
+      "content_digest": "b5f983b82c34a3a8ceba7368a404fcc53da1ddf07ccca3f2b334a1455503559a"
+    },
+    {
       "path": "ecfr/17-CFR-40.11.jsonl",
       "source": "ecfr",
       "doc": "17 CFR 40.11",
@@ -2030,17 +2066,17 @@
     }
   ],
   "totals": {
-    "docs": 55,
-    "provisions": 13829,
-    "markers": 4110,
+    "docs": 56,
+    "provisions": 13874,
+    "markers": 4115,
     "markers_by_kind": {
       "unless": 174,
-      "except": 534,
+      "except": 535,
       "does_not_apply": 668,
-      "other_than": 356,
+      "other_than": 357,
       "subject_to": 220,
       "notwithstanding": 79,
-      "provided_that": 357,
+      "provided_that": 360,
       "save_where": 3,
       "exemption": 1228,
       "cross_ref_exception": 29,

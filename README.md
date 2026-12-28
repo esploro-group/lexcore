@@ -358,14 +358,21 @@ Lexcore/Provision.lean      provisions as Lean data; pins
 Lexcore/Observation.lean    observations, @[observation], @[citations], #observations
 Lexcore/Corpus/             GENERATED from the manifest (lexcore gen-lean)
 Lexcore/UK/FSMA/S21.lean    worked formalisation (FSMA 2000 s21)
+Lexcore/UK/FPO/Investors.lean  Financial Promotion Order arts 48, 50 and 50A, investor exemptions
 Lexcore/US/CFR17/Rule144.lean  Rule 144(b)(1) safe harbour
 Lexcore/US/CFR17/Rule144Conditions.lean  Rule 144, every condition (c)-(i)
+Lexcore/US/CFR17/Rule504.lean  Rule 504, exemption for offerings up to $10,000,000
+Lexcore/EU/MiCA/Art16.lean  MiCA Art. 16, who may offer an asset-referenced token
+Lexcore/EU/MiCA/Art59.lean  MiCA Art. 59, who may provide crypto-asset services
+Lexcore/EU/MiCA/Art67.lean  MiCA Art. 67, prudential safeguards
+Lexcore/EU/AIAct/Art6.lean  AI Act Art. 6(2)-(3), high-risk AI in credit and insurance
 Lexcore/CA/BankAct/S413.lean  Bank Act s413, restriction on deposit taking (Canada)
 Lexcore/AU/CorpAct/S911A.lean  Corporations Act 2001 s911A, AFS licence requirement (Australia)
 Lexcore/HK/SFO/S114.lean  Securities and Futures Ordinance s114, licensing requirement (Hong Kong)
 Lexcore/JP/FIEA/Art29.lean  Financial Instruments and Exchange Act Art. 29, registration (Japan)
 index/registry.json         GENERATED citations and observations per module (lexcore registry --export)
-scripts/                    registry export, axiom audit, drift issue script
+scripts/                    ExportRegistry.lean, AuditAxioms.lean, drift_issues.py,
+                            check_plugin.py, readme_assets.py
 SEMANTICS.md                corpus format and rule semantics (the contract)
 FORMALISATION.md            style guide for formalisations
 ```

@@ -7,6 +7,8 @@ Lake package, the Python package and the agent plugin. Release tags are `v0.x.y`
 
 ## Unreleased
 
+- `llms.txt`, README and AGENTS.md: the command list and the layout blocks name every command,
+  formalisation, module and script (#148).
 - Read user-saved India Code sections offline from `LEXCORE_INDIACODE_DIR`. Current and
   legacy Act links identify the same local file. Only hashes and metadata are kept (#35).
 

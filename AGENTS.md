@@ -107,10 +107,12 @@ uv run lexcore registry --export && git diff --exit-code index/registry.json
 ```
 corpus/                 verbatim provisions + MANIFEST.json
 src/lexcore/            corpus.py, hashing.py, verify.py, drift.py, leangen.py, registry.py, cli.py,
-                        lookup.py (read-only queries), mcp.py (lexcore mcp)
+                        lookup.py (read-only queries), mcp.py (lexcore mcp), checks.py
+                        (check-imports), guide.py (lexcore guide)
 src/lexcore/ingest/     connectors (sources/), segmenter, marker detector, polite fetcher
 Lexcore/                Core, Theorems, Lits, Audit, Provision, Observation; formalisations
 Lexcore/Corpus/         generated provision definitions
 index/registry.json     generated citations and observations
-scripts/                ExportRegistry.lean, AuditAxioms.lean, drift_issues.py
+scripts/                ExportRegistry.lean, AuditAxioms.lean, drift_issues.py, check_plugin.py,
+                        readme_assets.py
 ```

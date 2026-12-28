@@ -1807,6 +1807,383 @@
     {
       "citations": [
         {
+          "decl": "Lexcore.EU.MiCA.TitleVI.citations",
+          "id": "eurlex:32023R1114:art89(1)",
+          "provision_sha256": "ca8c1207d1d1508bb61d75c39a1ac137a38ad3bfdf8904db60dbcd2a95056f0f",
+          "sha256": "ca8c1207d1d1508bb61d75c39a1ac137a38ad3bfdf8904db60dbcd2a95056f0f"
+        },
+        {
+          "decl": "Lexcore.EU.MiCA.TitleVI.citations",
+          "id": "eurlex:32023R1114:art89(2)",
+          "provision_sha256": "28bd21cd31a72791493eec911c10e3ced955e4d5be40b5824748cf6aaa0adc2f",
+          "sha256": "28bd21cd31a72791493eec911c10e3ced955e4d5be40b5824748cf6aaa0adc2f"
+        },
+        {
+          "decl": "Lexcore.EU.MiCA.TitleVI.citations",
+          "id": "eurlex:32023R1114:art89(3)",
+          "provision_sha256": "1ff61c050a265f1c2d9ff008a4416d8958af22be131138b638ef99009c8ee0c2",
+          "sha256": "1ff61c050a265f1c2d9ff008a4416d8958af22be131138b638ef99009c8ee0c2"
+        },
+        {
+          "decl": "Lexcore.EU.MiCA.TitleVI.citations",
+          "id": "eurlex:32023R1114:art89(4)",
+          "provision_sha256": "ebfcacf33839e568ba4021a6226532ac3d3c8f0e6373369af7691fb2e3aececa",
+          "sha256": "ebfcacf33839e568ba4021a6226532ac3d3c8f0e6373369af7691fb2e3aececa"
+        },
+        {
+          "decl": "Lexcore.EU.MiCA.TitleVI.citations",
+          "id": "eurlex:32023R1114:art89(5)",
+          "provision_sha256": "c4961a08a066d8c0cc0fad6f253ca5bf02968bdbc6041e72b2cf56b2f7766014",
+          "sha256": "c4961a08a066d8c0cc0fad6f253ca5bf02968bdbc6041e72b2cf56b2f7766014"
+        },
+        {
+          "decl": "Lexcore.EU.MiCA.TitleVI.citations",
+          "id": "eurlex:32023R1114:art89(6)",
+          "provision_sha256": "32482ba6087add52c6cd3aea010042492545978e47adf5e5d261d30994ad3447",
+          "sha256": "32482ba6087add52c6cd3aea010042492545978e47adf5e5d261d30994ad3447"
+        },
+        {
+          "decl": "Lexcore.EU.MiCA.TitleVI.citations",
+          "id": "eurlex:32023R1114:art91(1)",
+          "provision_sha256": "e2624020a6679f2c5916429a5f564579c4b49ff1786b80840bd80afd6fef7d79",
+          "sha256": "e2624020a6679f2c5916429a5f564579c4b49ff1786b80840bd80afd6fef7d79"
+        },
+        {
+          "decl": "Lexcore.EU.MiCA.TitleVI.citations",
+          "id": "eurlex:32023R1114:art91(2)",
+          "provision_sha256": "271f2684178b01706d54eb08b2b708229f13b4578e697736c5f4e826ac5197c6",
+          "sha256": "271f2684178b01706d54eb08b2b708229f13b4578e697736c5f4e826ac5197c6"
+        },
+        {
+          "decl": "Lexcore.EU.MiCA.TitleVI.citations",
+          "id": "eurlex:32023R1114:art91(2)(a)",
+          "provision_sha256": "ebd689722cc041def00552eb62fa37eaa6f1e13a72bf782ca4f69e0638de4080",
+          "sha256": "ebd689722cc041def00552eb62fa37eaa6f1e13a72bf782ca4f69e0638de4080"
+        },
+        {
+          "decl": "Lexcore.EU.MiCA.TitleVI.citations",
+          "id": "eurlex:32023R1114:art91(2)(b)",
+          "provision_sha256": "78317790622b09214a7110b7c152ce6602fb7dc0034e4d53b3fd4a364c8e60ea",
+          "sha256": "78317790622b09214a7110b7c152ce6602fb7dc0034e4d53b3fd4a364c8e60ea"
+        },
+        {
+          "decl": "Lexcore.EU.MiCA.TitleVI.citations",
+          "id": "eurlex:32023R1114:art91(2)(c)",
+          "provision_sha256": "1c2f6fc6a2c06a9843e6491b6f6a7615c37a87386419748ae79c87f827fa4821",
+          "sha256": "1c2f6fc6a2c06a9843e6491b6f6a7615c37a87386419748ae79c87f827fa4821"
+        },
+        {
+          "decl": "Lexcore.EU.MiCA.TitleVI.citations",
+          "id": "eurlex:32023R1114:art91(3)",
+          "provision_sha256": "63a80f15c75fed98b6d993f0d256861c3b13f95aea46886487c0835001f4a9a8",
+          "sha256": "63a80f15c75fed98b6d993f0d256861c3b13f95aea46886487c0835001f4a9a8"
+        },
+        {
+          "decl": "Lexcore.EU.MiCA.TitleVI.citations",
+          "id": "eurlex:32023R1114:art91(3)(a)",
+          "provision_sha256": "2a7fa305039d9ff0141fa971158bddfc2a7fbcc013be5d907abe7c9f2c469eda",
+          "sha256": "2a7fa305039d9ff0141fa971158bddfc2a7fbcc013be5d907abe7c9f2c469eda"
+        },
+        {
+          "decl": "Lexcore.EU.MiCA.TitleVI.citations",
+          "id": "eurlex:32023R1114:art91(3)(b)",
+          "provision_sha256": "326b92235c702b9d8336fb19f25d7eead66ec26fb3efeebe3589d3f3078c0331",
+          "sha256": "326b92235c702b9d8336fb19f25d7eead66ec26fb3efeebe3589d3f3078c0331"
+        },
+        {
+          "decl": "Lexcore.EU.MiCA.TitleVI.citations",
+          "id": "eurlex:32023R1114:art91(3)(c)",
+          "provision_sha256": "cccff8fb95f8931541c2674d1a994d5cb3084009df624363cfab82b9fa6b17cf",
+          "sha256": "cccff8fb95f8931541c2674d1a994d5cb3084009df624363cfab82b9fa6b17cf"
+        },
+        {
+          "decl": "Lexcore.EU.MiCA.TitleVI.citations",
+          "id": "eurlex:32023R1114:art92(1)",
+          "provision_sha256": "1adff10ddb456727a13dae89b740c8e207a6c2bad25a661bfd9b0e58dda7a362",
+          "sha256": "1adff10ddb456727a13dae89b740c8e207a6c2bad25a661bfd9b0e58dda7a362"
+        },
+        {
+          "decl": "Lexcore.EU.MiCA.TitleVI.citations",
+          "id": "eurlex:32023R1114:art92(2)",
+          "provision_sha256": "3ad786d5d0fdef0bcb1621258c481e708594433fd444150f3947e9373109a2c9",
+          "sha256": "3ad786d5d0fdef0bcb1621258c481e708594433fd444150f3947e9373109a2c9"
+        }
+      ],
+      "module": "Lexcore.EU.MiCA.TitleVI",
+      "observations": [
+        {
+          "affects": [
+            "Lexcore.EU.MiCA.TitleVI.usesInsideInfo",
+            "Lexcore.EU.MiCA.TitleVI.insiderDealingRule"
+          ],
+          "alternatives": [
+            {
+              "reading": "Add separate facts for attempting and for acting for a third party's account.",
+              "rejected_because": "All routes are prohibited in the same sentence; one fact for the prohibited conduct is enough to state the prohibition."
+            }
+          ],
+          "decl": "Lexcore.EU.MiCA.TitleVI.obsAttemptAndThirdParties",
+          "effect": "`insiderDealingRule.violated` = `usesInsideInfo`.",
+          "id": "eu.mica.title6.attempt-and-third-parties",
+          "interpretation": "The prohibition covers an attempt and acting directly or indirectly for the account of a third party. The model does not separate these: the input `usesInsideInfo` is any use (including an attempt or a use for another's account), so the rule is violated when it is true.",
+          "kind": "scope",
+          "provision": "eurlex:32023R1114:art89(2)",
+          "provision_sha256": "28bd21cd31a72791493eec911c10e3ced955e4d5be40b5824748cf6aaa0adc2f",
+          "quote": "No person shall engage or attempt to engage in insider dealing or use inside information about crypto-assets to acquire, or dispose of, those crypto-assets, directly or indirectly, whether for that person’s own account or for the account of a third party.",
+          "sha256": "28bd21cd31a72791493eec911c10e3ced955e4d5be40b5824748cf6aaa0adc2f"
+        },
+        {
+          "affects": [
+            "Lexcore.EU.MiCA.TitleVI.possessesInsideInfo",
+            "Lexcore.EU.MiCA.TitleVI.usesInsideInfo",
+            "Lexcore.EU.MiCA.TitleVI.insiderDealingRule"
+          ],
+          "alternatives": [
+            {
+              "reading": "Model only acquiring or disposing of crypto-assets as use.",
+              "rejected_because": "The second and third sentences of (89)(1) deem cancelling or amending an order and bidding to be use of inside information too."
+            }
+          ],
+          "decl": "Lexcore.EU.MiCA.TitleVI.obsInsiderDealing",
+          "effect": "Facts `possessesInsideInfo`, `usesInsideInfo`.",
+          "id": "eu.mica.title6.insider-dealing",
+          "interpretation": "(89)(1) deems insider dealing to arise from possessing inside information and using it. The use is an input fact `usesInsideInfo`; it also covers cancelling or amending an order and submitting, modifying or withdrawing a bid, which the paragraph deems insider dealing.",
+          "kind": "ambiguity",
+          "provision": "eurlex:32023R1114:art89(1)",
+          "provision_sha256": "ca8c1207d1d1508bb61d75c39a1ac137a38ad3bfdf8904db60dbcd2a95056f0f",
+          "quote": "insider dealing shall be deemed to arise where a person possesses inside information and uses that information by acquiring or disposing of, for its own account or for the account of a third party, directly or indirectly, crypto-assets to which that information relates",
+          "sha256": "ca8c1207d1d1508bb61d75c39a1ac137a38ad3bfdf8904db60dbcd2a95056f0f"
+        },
+        {
+          "affects": [
+            "Lexcore.EU.MiCA.TitleVI.usesInsideInfo",
+            "Lexcore.EU.MiCA.TitleVI.recommendsOrInduces"
+          ],
+          "alternatives": [
+            {
+              "reading": "Model knowledge as a separate fact and require it for the rule.",
+              "rejected_because": "The knowledge condition states when a use amounts to insider dealing; whether it is met is part of the same conduct input."
+            }
+          ],
+          "decl": "Lexcore.EU.MiCA.TitleVI.obsKnowledge",
+          "effect": "Facts `usesInsideInfo`, `recommendsOrInduces`.",
+          "id": "eu.mica.title6.knows-or-ought-to-know",
+          "interpretation": "Whether a person knows or ought to know that a recommendation is based on inside information is an input fact, folded into `usesInsideInfo` and `recommendsOrInduces`; the model does not decide it.",
+          "kind": "ambiguity",
+          "provision": "eurlex:32023R1114:art89(4)",
+          "provision_sha256": "ebfcacf33839e568ba4021a6226532ac3d3c8f0e6373369af7691fb2e3aececa",
+          "quote": "where the person using that recommendation or inducement knows or ought to know that it is based on inside information",
+          "sha256": "ebfcacf33839e568ba4021a6226532ac3d3c8f0e6373369af7691fb2e3aececa"
+        },
+        {
+          "affects": [
+            "Lexcore.EU.MiCA.TitleVI.possessesInsideInfo",
+            "Lexcore.EU.MiCA.TitleVI.usesInsideInfo",
+            "Lexcore.EU.MiCA.TitleVI.insiderDealingRule"
+          ],
+          "alternatives": [],
+          "decl": "Lexcore.EU.MiCA.TitleVI.obsKnowledgeScope",
+          "effect": "Scope of `insiderDealingRule`: the facts `possessesInsideInfo` and `usesInsideInfo` already include the knowledge condition.",
+          "id": "eu.mica.title6.knows-or-ought-to-know-scope",
+          "interpretation": "The knowledge condition limits when the deeming rule applies: a person who uses a recommendation or inducement is treated as insider dealing only where they know or ought to know it is based on inside information. The model carries that knowledge as part of the inputs `possessesInsideInfo` and `usesInsideInfo`, so the condition narrows the scope of `insiderDealingRule`.",
+          "kind": "scope",
+          "provision": "eurlex:32023R1114:art89(4)",
+          "provision_sha256": "ebfcacf33839e568ba4021a6226532ac3d3c8f0e6373369af7691fb2e3aececa",
+          "quote": "where the person using that recommendation or inducement knows or ought to know that it is based on inside information",
+          "sha256": "ebfcacf33839e568ba4021a6226532ac3d3c8f0e6373369af7691fb2e3aececa"
+        },
+        {
+          "affects": [
+            "Lexcore.EU.MiCA.TitleVI.rules"
+          ],
+          "alternatives": [
+            {
+              "reading": "Model a separate rule for the natural persons behind a legal person.",
+              "rejected_because": "The paragraph says the Article applies to those persons; the same prohibitions then apply to them as to any person."
+            }
+          ],
+          "decl": "Lexcore.EU.MiCA.TitleVI.obsLegalPersons",
+          "effect": "Scope only; no new facts.",
+          "id": "eu.mica.title6.legal-persons",
+          "interpretation": "(89)(6) applies the Article to the natural persons who decide for a legal person. The model treats the person as the actor it names and does not split a legal person into its employees.",
+          "kind": "scope",
+          "provision": "eurlex:32023R1114:art89(6)",
+          "provision_sha256": "32482ba6087add52c6cd3aea010042492545978e47adf5e5d261d30994ad3447",
+          "quote": "Where person as referred to in paragraph 1 is a legal person, this Article shall apply, in accordance with national law, to the natural persons who participate in the decision",
+          "sha256": "32482ba6087add52c6cd3aea010042492545978e47adf5e5d261d30994ad3447"
+        },
+        {
+          "affects": [
+            "Lexcore.EU.MiCA.TitleVI.manipulativeBehaviour"
+          ],
+          "alternatives": [
+            {
+              "reading": "Model \"legitimate reasons\" as an exception on the manipulation rule.",
+              "rejected_because": "The carve-out attaches to one limb of the definition, not to the prohibition of Art 91(1): a person who qualifies for it has not engaged in market manipulation at all."
+            }
+          ],
+          "decl": "Lexcore.EU.MiCA.TitleVI.obsLegitimateReasons",
+          "effect": "Fact `manipulativeBehaviour` is stated on the whole definition, including this qualification.",
+          "id": "eu.mica.title6.legitimate-reasons",
+          "interpretation": "The \"unless carried out for legitimate reasons\" qualifies the behaviour in (91)(2)(a): the same behaviour is not manipulation when carried out for legitimate reasons. It is absorbed into the `manipulativeBehaviour` input rather than modelled as an exception, because the limb cannot be stated without it.",
+          "kind": "carve-out",
+          "provision": "eurlex:32023R1114:art91(2)(a)",
+          "provision_sha256": "ebd689722cc041def00552eb62fa37eaa6f1e13a72bf782ca4f69e0638de4080",
+          "quote": "unless carried out for legitimate reasons",
+          "sha256": "ebd689722cc041def00552eb62fa37eaa6f1e13a72bf782ca4f69e0638de4080"
+        },
+        {
+          "affects": [
+            "Lexcore.EU.MiCA.TitleVI.manipulativeBehaviour",
+            "Lexcore.EU.MiCA.TitleVI.marketManipulationRule"
+          ],
+          "alternatives": [
+            {
+              "reading": "Treat only the listed behaviour as market manipulation.",
+              "rejected_because": "The text says \"inter alia\"."
+            }
+          ],
+          "decl": "Lexcore.EU.MiCA.TitleVI.obsManipulationPresumed",
+          "effect": "Fact `manipulativeBehaviour`.",
+          "id": "eu.mica.title6.manipulation-forms",
+          "interpretation": "(91)(3) lists behaviour that is considered market manipulation \"inter alia\": the list is not exhaustive. An input fact for the overall judgment captures all limbs, listed or not.",
+          "kind": "cross-reference",
+          "provision": "eurlex:32023R1114:art91(3)",
+          "provision_sha256": "63a80f15c75fed98b6d993f0d256861c3b13f95aea46886487c0835001f4a9a8",
+          "quote": "The following behaviour shall, inter alia, be considered market manipulation",
+          "sha256": "63a80f15c75fed98b6d993f0d256861c3b13f95aea46886487c0835001f4a9a8"
+        },
+        {
+          "affects": [
+            "Lexcore.EU.MiCA.TitleVI.manipulativeBehaviour",
+            "Lexcore.EU.MiCA.TitleVI.marketManipulationRule"
+          ],
+          "alternatives": [
+            {
+              "reading": "Encode each limb of (91)(2) and (91)(3) as a separate condition.",
+              "rejected_because": "Each limb turns on evaluative terms (false or misleading signals; abnormal or artificial level) that the text leaves to be judged; the model records the judgment as an input."
+            }
+          ],
+          "decl": "Lexcore.EU.MiCA.TitleVI.obsMarketManipulation",
+          "effect": "Fact `manipulativeBehaviour`.",
+          "id": "eu.mica.title6.market-manipulation",
+          "interpretation": "Whether the conduct is one of the activities in Art 91(2)-(3) is the input `manipulativeBehaviour`. The model does not reconstruct the limbs: they describe behaviour with an evaluative element (false or misleading signals, an abnormal or artificial level, legitimate reasons).",
+          "kind": "ambiguity",
+          "provision": "eurlex:32023R1114:art91(2)",
+          "provision_sha256": "271f2684178b01706d54eb08b2b708229f13b4578e697736c5f4e826ac5197c6",
+          "quote": "market manipulation shall comprise any of the following activities",
+          "sha256": "271f2684178b01706d54eb08b2b708229f13b4578e697736c5f4e826ac5197c6"
+        },
+        {
+          "affects": [
+            "Lexcore.EU.MiCA.TitleVI.possessesInsideInfo"
+          ],
+          "alternatives": [
+            {
+              "reading": "Enumerate the categories in (89)(5)(a)-(d).",
+              "rejected_because": "The extension in the second subparagraph is the operative part for other persons; the list is evidence of what possession means and is left as an input."
+            }
+          ],
+          "decl": "Lexcore.EU.MiCA.TitleVI.obsPersonsCovered",
+          "effect": "Fact `possessesInsideInfo`.",
+          "id": "eu.mica.title6.persons-covered",
+          "interpretation": "(89)(5) extends the Article to a person who has inside information in other circumstances and knows or ought to know that it is inside information. That state is folded into `possessesInsideInfo`; the model does not list the circumstances of the first subparagraph.",
+          "kind": "scope",
+          "provision": "eurlex:32023R1114:art89(5)",
+          "provision_sha256": "c4961a08a066d8c0cc0fad6f253ca5bf02968bdbc6041e72b2cf56b2f7766014",
+          "quote": "This Article also applies to any person who possesses inside information under circumstances other than those referred to in the first subparagraph where that person knows or ought to know that it is inside information.",
+          "sha256": "c4961a08a066d8c0cc0fad6f253ca5bf02968bdbc6041e72b2cf56b2f7766014"
+        },
+        {
+          "affects": [
+            "Lexcore.EU.MiCA.TitleVI.professionalArranger",
+            "Lexcore.EU.MiCA.TitleVI.preventionArrangements",
+            "Lexcore.EU.MiCA.TitleVI.arrangementsRule"
+          ],
+          "alternatives": [
+            {
+              "reading": "Define the persons by reference to authorisation as a CASP.",
+              "rejected_because": "(92)(1) does not limit the duty to authorised CASPs; it covers any person professionally arranging or executing transactions."
+            }
+          ],
+          "decl": "Lexcore.EU.MiCA.TitleVI.obsProfessionalArranger",
+          "effect": "Facts `professionalArranger`, `preventionArrangements`.",
+          "id": "eu.mica.title6.professional-arranger",
+          "interpretation": "Who professionally arranges or executes transactions is the input `professionalArranger`. The model does not define \"professionally\"; the obligations of (92)(1) apply when it is true.",
+          "kind": "definition-dependency",
+          "provision": "eurlex:32023R1114:art92(1)",
+          "provision_sha256": "1adff10ddb456727a13dae89b740c8e207a6c2bad25a661bfd9b0e58dda7a362",
+          "quote": "Any person professionally arranging or executing transactions in crypto-assets shall have in place effective arrangements, systems and procedures to prevent and detect market abuse.",
+          "sha256": "1adff10ddb456727a13dae89b740c8e207a6c2bad25a661bfd9b0e58dda7a362"
+        },
+        {
+          "affects": [
+            "Lexcore.EU.MiCA.TitleVI.recommendsOrInduces",
+            "Lexcore.EU.MiCA.TitleVI.recommendRule"
+          ],
+          "alternatives": [
+            {
+              "reading": "Separately require possession and a recommendation.",
+              "rejected_because": "The input is any recommendation or inducement based on inside information; possession is part of what it states."
+            }
+          ],
+          "decl": "Lexcore.EU.MiCA.TitleVI.obsRecommendation",
+          "effect": "Fact `recommendsOrInduces`; `recommendRule.violated` = it.",
+          "id": "eu.mica.title6.recommend-or-induce",
+          "interpretation": "(89)(2) and (89)(3) prohibit recommending or inducing another person on the basis of inside information. The input `recommendsOrInduces` records that conduct; the model does not assess whether a statement is a recommendation.",
+          "kind": "definition-dependency",
+          "provision": "eurlex:32023R1114:art89(3)",
+          "provision_sha256": "1ff61c050a265f1c2d9ff008a4416d8958af22be131138b638ef99009c8ee0c2",
+          "quote": "No person in the possession of inside information about crypto-assets shall, based on that inside information, recommend or induce another person",
+          "sha256": "1ff61c050a265f1c2d9ff008a4416d8958af22be131138b638ef99009c8ee0c2"
+        },
+        {
+          "affects": [
+            "Lexcore.EU.MiCA.TitleVI.hasSuspicion",
+            "Lexcore.EU.MiCA.TitleVI.reportsSuspicion",
+            "Lexcore.EU.MiCA.TitleVI.reportRule"
+          ],
+          "alternatives": [
+            {
+              "reading": "Model the report as required whenever any suspicion exists, not only reasonable suspicion.",
+              "rejected_because": "The text requires a report of a reasonable suspicion."
+            }
+          ],
+          "decl": "Lexcore.EU.MiCA.TitleVI.obsReportSuspicion",
+          "effect": "Facts `hasSuspicion`, `reportsSuspicion`; `reportRule.violated` = suspicion and no report.",
+          "id": "eu.mica.title6.report-suspicion",
+          "interpretation": "Whether there is a reasonable suspicion and whether it was reported without delay are inputs `hasSuspicion` and `reportsSuspicion`. The model does not judge delay or the Member State of notification.",
+          "kind": "scope",
+          "provision": "eurlex:32023R1114:art92(1)",
+          "provision_sha256": "1adff10ddb456727a13dae89b740c8e207a6c2bad25a661bfd9b0e58dda7a362",
+          "quote": "shall without delay report to the competent authority of that Member State any reasonable suspicion regarding an order or transaction",
+          "sha256": "1adff10ddb456727a13dae89b740c8e207a6c2bad25a661bfd9b0e58dda7a362"
+        },
+        {
+          "affects": [
+            "Lexcore.EU.MiCA.TitleVI.rules"
+          ],
+          "alternatives": [
+            {
+              "reading": "Encode the RTS as a further rule.",
+              "rejected_because": "The provisions are directed at ESMA, not at the persons subject to Article 92."
+            }
+          ],
+          "decl": "Lexcore.EU.MiCA.TitleVI.obsTechnicalStandards",
+          "effect": "Scope only.",
+          "id": "eu.mica.title6.esma-standards",
+          "interpretation": "(92)(2) and (92)(3) require ESMA to draft regulatory technical standards and guidelines. They impose no duty on a firm, so the model does not encode them.",
+          "kind": "cross-reference",
+          "provision": "eurlex:32023R1114:art92(2)",
+          "provision_sha256": "3ad786d5d0fdef0bcb1621258c481e708594433fd444150f3947e9373109a2c9",
+          "quote": "ESMA shall develop draft regulatory technical standards to further specify",
+          "sha256": "3ad786d5d0fdef0bcb1621258c481e708594433fd444150f3947e9373109a2c9"
+        }
+      ]
+    },
+    {
+      "citations": [
+        {
           "decl": "Lexcore.HK.SFO.S114.citations",
           "id": "hkel:en/cap571/section/114(1)",
           "provision_sha256": "523a87cc818f9568da082f2c6d8aba672d82f13ac41cb4b2403d0499d9d04917",
@@ -4156,6 +4533,398 @@
           "provision_sha256": "027751c94a58328f41a376b52361eb65e3c06e1959efe1b54aa05ed6a9f659e2",
           "quote": "Except as hereinafter provided",
           "sha256": "027751c94a58328f41a376b52361eb65e3c06e1959efe1b54aa05ed6a9f659e2"
+        }
+      ]
+    },
+    {
+      "citations": [
+        {
+          "decl": "Lexcore.US.CFR17.Rule15c3_5.citations",
+          "id": "ecfr:17-CFR-240.15c3-5(a)(1)",
+          "provision_sha256": "47051088c7d6194f5a2a208a6d4fe852ea494b7ad23676965e947a0fe4e9e5e8",
+          "sha256": "47051088c7d6194f5a2a208a6d4fe852ea494b7ad23676965e947a0fe4e9e5e8"
+        },
+        {
+          "decl": "Lexcore.US.CFR17.Rule15c3_5.citations",
+          "id": "ecfr:17-CFR-240.15c3-5(a)(1)(i)",
+          "provision_sha256": "578edf0d2ca39d4c19be21d7650a2ae07a0ed32abba8e4eac88c7460f8dd6dea",
+          "sha256": "578edf0d2ca39d4c19be21d7650a2ae07a0ed32abba8e4eac88c7460f8dd6dea"
+        },
+        {
+          "decl": "Lexcore.US.CFR17.Rule15c3_5.citations",
+          "id": "ecfr:17-CFR-240.15c3-5(a)(2)",
+          "provision_sha256": "00899a1e2c064360eaef4fce77edf2ac428f155a5bda8f5d4b8f82aa3cb74766",
+          "sha256": "00899a1e2c064360eaef4fce77edf2ac428f155a5bda8f5d4b8f82aa3cb74766"
+        },
+        {
+          "decl": "Lexcore.US.CFR17.Rule15c3_5.citations",
+          "id": "ecfr:17-CFR-240.15c3-5(b)",
+          "provision_sha256": "f0127b849ba6724040d168a33b4c791554c2167e539dc35bd7ee5e1cd9062b63",
+          "sha256": "f0127b849ba6724040d168a33b4c791554c2167e539dc35bd7ee5e1cd9062b63"
+        },
+        {
+          "decl": "Lexcore.US.CFR17.Rule15c3_5.citations",
+          "id": "ecfr:17-CFR-240.15c3-5(c)",
+          "provision_sha256": "cc4e990a510409d958e2c6015f8e3d77a9d71766cbabd7ed36524bd3f1457ffc",
+          "sha256": "cc4e990a510409d958e2c6015f8e3d77a9d71766cbabd7ed36524bd3f1457ffc"
+        },
+        {
+          "decl": "Lexcore.US.CFR17.Rule15c3_5.citations",
+          "id": "ecfr:17-CFR-240.15c3-5(c)(1)",
+          "provision_sha256": "ee7c563977c0fb47c0af672d6af9c62d088b1a36253f189bb84582b160bfde84",
+          "sha256": "ee7c563977c0fb47c0af672d6af9c62d088b1a36253f189bb84582b160bfde84"
+        },
+        {
+          "decl": "Lexcore.US.CFR17.Rule15c3_5.citations",
+          "id": "ecfr:17-CFR-240.15c3-5(c)(1)(i)",
+          "provision_sha256": "3f169a9155b8a45944509c898a3c54d7e4fb3e884bda1071b866db3e971172f2",
+          "sha256": "3f169a9155b8a45944509c898a3c54d7e4fb3e884bda1071b866db3e971172f2"
+        },
+        {
+          "decl": "Lexcore.US.CFR17.Rule15c3_5.citations",
+          "id": "ecfr:17-CFR-240.15c3-5(c)(1)(ii)",
+          "provision_sha256": "dd4f3592a0d4f6874f52d4fb4d638512ad461289c57167287437d9c094e89bb2",
+          "sha256": "dd4f3592a0d4f6874f52d4fb4d638512ad461289c57167287437d9c094e89bb2"
+        },
+        {
+          "decl": "Lexcore.US.CFR17.Rule15c3_5.citations",
+          "id": "ecfr:17-CFR-240.15c3-5(c)(2)",
+          "provision_sha256": "6e0a36a8f9ea95ba3710efae198d5ce0336d5ed8d06ae4fd17fb09f1de323e92",
+          "sha256": "6e0a36a8f9ea95ba3710efae198d5ce0336d5ed8d06ae4fd17fb09f1de323e92"
+        },
+        {
+          "decl": "Lexcore.US.CFR17.Rule15c3_5.citations",
+          "id": "ecfr:17-CFR-240.15c3-5(c)(2)(i)",
+          "provision_sha256": "9c5884e6d79c4cf5e99b29ede697315473d566bad62ca6fc604fdcc1caea5ce5",
+          "sha256": "9c5884e6d79c4cf5e99b29ede697315473d566bad62ca6fc604fdcc1caea5ce5"
+        },
+        {
+          "decl": "Lexcore.US.CFR17.Rule15c3_5.citations",
+          "id": "ecfr:17-CFR-240.15c3-5(c)(2)(ii)",
+          "provision_sha256": "052fb532c7b8a93ceb5e741b5fc6cccec737d3b3087bb49e1e71f9dbfa34c8f7",
+          "sha256": "052fb532c7b8a93ceb5e741b5fc6cccec737d3b3087bb49e1e71f9dbfa34c8f7"
+        },
+        {
+          "decl": "Lexcore.US.CFR17.Rule15c3_5.citations",
+          "id": "ecfr:17-CFR-240.15c3-5(c)(2)(iii)",
+          "provision_sha256": "b1b9353aead0608f6a2b47dc35e9bfc0361febbaa79287a42b97fc27235143a1",
+          "sha256": "b1b9353aead0608f6a2b47dc35e9bfc0361febbaa79287a42b97fc27235143a1"
+        },
+        {
+          "decl": "Lexcore.US.CFR17.Rule15c3_5.citations",
+          "id": "ecfr:17-CFR-240.15c3-5(c)(2)(iv)",
+          "provision_sha256": "f307ff0eb24b9debd24759b981f1a1a92bfc3a22c08dd541a567f354112f2f1f",
+          "sha256": "f307ff0eb24b9debd24759b981f1a1a92bfc3a22c08dd541a567f354112f2f1f"
+        },
+        {
+          "decl": "Lexcore.US.CFR17.Rule15c3_5.citations",
+          "id": "ecfr:17-CFR-240.15c3-5(d)",
+          "provision_sha256": "c5cbe77c892f926a4701c528f0fd5fb922d65b5d647704a73cb548635d864664",
+          "sha256": "c5cbe77c892f926a4701c528f0fd5fb922d65b5d647704a73cb548635d864664"
+        },
+        {
+          "decl": "Lexcore.US.CFR17.Rule15c3_5.citations",
+          "id": "ecfr:17-CFR-240.15c3-5(d)(1)",
+          "provision_sha256": "d3cde38403f15e3b90e3a97cb93fc4e2bef96f149e7690cef3323587c9edc8d0",
+          "sha256": "d3cde38403f15e3b90e3a97cb93fc4e2bef96f149e7690cef3323587c9edc8d0"
+        },
+        {
+          "decl": "Lexcore.US.CFR17.Rule15c3_5.citations",
+          "id": "ecfr:17-CFR-240.15c3-5(d)(2)",
+          "provision_sha256": "29f44da919afa6255456b091601a600f331fa738961bfa341e931bfa93ce0d4b",
+          "sha256": "29f44da919afa6255456b091601a600f331fa738961bfa341e931bfa93ce0d4b"
+        },
+        {
+          "decl": "Lexcore.US.CFR17.Rule15c3_5.citations",
+          "id": "ecfr:17-CFR-240.15c3-5(e)",
+          "provision_sha256": "9e80af507999d33e74bc3efa9b5ddc37068257d1fbbfa84e7e3d41a0fb2e7ad6",
+          "sha256": "9e80af507999d33e74bc3efa9b5ddc37068257d1fbbfa84e7e3d41a0fb2e7ad6"
+        },
+        {
+          "decl": "Lexcore.US.CFR17.Rule15c3_5.citations",
+          "id": "ecfr:17-CFR-240.15c3-5(e)(2)",
+          "provision_sha256": "ff865ca5251bbaba9058a08207f01998fb6d399ae7d050fa184075cb771a8f26",
+          "sha256": "ff865ca5251bbaba9058a08207f01998fb6d399ae7d050fa184075cb771a8f26"
+        },
+        {
+          "decl": "Lexcore.US.CFR17.Rule15c3_5.citations",
+          "id": "ecfr:17-CFR-240.15c3-5(f)",
+          "provision_sha256": "069410bf059eded7ff3bb7752cdea5b81a05832dd7b118b00267e5b341ec19c2",
+          "sha256": "069410bf059eded7ff3bb7752cdea5b81a05832dd7b118b00267e5b341ec19c2"
+        }
+      ],
+      "module": "Lexcore.US.CFR17.Rule15c3_5",
+      "observations": [
+        {
+          "affects": [
+            "Lexcore.US.CFR17.Rule15c3_5.authorizedAccessOnly",
+            "Lexcore.US.CFR17.Rule15c3_5.authorizedAccessRule"
+          ],
+          "alternatives": [
+            {
+              "reading": "Model each person's authorization as a separate fact.",
+              "rejected_because": "The control requirement is about the access restriction as designed; one fact records that."
+            }
+          ],
+          "decl": "Lexcore.US.CFR17.Rule15c3_5.obsAccess",
+          "effect": "Fact `authorizedAccessOnly`.",
+          "id": "us.15c3-5.c.2.iii.authorized-access",
+          "interpretation": "Whether access is restricted to pre-approved and authorized persons and accounts is the input `authorizedAccessOnly`.",
+          "kind": "scope",
+          "provision": "ecfr:17-CFR-240.15c3-5(c)(2)(iii)",
+          "provision_sha256": "b1b9353aead0608f6a2b47dc35e9bfc0361febbaa79287a42b97fc27235143a1",
+          "quote": "Restrict access to trading systems and technology that provide market access to persons and accounts pre-approved and authorized by the broker or dealer",
+          "sha256": "b1b9353aead0608f6a2b47dc35e9bfc0361febbaa79287a42b97fc27235143a1"
+        },
+        {
+          "affects": [
+            "Lexcore.US.CFR17.Rule15c3_5.allocatedByContract",
+            "Lexcore.US.CFR17.Rule15c3_5.allocationReasonableBasis",
+            "Lexcore.US.CFR17.Rule15c3_5.allocation",
+            "Lexcore.US.CFR17.Rule15c3_5.directControlRegulatoryRule",
+            "Lexcore.US.CFR17.Rule15c3_5.directControlFinancialRule"
+          ],
+          "alternatives": [
+            {
+              "reading": "Make the allocation a separate rule rather than an exception to (d).",
+              "rejected_because": "(d) states the control requirement for every broker-dealer subject to (b); (d)(1) permits a departure from it for specific (c)(2) controls."
+            }
+          ],
+          "decl": "Lexcore.US.CFR17.Rule15c3_5.obsAllocation",
+          "effect": "Exception `allocation` on `directControlRegulatoryRule` only; `directControlFinancialRule` has no allocation exception.",
+          "id": "us.15c3-5.d.1.allocation",
+          "interpretation": "Allocation of control over (c)(2) controls to a customer broker-dealer, by written contract after due diligence with a reasonable basis that the customer has better access (inputs `allocatedByContract`, `allocationReasonableBasis`), is an exception to the direct and exclusive control requirement of (d) for the (c)(2) controls only. It does not extend to the (c)(1) controls, which (d)(1) does not name.",
+          "kind": "carve-out",
+          "provision": "ecfr:17-CFR-240.15c3-5(d)(1)",
+          "provision_sha256": "d3cde38403f15e3b90e3a97cb93fc4e2bef96f149e7690cef3323587c9edc8d0",
+          "quote": "a broker or dealer that is subject to paragraph (b) of this section may reasonably allocate, by written contract, after a thorough due diligence review, control over specific regulatory risk management controls and supervisory procedures described in paragraph (c)(2) of this section to a customer that is a registered broker or dealer",
+          "sha256": "d3cde38403f15e3b90e3a97cb93fc4e2bef96f149e7690cef3323587c9edc8d0"
+        },
+        {
+          "affects": [
+            "Lexcore.US.CFR17.Rule15c3_5.allocation",
+            "Lexcore.US.CFR17.Rule15c3_5.directControlRegulatoryRule",
+            "Lexcore.US.CFR17.Rule15c3_5.directControlFinancialRule",
+            "Lexcore.US.CFR17.Rule15c3_5.regulatoryComplianceRule"
+          ],
+          "alternatives": [],
+          "decl": "Lexcore.US.CFR17.Rule15c3_5.obsAllocationNotRelief",
+          "effect": "`allocation` appears only on `directControlRegulatoryRule`, not on `directControlFinancialRule` or the (c)(2) control rules.",
+          "id": "us.15c3-5.d.2.allocation-does-not-relieve",
+          "interpretation": "(d)(2) keeps every other obligation of the firm in place: the allocation is only an exception to the direct control requirement for the (c)(2) controls, not to the (c)(2) control rules themselves, and not to the direct control requirement for the (c)(1) controls.",
+          "kind": "scope",
+          "provision": "ecfr:17-CFR-240.15c3-5(d)(2)",
+          "provision_sha256": "29f44da919afa6255456b091601a600f331fa738961bfa341e931bfa93ce0d4b",
+          "quote": "Any allocation of control pursuant to paragraph (d)(1) of this section shall not relieve a broker or dealer that is subject to paragraph (b) of this section from any obligation under this section",
+          "sha256": "29f44da919afa6255456b091601a600f331fa738961bfa341e931bfa93ce0d4b"
+        },
+        {
+          "affects": [
+            "Lexcore.US.CFR17.Rule15c3_5.commissionExempt",
+            "Lexcore.US.CFR17.Rule15c3_5.commissionOrder"
+          ],
+          "alternatives": [],
+          "decl": "Lexcore.US.CFR17.Rule15c3_5.obsCommissionCarveOut",
+          "effect": "Exception `commissionOrder` on every rule; fact `commissionExempt`.",
+          "id": "us.15c3-5.f.commission-exemption-carveout",
+          "interpretation": "The Commission's exemption order is a carve-out from every provision of the section: the model encodes it as the exception `commissionOrder`, which applies to every rule, on the input `commissionExempt`.",
+          "kind": "carve-out",
+          "provision": "ecfr:17-CFR-240.15c3-5(f)",
+          "provision_sha256": "069410bf059eded7ff3bb7752cdea5b81a05832dd7b118b00267e5b341ec19c2",
+          "quote": "The Commission, by order, may exempt from the provisions of this section, either unconditionally or on specified terms and conditions, any broker or dealer",
+          "sha256": "069410bf059eded7ff3bb7752cdea5b81a05832dd7b118b00267e5b341ec19c2"
+        },
+        {
+          "affects": [
+            "Lexcore.US.CFR17.Rule15c3_5.commissionExempt",
+            "Lexcore.US.CFR17.Rule15c3_5.commissionOrder"
+          ],
+          "alternatives": [
+            {
+              "reading": "Evaluate whether the exemption was necessary or appropriate in the public interest.",
+              "rejected_because": "That is the Commission's determination ((f)); the model reads whether an order exists."
+            }
+          ],
+          "decl": "Lexcore.US.CFR17.Rule15c3_5.obsCommissionExemption",
+          "effect": "Exception `commissionOrder` on every rule; fact `commissionExempt`.",
+          "id": "us.15c3-5.f.commission-exemption",
+          "interpretation": "The Commission's order is a discretion the model cannot exercise: whether an exemption order exists is the input `commissionExempt`. It is an exception to every rule.",
+          "kind": "discretion",
+          "provision": "ecfr:17-CFR-240.15c3-5(f)",
+          "provision_sha256": "069410bf059eded7ff3bb7752cdea5b81a05832dd7b118b00267e5b341ec19c2",
+          "quote": "The Commission, by order, may exempt from the provisions of this section, either unconditionally or on specified terms and conditions, any broker or dealer",
+          "sha256": "069410bf059eded7ff3bb7752cdea5b81a05832dd7b118b00267e5b341ec19c2"
+        },
+        {
+          "affects": [
+            "Lexcore.US.CFR17.Rule15c3_5.creditCapitalControls",
+            "Lexcore.US.CFR17.Rule15c3_5.creditCapitalRule"
+          ],
+          "alternatives": [
+            {
+              "reading": "Model threshold amounts as facts and compare them to order sizes.",
+              "rejected_because": "(c)(1)(i) sets no amount; \"appropriate pre-set\" thresholds are firm policy."
+            }
+          ],
+          "decl": "Lexcore.US.CFR17.Rule15c3_5.obsCreditCapital",
+          "effect": "Fact `creditCapitalControls`.",
+          "id": "us.15c3-5.c.1.i.credit-capital",
+          "interpretation": "Whether the controls reject orders above the firm's pre-set thresholds is the input `creditCapitalControls`. The thresholds and their aggregation are the firm's; the model does not compute them.",
+          "kind": "ambiguity",
+          "provision": "ecfr:17-CFR-240.15c3-5(c)(1)(i)",
+          "provision_sha256": "3f169a9155b8a45944509c898a3c54d7e4fb3e884bda1071b866db3e971172f2",
+          "quote": "Prevent the entry of orders that exceed appropriate pre-set credit or capital thresholds in the aggregate for each customer and the broker or dealer",
+          "sha256": "3f169a9155b8a45944509c898a3c54d7e4fb3e884bda1071b866db3e971172f2"
+        },
+        {
+          "affects": [
+            "Lexcore.US.CFR17.Rule15c3_5.erroneousOrderControls",
+            "Lexcore.US.CFR17.Rule15c3_5.erroneousOrderRule"
+          ],
+          "alternatives": [
+            {
+              "reading": "Fix concrete price or size thresholds in the model.",
+              "rejected_because": "The text does not state a number; the thresholds are the firm's to set."
+            }
+          ],
+          "decl": "Lexcore.US.CFR17.Rule15c3_5.obsErroneousOrders",
+          "effect": "Fact `erroneousOrderControls`.",
+          "id": "us.15c3-5.c.1.ii.erroneous-orders",
+          "interpretation": "\"Appropriate price or size parameters\", \"a short period of time\" and \"duplicative orders\" are left to the firm. The input `erroneousOrderControls` says whether the controls reject such orders; the model does not set the parameters.",
+          "kind": "ambiguity",
+          "provision": "ecfr:17-CFR-240.15c3-5(c)(1)(ii)",
+          "provision_sha256": "dd4f3592a0d4f6874f52d4fb4d638512ad461289c57167287437d9c094e89bb2",
+          "quote": "erroneous orders, by rejecting orders that exceed appropriate price or size parameters, on an order-by-order basis or over a short period of time, or that indicate duplicative orders",
+          "sha256": "dd4f3592a0d4f6874f52d4fb4d638512ad461289c57167287437d9c094e89bb2"
+        },
+        {
+          "affects": [
+            "Lexcore.US.CFR17.Rule15c3_5.bdMarketAccess",
+            "Lexcore.US.CFR17.Rule15c3_5.rules"
+          ],
+          "alternatives": [
+            {
+              "reading": "Derive market access from exchange membership and customer agreements.",
+              "rejected_because": "(a)(1)(i)-(ii) list the routes (membership, an ATS's operator, or a relationship with a broker-dealer that has access) but whether a given firm falls in one is a fact about the firm and its agreements."
+            }
+          ],
+          "decl": "Lexcore.US.CFR17.Rule15c3_5.obsMarketAccess",
+          "effect": "Fact `bdMarketAccess` (index 0); every rule applies when it is true.",
+          "id": "us.15c3-5.market-access",
+          "interpretation": "Whether the firm has market access, or provides a customer or another person with it, is an input fact `bdMarketAccess`. The definition of market access in (a)(1)(i)-(ii) and of regulatory requirements in (a)(2) are cited, not expanded: the model does not decide who has access.",
+          "kind": "definition-dependency",
+          "provision": "ecfr:17-CFR-240.15c3-5(a)(1)(i)",
+          "provision_sha256": "578edf0d2ca39d4c19be21d7650a2ae07a0ed32abba8e4eac88c7460f8dd6dea",
+          "quote": "Access to trading in securities on an exchange or alternative trading system as a result of being a member or subscriber of the exchange or alternative trading system, respectively",
+          "sha256": "578edf0d2ca39d4c19be21d7650a2ae07a0ed32abba8e4eac88c7460f8dd6dea"
+        },
+        {
+          "affects": [
+            "Lexcore.US.CFR17.Rule15c3_5.preOrderCompliance",
+            "Lexcore.US.CFR17.Rule15c3_5.preOrderRule"
+          ],
+          "alternatives": [
+            {
+              "reading": "Model the unless clause as an exception to a general requirement to prevent order entry.",
+              "rejected_because": "(c)(2)(i) states the design of a control (prevent entry unless compliant); the carve-out is the condition the rejection is keyed to."
+            }
+          ],
+          "decl": "Lexcore.US.CFR17.Rule15c3_5.obsPreOrder",
+          "effect": "Fact `preOrderCompliance`; `preOrderRule` is violated when it is false.",
+          "id": "us.15c3-5.c.2.i.pre-order-compliance",
+          "interpretation": "The \"unless\" is the condition of the control, not an exception to it: the control must prevent entry of an order whenever the pre-order regulatory requirements are not met. Whether the control does so is the input `preOrderCompliance`.",
+          "kind": "carve-out",
+          "provision": "ecfr:17-CFR-240.15c3-5(c)(2)(i)",
+          "provision_sha256": "9c5884e6d79c4cf5e99b29ede697315473d566bad62ca6fc604fdcc1caea5ce5",
+          "quote": "Prevent the entry of orders unless there has been compliance with all regulatory requirements that must be satisfied on a pre-order entry basis",
+          "sha256": "9c5884e6d79c4cf5e99b29ede697315473d566bad62ca6fc604fdcc1caea5ce5"
+        },
+        {
+          "affects": [
+            "Lexcore.US.CFR17.Rule15c3_5.regulatoryCompliance",
+            "Lexcore.US.CFR17.Rule15c3_5.regulatoryComplianceRule"
+          ],
+          "alternatives": [
+            {
+              "reading": "Enumerate the federal securities laws as separate facts.",
+              "rejected_because": "(a)(2) is a broadly defined term; the controls' design against it is an input."
+            }
+          ],
+          "decl": "Lexcore.US.CFR17.Rule15c3_5.obsRegulatoryRequirements",
+          "effect": "Facts `regulatoryCompliance` and (c)(2)(i)-(iv) controls.",
+          "id": "us.15c3-5.a.2.regulatory-requirements",
+          "interpretation": "The \"regulatory requirements\" of (c)(2) are the definitions of (a)(2) (federal securities laws and rules, exchange and SRO rules). The model does not rephrase them: whether controls are reasonably designed to ensure compliance is the input `regulatoryCompliance`.",
+          "kind": "definition-dependency",
+          "provision": "ecfr:17-CFR-240.15c3-5(a)(2)",
+          "provision_sha256": "00899a1e2c064360eaef4fce77edf2ac428f155a5bda8f5d4b8f82aa3cb74766",
+          "quote": "The term regulatory requirements shall mean all federal securities laws, rules and regulations",
+          "sha256": "00899a1e2c064360eaef4fce77edf2ac428f155a5bda8f5d4b8f82aa3cb74766"
+        },
+        {
+          "affects": [
+            "Lexcore.US.CFR17.Rule15c3_5.reviewSystem",
+            "Lexcore.US.CFR17.Rule15c3_5.ceoCertified",
+            "Lexcore.US.CFR17.Rule15c3_5.reviewSystemRule",
+            "Lexcore.US.CFR17.Rule15c3_5.ceoCertificationRule"
+          ],
+          "alternatives": [
+            {
+              "reading": "Read the annual certification as part of the review system.",
+              "rejected_because": "(e) and (e)(2) are separate requirements; a firm can review without certifying and vice versa."
+            }
+          ],
+          "decl": "Lexcore.US.CFR17.Rule15c3_5.obsReview",
+          "effect": "Facts `reviewSystem`, `ceoCertified`.",
+          "id": "us.15c3-5.e.review",
+          "interpretation": "Whether the firm maintains a system for regularly reviewing the controls' effectiveness is the input `reviewSystem`; whether the annual CEO certification was made is `ceoCertified` ((e)(2)).",
+          "kind": "scope",
+          "provision": "ecfr:17-CFR-240.15c3-5(e)",
+          "provision_sha256": "9e80af507999d33e74bc3efa9b5ddc37068257d1fbbfa84e7e3d41a0fb2e7ad6",
+          "quote": "shall establish, document, and maintain a system for regularly reviewing the effectiveness of the risk management controls and supervisory procedures",
+          "sha256": "9e80af507999d33e74bc3efa9b5ddc37068257d1fbbfa84e7e3d41a0fb2e7ad6"
+        },
+        {
+          "affects": [
+            "Lexcore.US.CFR17.Rule15c3_5.qualifiesRouting",
+            "Lexcore.US.CFR17.Rule15c3_5.routingCarveOut",
+            "Lexcore.US.CFR17.Rule15c3_5.erroneousOrderRule"
+          ],
+          "alternatives": [
+            {
+              "reading": "Treat the carve-out as exempting the routing services from the whole section.",
+              "rejected_because": "The text says \"except with regard to paragraph (c)(1)(ii) of this section\"."
+            }
+          ],
+          "decl": "Lexcore.US.CFR17.Rule15c3_5.obsRouting",
+          "effect": "Exception `routingCarveOut`; it is absent from `erroneousOrderRule` only.",
+          "id": "us.15c3-5.b.routing-exclusion",
+          "interpretation": "Protected-quotation routing (input `qualifiesRouting`) is an exception to every rule of the section except the erroneous-order control of (c)(1)(ii), which the sentence itself excepts. Encoded as `routingCarveOut` on every rule but `erroneousOrderRule`.",
+          "kind": "carve-out",
+          "provision": "ecfr:17-CFR-240.15c3-5(b)",
+          "provision_sha256": "f0127b849ba6724040d168a33b4c791554c2167e539dc35bd7ee5e1cd9062b63",
+          "quote": "A broker-dealer that routes orders on behalf of an exchange or alternative trading system for the purpose of accessing other trading centers with protected quotations in compliance with Rule 611 of Regulation NMS (§ 242.611) for NMS stocks, or in compliance with a national market system plan for listed options, shall not be required to comply with this rule with regard to such routing services, except with regard to paragraph (c)(1)(ii) of this section.",
+          "sha256": "f0127b849ba6724040d168a33b4c791554c2167e539dc35bd7ee5e1cd9062b63"
+        },
+        {
+          "affects": [
+            "Lexcore.US.CFR17.Rule15c3_5.rules",
+            "Lexcore.US.CFR17.Rule15c3_5.pack"
+          ],
+          "alternatives": [
+            {
+              "reading": "Model the record-keeping obligations of (b) and (e)(2) as rules.",
+              "rejected_because": "They refer to the books-and-records rules of 17a-4, which this module does not formalise."
+            }
+          ],
+          "decl": "Lexcore.US.CFR17.Rule15c3_5.obsScope",
+          "effect": "Scope note only.",
+          "id": "us.15c3-5.scope",
+          "interpretation": "The model records whether each element of (c) is present as an input fact; \"reasonably designed\" and the books-and-records duties in (b) (17a-4(e)(7)) and (e)(2) (17a-4(b)) are not encoded.",
+          "kind": "scope",
+          "provision": "ecfr:17-CFR-240.15c3-5(c)",
+          "provision_sha256": "cc4e990a510409d958e2c6015f8e3d77a9d71766cbabd7ed36524bd3f1457ffc",
+          "quote": "The risk management controls and supervisory procedures required by paragraph (b) of this section shall include the following elements:",
+          "sha256": "cc4e990a510409d958e2c6015f8e3d77a9d71766cbabd7ed36524bd3f1457ffc"
         }
       ]
     },

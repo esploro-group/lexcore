@@ -9,6 +9,16 @@ Lake package, the Python package and the agent plugin. Release tags are `v0.x.y`
 
 - `llms.txt`, README and AGENTS.md: the command list and the layout blocks name every command,
   formalisation, module and script (#148).
+- Close the remaining `check_marker_coverage` gaps: mark the MiCA Art 89(4) knowledge condition as a
+  scope observation and the Rule 15c3-5 (f) Commission exemption as a carve-out observation (#85).
+- Formalise MiCA Title VI (Arts 89, 91 and 92: insider dealing, market manipulation, prevention and
+  detection) in `Lexcore/EU/MiCA/TitleVI.lean` and SEC Rule 15c3-5 (market access risk controls) in
+  `Lexcore/US/CFR17/Rule15c3_5.lean`, with observations (#108).
+- Rule 15c3-5: split the (d) direct-control requirement into the (c)(1) and (c)(2) controls, so
+  the (d)(1) allocation is an exception to the (c)(2) controls only; add `allocation_does_not_excuse_c1`.
+- Pin MiFID II Art 17 (CELEX 32014L0065) and Commission Delegated Regulation (EU) 2017/589
+  (RTS 6 on algorithmic trading, CELEX 32017R0589) from the EUR-Lex connector, and add the
+  `eu-mifid2-rts6` register entry (#107).
 - Read user-saved India Code sections offline from `LEXCORE_INDIACODE_DIR`. Current and
   legacy Act links identify the same local file. Only hashes and metadata are kept (#35).
 

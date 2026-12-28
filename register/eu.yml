@@ -114,7 +114,19 @@ instruments:
     machine_readable: true
     formalisation_value: medium
     verified: opened
-    notes: "Directive: requires national transposition (see de, fr, it files). Art. 24 information and marketing communications. Delegated Regulation (EU) 2017/565 holds the detailed conduct and outsourcing rules."
+    notes: "Directive: requires national transposition (see de, fr, it files). Art. 24 information and marketing communications. Delegated Regulation (EU) 2017/565 holds the detailed conduct and outsourcing rules. In the corpus: corpus/eurlex/32014L0065.jsonl (CELEX 32014L0065, consolidated 02014L0065-20260606, retrieved 2026-12-28)."
+  - id: eu-mifid2-rts6
+    title: "Commission Delegated Regulation (EU) 2017/589 (MiFID II RTS 6 on algorithmic trading)"
+    domain: [securities]
+    issuer: European Commission
+    type: regulation
+    binding: true
+    url: "https://eur-lex.europa.eu/eli/reg_del/2017/589/oj"
+    as_at: "2026-12"
+    machine_readable: true
+    formalisation_value: medium
+    verified: opened
+    notes: "RTS 6 under MiFID II Art. 17: organisational requirements for algorithmic trading, pre-trade controls (Arts 15-19) and the kill function (Art. 12). In the corpus: corpus/eurlex/32017R0589.jsonl (CELEX 32017R0589, OJ original 2017-03-31; Cellar serves no consolidated version in English, retrieved 2026-12-28)."
   - id: eu-prospectus
     title: "Regulation (EU) 2017/1129 (Prospectus Regulation)"
     domain: [securities, consumer]

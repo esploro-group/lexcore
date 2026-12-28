@@ -1,6 +1,6 @@
 {
   "schema": "lexcore-corpus-manifest/1",
-  "corpus_digest": "ded2f0bf41b161965ca84a9b6e1e550dddbd2d8ec58a7dea45447dd4ceca6ce2",
+  "corpus_digest": "d1c684abadcc6abc32bfc9806200e889799e76cf534f8a07829c1686624a3d23",
   "docs": [
     {
       "path": "ecfr/17-CFR-230.144.jsonl",
@@ -918,6 +918,85 @@
       "content_digest": "917a259aad3aadf4680ccb20ca1c87df9705abb8919d3b6af6963aa41ee11093"
     },
     {
+      "path": "eurlex/32014L0065.jsonl",
+      "source": "eurlex",
+      "doc": "32014L0065",
+      "as_of": "2026-06-06",
+      "checked_at": null,
+      "licence": "EUR-Lex-reuse",
+      "store_text": true,
+      "attribution": "© European Union, https://eur-lex.europa.eu/ (reuse under Commission Decision 2011/833/EU).",
+      "lang": "en",
+      "authoritative": true,
+      "provisions": 1326,
+      "provisions_by_kind": {
+        "definition": 100,
+        "recital": 170,
+        "rule": 1056
+      },
+      "provisions_with_markers": 277,
+      "markers": 455,
+      "markers_by_kind": {
+        "unless": 20,
+        "except": 99,
+        "does_not_apply": 84,
+        "other_than": 35,
+        "subject_to": 14,
+        "notwithstanding": 5,
+        "provided_that": 50,
+        "save_where": 1,
+        "exemption": 76,
+        "cross_ref_exception": 1,
+        "derogation": 6,
+        "without_prejudice": 44,
+        "transitional": 16,
+        "reasonable_belief": 1,
+        "member_state_option": 3
+      },
+      "content_digest": "520a2616f2a0b9c73a0cd4ed3948312236b3a6dc33c52bc443224184e482e00b",
+      "as_of_values": [
+        "2014-06-12",
+        "2026-06-06"
+      ]
+    },
+    {
+      "path": "eurlex/32017R0589.jsonl",
+      "source": "eurlex",
+      "doc": "32017R0589",
+      "as_of": "2017-03-31",
+      "checked_at": null,
+      "licence": "EUR-Lex-reuse",
+      "store_text": true,
+      "attribution": "© European Union, https://eur-lex.europa.eu/ (reuse under Commission Decision 2011/833/EU).",
+      "lang": "en",
+      "authoritative": true,
+      "provisions": 256,
+      "provisions_by_kind": {
+        "recital": 20,
+        "rule": 236
+      },
+      "provisions_with_markers": 10,
+      "markers": 31,
+      "markers_by_kind": {
+        "unless": 0,
+        "except": 4,
+        "does_not_apply": 13,
+        "other_than": 2,
+        "subject_to": 1,
+        "notwithstanding": 2,
+        "provided_that": 5,
+        "save_where": 0,
+        "exemption": 2,
+        "cross_ref_exception": 0,
+        "derogation": 0,
+        "without_prejudice": 1,
+        "transitional": 1,
+        "reasonable_belief": 0,
+        "member_state_option": 0
+      },
+      "content_digest": "2b078bebb23b1e034eefd0c142130d75d4c45edb13b70abb13288f816eb3afed"
+    },
+    {
       "path": "eurlex/32022R2554.jsonl",
       "source": "eurlex",
       "doc": "32022R2554",
@@ -1482,25 +1561,25 @@
     }
   ],
   "totals": {
-    "docs": 40,
-    "provisions": 12160,
-    "markers": 3602,
+    "docs": 42,
+    "provisions": 13742,
+    "markers": 4088,
     "markers_by_kind": {
-      "unless": 151,
-      "except": 421,
-      "does_not_apply": 570,
-      "other_than": 317,
-      "subject_to": 204,
-      "notwithstanding": 72,
-      "provided_that": 302,
-      "save_where": 2,
-      "exemption": 1145,
-      "cross_ref_exception": 28,
-      "derogation": 45,
-      "without_prejudice": 188,
-      "transitional": 104,
-      "reasonable_belief": 37,
-      "member_state_option": 16
+      "unless": 171,
+      "except": 524,
+      "does_not_apply": 667,
+      "other_than": 354,
+      "subject_to": 219,
+      "notwithstanding": 79,
+      "provided_that": 357,
+      "save_where": 3,
+      "exemption": 1223,
+      "cross_ref_exception": 29,
+      "derogation": 51,
+      "without_prejudice": 233,
+      "transitional": 121,
+      "reasonable_belief": 38,
+      "member_state_option": 19
     }
   }
 }

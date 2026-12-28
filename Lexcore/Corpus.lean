@@ -23,6 +23,8 @@ import Lexcore.Corpus.Ecfr.CFR17_275_204_5
 import Lexcore.Corpus.Ecfr.CFR17_275_206_4_1
 import Lexcore.Corpus.Egov.Fiea_art29
 import Lexcore.Corpus.Egov.Fiea_art33_2
+import Lexcore.Corpus.Eurlex.Celex32014L0065
+import Lexcore.Corpus.Eurlex.Celex32017R0589
 import Lexcore.Corpus.Eurlex.Celex32022R2554
 import Lexcore.Corpus.Eurlex.Celex32023R1113
 import Lexcore.Corpus.Eurlex.Celex32023R1114
@@ -77,6 +79,8 @@ def all : List Provision :=
   Lexcore.Corpus.Ecfr.CFR17_275_206_4_1.all ++
   Lexcore.Corpus.Egov.Fiea_art29.all ++
   Lexcore.Corpus.Egov.Fiea_art33_2.all ++
+  Lexcore.Corpus.Eurlex.Celex32014L0065.all ++
+  Lexcore.Corpus.Eurlex.Celex32017R0589.all ++
   Lexcore.Corpus.Eurlex.Celex32022R2554.all ++
   Lexcore.Corpus.Eurlex.Celex32023R1113.all ++
   Lexcore.Corpus.Eurlex.Celex32023R1114.all ++

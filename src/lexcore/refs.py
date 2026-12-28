@@ -14,6 +14,7 @@ class RefResult:
     line: int
     status: str
     id: str
+    error: str | None = None
 
 
 def verify_refs(corpus_dir: Path | str, text: str) -> list[RefResult]:
@@ -26,14 +27,22 @@ def verify_refs(corpus_dir: Path | str, text: str) -> list[RefResult]:
         try:
             ref = json.loads(line)
         except json.JSONDecodeError:
-            results.append(RefResult(lineno, "malformed", ""))
+            results.append(RefResult(lineno, "malformed", "", "invalid JSON"))
             continue
-        if (
-            not isinstance(ref, dict)
-            or not isinstance(ref.get("id"), str)
-            or not isinstance(ref.get("sha256"), str)
-        ):
-            results.append(RefResult(lineno, "malformed", ""))
+        if not isinstance(ref, dict):
+            results.append(RefResult(lineno, "malformed", "", "not a JSON object"))
+            continue
+        if "id" not in ref:
+            results.append(RefResult(lineno, "malformed", "", "missing id"))
+            continue
+        if "sha256" not in ref:
+            results.append(RefResult(lineno, "malformed", "", "missing sha256"))
+            continue
+        if not isinstance(ref["id"], str):
+            results.append(RefResult(lineno, "malformed", "", "id must be a string"))
+            continue
+        if not isinstance(ref["sha256"], str):
+            results.append(RefResult(lineno, "malformed", "", "sha256 must be a string"))
             continue
         pid = ref["id"]
         provision = corpus.get(pid)

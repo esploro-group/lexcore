@@ -41,12 +41,17 @@ def cmd_verify_ref(a) -> int:
     results = verify_refs(a.corpus, text)
     counts = {status: 0 for status in ("ok", "changed", "unknown", "malformed")}
     for result in results:
-        print(f"{result.status}  {result.id}")
+        if result.status == "malformed":
+            print(f"malformed  line {result.line}: {result.error}")
+        else:
+            print(f"{result.status}  {result.id}")
         counts[result.status] += 1
     print(
         f"{counts['ok']} ok, {counts['changed']} changed, "
         f"{counts['unknown']} unknown, {counts['malformed']} malformed"
     )
+    if counts["malformed"]:
+        return 2
     return 1 if counts["changed"] or counts["unknown"] else 0
 
 

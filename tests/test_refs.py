@@ -23,3 +23,31 @@ def test_verify_ref_reports_ok_changed_and_unknown(tmp_path, capsys):
         "unknown  ecfr:does-not-exist",
         "1 ok, 1 changed, 1 unknown, 0 malformed",
     ]
+
+
+def test_verify_ref_reports_malformed_lines_and_exits_2(tmp_path, capsys):
+    path = tmp_path / "refs.jsonl"
+    path.write_text(
+        "\n".join(
+            [
+                json.dumps({"id": OK_ID, "sha256": OK_SHA}),
+                "{not json",
+                "[]",
+                json.dumps({"id": OK_ID}),
+                json.dumps({"id": OK_ID, "sha256": "0" * 64}),
+            ]
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+
+    assert main(["verify-ref", str(path)]) == 2
+
+    assert capsys.readouterr().out.splitlines() == [
+        f"ok  {OK_ID}",
+        "malformed  line 2: invalid JSON",
+        "malformed  line 3: not a JSON object",
+        "malformed  line 4: missing sha256",
+        f"changed  {OK_ID}",
+        "1 ok, 1 changed, 0 unknown, 3 malformed",
+    ]

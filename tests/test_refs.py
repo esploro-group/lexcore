@@ -80,6 +80,36 @@ def test_verify_ref_rejects_invalid_fields(tmp_path, capsys, ref, reason):
     ]
 
 
+def test_verify_ref_notes_optional_fields_that_differ(tmp_path, capsys):
+    path = tmp_path / "refs.jsonl"
+    base = {
+        "id": OK_ID,
+        "sha256": OK_SHA,
+        "doc": "17 CFR 230.144",
+        "as_of": "2022-07-11",
+        "content_digest": "83b0b4ab036c0814c6654b6bb831d243ae095f5c3cb4b01f36f974d5fe169e8f",
+        "source_url": "https://www.ecfr.gov/current/title-17/section-230.144",
+        "licence": "public-domain",
+    }
+    refs = [
+        base,
+        {**base, "as_of": "2020-01-01"},
+        {**base, "as_of": "2020-01-01", "licence": "other"},
+        {**base, "content_digest": "0" * 64},
+    ]
+    path.write_text("".join(json.dumps(ref) + "\n" for ref in refs), encoding="utf-8")
+
+    assert main(["verify-ref", str(path)]) == 0
+
+    assert capsys.readouterr().out.splitlines() == [
+        f"ok  {OK_ID}",
+        f"ok  {OK_ID}  (as_of differs)",
+        f"ok  {OK_ID}  (as_of differs, licence differs)",
+        f"ok  {OK_ID}  (content_digest differs)",
+        "4 ok, 0 changed, 0 unknown, 0 malformed",
+    ]
+
+
 def test_verify_ref_ignores_unknown_fields(tmp_path, capsys):
     path = tmp_path / "refs.jsonl"
     path.write_text(

@@ -7,6 +7,7 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 
+from .ingest.manifest import load_manifest
 from .registry import load_corpus
 
 SCHEMA = "lexcore-ref/1"
@@ -19,6 +20,7 @@ class RefResult:
     status: str
     id: str
     error: str | None = None
+    notes: tuple[str, ...] = ()
 
 
 def _problem(ref: object) -> str | None:
@@ -45,6 +47,7 @@ def _problem(ref: object) -> str | None:
 def verify_refs(corpus_dir: Path | str, text: str) -> list[RefResult]:
     """Check each non-blank JSON Lines reference against the corpus."""
     corpus = load_corpus(Path(corpus_dir))
+    entries = {e["path"]: e for e in load_manifest(corpus_dir)["docs"]}
     results: list[RefResult] = []
     for lineno, line in enumerate(text.splitlines(), 1):
         if not line.strip():
@@ -60,11 +63,24 @@ def verify_refs(corpus_dir: Path | str, text: str) -> list[RefResult]:
         assert isinstance(ref, dict)
         pid = ref["id"]
         provision = corpus.get(pid)
+        notes: tuple[str, ...] = ()
         if provision is None:
             status = "unknown"
         elif provision.sha256 == ref["sha256"]:
             status = "ok"
+            values = {
+                "doc": provision.doc,
+                "as_of": provision.as_of,
+                "content_digest": entries[corpus.doc_of(pid)]["content_digest"],
+                "source_url": provision.source_url,
+                "licence": provision.licence,
+            }
+            notes = tuple(
+                f"{field} differs"
+                for field in OPTIONAL_FIELDS
+                if field in ref and ref[field] != values[field]
+            )
         else:
             status = "changed"
-        results.append(RefResult(lineno, status, pid))
+        results.append(RefResult(lineno, status, pid, notes=notes))
     return results

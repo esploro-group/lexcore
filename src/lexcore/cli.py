@@ -44,7 +44,10 @@ def cmd_verify_ref(a) -> int:
         if result.status == "malformed":
             print(f"malformed  line {result.line}: {result.error}")
         else:
-            print(f"{result.status}  {result.id}")
+            line = f"{result.status}  {result.id}"
+            if result.notes:
+                line += f"  ({', '.join(result.notes)})"
+            print(line)
         counts[result.status] += 1
     print(
         f"{counts['ok']} ok, {counts['changed']} changed, "

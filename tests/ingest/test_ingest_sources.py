@@ -6,6 +6,7 @@ import pytest
 
 lxml = pytest.importorskip("lxml")  # the source parsers need the ingest extra
 
+from lexcore.hashing import child_ids  # noqa: E402
 from lexcore.ingest.sources import ecfr, eurlex, fca, legislation_uk, uscode  # noqa: E402
 
 RAW = Path(__file__).parent / "fixtures" / "raw"
@@ -48,6 +49,41 @@ def test_ecfr_paragraph_hierarchy(regbi):
     assert regbi["ecfr:17-CFR-240.15l-1(a)"]["heading"] == "Best interest obligation"
     assert regbi["ecfr:17-CFR-240.15l-1(a)(1)"]["text"].startswith("A broker, dealer")
     assert len(regbi) == 28
+
+
+def test_ecfr_numbering_restarts_under_each_definition():
+    xml = """<DIV8 N="99.1" TYPE="SECTION">
+      <HEAD>§ 99.1 Definitions.</HEAD>
+      <P>For this example:</P>
+      <P><I>Palette</I> means a set of colors:</P>
+      <P>(1) Red.</P>
+      <P>(2) Blue.</P>
+      <P><I>Brush</I> means a tool.</P>
+      <P><I>Paint box</I> means a container with:</P>
+      <P>(1) A lid:</P>
+      <P>(i) Small.</P>
+      <P>(ii) Large.</P>
+      <P>(2) A tray:</P>
+      <P>(i) Shallow.</P>
+    </DIV8>"""
+    rows = ecfr.parse_section_xml(xml, "17", "2026-01-01")
+    root = "ecfr:17-CFR-99.1"
+    palette = root + "[def:palette]"
+    brush = root + "[def:brush]"
+    box = root + "[def:paint-box]"
+    provs = by_id(rows)
+    assert provs[root]["text"] == "For this example:"
+    assert provs[palette + "(2)"]["text"] == "Blue."
+    assert provs[brush]["text"] == "Brush means a tool."
+    assert provs[box + "(1)(ii)"]["heading"] == "Paint box"
+    assert len({tuple(p["path"]) for p in rows}) == len(rows)
+    children = child_ids((p["id"], p["path"]) for p in rows)
+    assert children[root] == [palette, brush, box]
+    assert children[palette] == [palette + "(1)", palette + "(2)"]
+    assert children[brush] == []
+    assert children[box] == [box + "(1)", box + "(2)"]
+    assert children[box + "(1)"] == [box + "(1)(i)", box + "(1)(ii)"]
+    assert children[box + "(2)"] == [box + "(2)(i)"]
 
 
 def test_ecfr_kinds(regbi, regd501):

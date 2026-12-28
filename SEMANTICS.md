@@ -32,6 +32,17 @@ you do.
 }
 ```
 
+### eCFR provision IDs
+
+In a definitions section, an unnumbered italic term followed by *means*, *includes*,
+*shall mean* or *shall include* starts a new list under `[def:<slug>]`. To form the slug,
+lowercase the term, replace each run of characters outside ASCII letters, digits and periods
+with one hyphen, then trim leading and trailing hyphens. If a definition slug or paragraph ID
+repeats in the same scope, the first occurrence keeps its ID. Later occurrences get a
+`[dup-N]` suffix, numbered from 2 in document order. Children retain the full definition ID.
+For example, the first item under a second *Swap* is `[def:swap][dup-2](1)`, while
+*Swap 2* has its own ID, `[def:swap-2]`.
+
 ### Container provisions
 
 Some rows have no text of their own: an article, regulation or section whose text sits in its

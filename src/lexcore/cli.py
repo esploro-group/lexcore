@@ -1,5 +1,5 @@
-"""``lexcore`` command line: verify, list, show, fetch, gen-lean, registry, observations,
-check-imports, mcp, guide."""
+"""``lexcore`` command line: verify, verify-ref, list, show, fetch, gen-lean, registry,
+observations, check-imports, mcp, guide."""
 
 from __future__ import annotations
 
@@ -11,6 +11,7 @@ from pathlib import Path
 from . import drift, leangen, registry
 from .corpus import CorpusError, default_corpus_dir
 from .ingest.manifest import load_manifest
+from .refs import verify_refs
 from .verify import verify
 
 
@@ -33,6 +34,20 @@ def cmd_verify(a) -> int:
             f"{rep.withheld} with text withheld under their licence)"
         )
     return 0 if rep.ok else 1
+
+
+def cmd_verify_ref(a) -> int:
+    text = Path(a.file).read_text(encoding="utf-8")
+    results = verify_refs(a.corpus, text)
+    counts = {status: 0 for status in ("ok", "changed", "unknown", "malformed")}
+    for result in results:
+        print(f"{result.status}  {result.id}")
+        counts[result.status] += 1
+    print(
+        f"{counts['ok']} ok, {counts['changed']} changed, "
+        f"{counts['unknown']} unknown, {counts['malformed']} malformed"
+    )
+    return 1 if counts["changed"] or counts["unknown"] else 0
 
 
 def cmd_list(a) -> int:
@@ -244,6 +259,10 @@ def build_parser() -> argparse.ArgumentParser:
     s = sub.add_parser("verify", help="re-hash everything against the manifest")
     s.add_argument("--json", action="store_true")
     s.set_defaults(func=cmd_verify)
+
+    s = sub.add_parser("verify-ref", help="check stored citation references against the corpus")
+    s.add_argument("file")
+    s.set_defaults(func=cmd_verify_ref)
 
     s = sub.add_parser("list", help="list corpus documents")
     s.add_argument("--stale", action="store_true", help="only documents not checked recently")

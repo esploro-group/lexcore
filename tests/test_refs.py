@@ -1,0 +1,25 @@
+import json
+
+from lexcore.cli import main
+
+OK_ID = "ecfr:17-CFR-230.144"
+OK_SHA = "a6bdef99d93193d6e28e45be2c27108f4fc97bec2e9eee1bedf6c53be04954fd"
+
+
+def test_verify_ref_reports_ok_changed_and_unknown(tmp_path, capsys):
+    path = tmp_path / "refs.jsonl"
+    refs = [
+        {"id": OK_ID, "sha256": OK_SHA},
+        {"id": OK_ID, "sha256": "0" * 64},
+        {"id": "ecfr:does-not-exist", "sha256": "0" * 64},
+    ]
+    path.write_text("".join(json.dumps(ref) + "\n" for ref in refs), encoding="utf-8")
+
+    assert main(["verify-ref", str(path)]) == 1
+
+    assert capsys.readouterr().out.splitlines() == [
+        f"ok  {OK_ID}",
+        f"changed  {OK_ID}",
+        "unknown  ecfr:does-not-exist",
+        "1 ok, 1 changed, 1 unknown, 0 malformed",
+    ]

@@ -11,6 +11,59 @@ def test_generated_lean_is_fresh():
     assert leangen.stale_files(REPO) == [], "run `lexcore gen-lean` and commit"
 
 
+def test_provision_docstring_leads_with_citation_url_and_hash():
+    entry = next(
+        e
+        for e in load_manifest(CORPUS)["docs"]
+        if e["path"] == "legislation-uk/ukpga-2000-8-section-21.jsonl"
+    )
+    p = next(
+        p
+        for p in read_jsonl(CORPUS / entry["path"])
+        if p.id == "legislation-uk:ukpga/2000/8/section/21(1)"
+    )
+
+    assert leangen.provision_docstring(p) == (
+        "/-- ukpga/2000/8/section/21(1) — Restrictions on financial promotion. — as of 2026-07-15\n"
+        "<https://www.legislation.gov.uk/ukpga/2000/8/section/21/1>\n"
+        "sha256: 1c6a6803549c0b3aca88a9b47345508ecf2ed070cb6fd8c6b93913582186f866\n"
+        "-/"
+    )
+
+
+def test_every_provision_docstring_is_citation_only():
+    count = 0
+    for entry in load_manifest(CORPUS)["docs"]:
+        for p in read_jsonl(CORPUS / entry["path"]):
+            doc = leangen.provision_docstring(p)
+            lines = doc.splitlines()
+            assert len(lines) == 4
+            assert lines[0].startswith(f"/-- {p.doc}")
+            assert lines[0].endswith(f"as of {p.as_of}")
+            assert lines[1] == f"<{p.source_url}>"
+            assert lines[2] == f"sha256: {p.sha256}"
+            assert lines[3] == "-/"
+            if len(p.text) > 80:
+                assert p.text not in doc
+            count += 1
+    assert count > 4000
+
+
+def test_emitted_corpus_uses_citation_only_docstrings():
+    entry = next(
+        e
+        for e in load_manifest(CORPUS)["docs"]
+        if e["path"] == "legislation-uk/ukpga-2000-8-section-21.jsonl"
+    )
+    provs = read_jsonl(CORPUS / entry["path"])
+    rendered = leangen.emit_doc(entry, provs)
+
+    for p in provs:
+        assert leangen.provision_docstring(p) in rendered
+        if len(p.text.strip()) > 40:
+            assert p.text.strip() not in rendered
+
+
 def test_names_are_unique_valid_identifiers():
     ident = re.compile(r"^[A-Za-z][A-Za-z0-9_]*$")
     for entry in load_manifest(CORPUS)["docs"]:

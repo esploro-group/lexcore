@@ -141,6 +141,30 @@ def names_for(provs: list[Provision]) -> dict[str, str]:
     return names
 
 
+def _citation(p: Provision) -> str:
+    parts = list(p.path)
+    if parts and parts[0] in p.doc:
+        parts = parts[1:]
+    suffix = "".join(part if part.startswith(("(", "[")) else f" {part}" for part in parts)
+    return f"{p.doc}{suffix}"
+
+
+def provision_docstring(p: Provision) -> str:
+    """Citation-first docstring: instrument and section, date, source URL and hash."""
+    heading = f" — {' '.join(p.heading.split())}" if p.heading else ""
+    date = f" — as of {p.as_of}" if p.as_of else ""
+    source = f"<{p.source_url}>" if p.source_url else "(source URL unavailable)"
+    first_line = doc_comment(f"{_citation(p)}{heading}{date}")
+    return "\n".join(
+        [
+            f"/-- {first_line}",
+            source,
+            f"sha256: {p.sha256}",
+            "-/",
+        ]
+    )
+
+
 def emit_doc(entry: dict, provs: list[Provision]) -> str:
     mod, _ = module_path(entry["source"], entry["doc"])
     names = names_for(provs)
@@ -161,8 +185,8 @@ def emit_doc(entry: dict, provs: list[Provision]) -> str:
         f"* language: {lang}; authoritative: {str(authoritative).lower()}",
         f"* provisions: {len(provs)}; content digest `{entry.get('content_digest')}`",
         "",
-        "Docstrings repeat each provision's verbatim text for reading; the corpus file is the",
-        "authority and `sha256` is its hash.",
+        "Provision docstrings lead with the citation, then source URL and sha256; the corpus file",
+        "is the authority and `sha256` is its hash.",
         "-/",
         "",
         f"namespace {mod}",
@@ -171,17 +195,7 @@ def emit_doc(entry: dict, provs: list[Provision]) -> str:
         "",
     ]
     for p in provs:
-        heading = f" — {p.heading}" if p.heading else ""
-        body = p.text if p.store_text else "(text not redistributed: see the source URL)"
-        w.append(f"/-- `{doc_comment(p.id)}`{doc_comment(heading)}")
-        w.append("")
-        if p.container:
-            body = (
-                "(container: no text of its own; its text is in its children, and `sha256` is "
-                'derived from their ids and hashes: SEMANTICS.md, "Container provisions")'
-            )
-        w.append(doc_comment(body) if body else "(no text of its own: a heading or container)")
-        w.append("-/")
+        w.append(provision_docstring(p))
         w.append(f"def {names[p.id]} : Provision where")
         w.append(f"  id := {lean_str(p.id)}")
         w.append(f"  source := {lean_str(p.source)}")

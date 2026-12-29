@@ -16,8 +16,8 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 from . import leangen, registry
-from .corpus import Corpus, Provision
-from .drift import is_stale
+from .corpus import Corpus, Provision, read_jsonl
+from .drift import is_stale, text_diff
 from .hashing import normalise_text, text_sha256
 from .ingest.manifest import load_manifest
 
@@ -49,6 +49,7 @@ class Lookup:
         self._citers = registry.citers(self.root)
         self._entries = {e["path"]: e for e in self.manifest["docs"]}
         self._names: dict[str, dict[str, str]] = {}
+        self._versions: dict[str, list[Provision]] | None = None
 
     # -- provisions -------------------------------------------------------------------------
 
@@ -109,6 +110,147 @@ class Lookup:
                 return hits[:limit]
             stem = stem[:-1]
         return []
+
+    def versions(self, provision_id: str) -> list[Provision]:
+        """Every kept version of one provision, oldest ``as_of`` first.
+
+        A version is one corpus row for the id: today each id has exactly one row, but the
+        index is built from the manifest files directly (not the id-keyed corpus, which keeps
+        only the first row per id), so a corpus that keeps several rows per id -- one per
+        ``as_of`` -- is answered in full. Rows with the same ``as_of`` and hash collapse to
+        one; the same ``as_of`` with different hashes is kept as two versions and reported
+        as ambiguous by :meth:`diff_versions` if selected by date alone."""
+        if self._versions is None:
+            index: dict[str, list[Provision]] = {}
+            for entry in self.manifest["docs"]:
+                for p in read_jsonl(self.corpus_dir / entry["path"]):
+                    rows = index.setdefault(p.id, [])
+                    dup = next(
+                        (q for q in rows if q.as_of == p.as_of and q.sha256 == p.sha256), None
+                    )
+                    if dup is None:
+                        rows.append(p)
+                    else:
+                        # Same version kept twice: fail closed on licence/container flags.
+                        dup.store_text = dup.store_text and p.store_text
+                        dup.container = dup.container or p.container
+            for rows in index.values():
+                rows.sort(key=lambda p: (p.as_of or "", p.sha256))
+            self._versions = index
+        return list(self._versions.get(provision_id, []))
+
+    @staticmethod
+    def _version_record(p: Provision) -> dict:
+        return {
+            "as_of": p.as_of,
+            "sha256": p.sha256,
+            "store_text": p.store_text,
+            "container": p.container,
+            "licence": p.licence,
+            "source_url": p.source_url,
+            "sha256_verified": None
+            if not p.store_text or p.container
+            else text_sha256(p.text) == p.sha256,
+            # Withheld text is never returned, in a diff or otherwise.
+            "text": p.text if p.store_text and not p.container else None,
+        }
+
+    def diff_versions(
+        self,
+        provision_id: str,
+        from_as_of: str | None = None,
+        to_as_of: str | None = None,
+    ) -> dict | None:
+        """Compare two kept versions of one provision (oldest to newest by default).
+
+        Returns None if the id is not in the corpus. Raises ValueError if a requested
+        ``as_of`` is not a kept version, or names two different hashes. With only one kept
+        version the result says so explicitly (``single_version``) instead of inventing a
+        comparison. The diff reuses :func:`lexcore.drift.text_diff`; it is null when either
+        side's text is withheld (``store_text: false``) or is a container, in which case
+        ``changed`` still reports whether the hashes differ."""
+        if self.corpus.get(provision_id) is None and not (
+            self._versions and provision_id in self._versions
+        ):
+            return None  # unknown id: do not build the version index just to say so
+        rows = self.versions(provision_id)
+        if not rows:
+            return None
+
+        def pick(as_of: str | None, default: Provision) -> Provision:
+            if as_of is None:
+                return default
+            hits = [p for p in rows if p.as_of == as_of]
+            if not hits:
+                known = ", ".join(p.as_of or "(no as_of)" for p in rows)
+                raise ValueError(
+                    f"no version of {provision_id!r} as of {as_of!r}; kept versions: {known}"
+                )
+            if len({p.sha256 for p in hits}) > 1:
+                raise ValueError(
+                    f"version {as_of!r} of {provision_id!r} is ambiguous: "
+                    f"{len(hits)} different hashes are kept for that date"
+                )
+            return hits[0]
+
+        # A default endpoint on a date kept with two hashes is as ambiguous as naming it.
+        if from_as_of is None and len({p.sha256 for p in rows if p.as_of == rows[0].as_of}) > 1:
+            raise ValueError(
+                f"oldest version of {provision_id!r} is ambiguous: "
+                f"{rows[0].as_of!r} is kept with different hashes"
+            )
+        if to_as_of is None and len({p.sha256 for p in rows if p.as_of == rows[-1].as_of}) > 1:
+            raise ValueError(
+                f"newest version of {provision_id!r} is ambiguous: "
+                f"{rows[-1].as_of!r} is kept with different hashes"
+            )
+        old = pick(from_as_of, rows[0])
+        new = pick(to_as_of, rows[-1])
+        single = len(rows) == 1
+        withheld = not (old.store_text and new.store_text)
+        container = old.container or new.container
+        if single:
+            diff = None if (withheld or container) else []
+            note = (
+                "only one version of this provision is kept in the corpus "
+                f"(as of {rows[0].as_of or 'unknown'}); there is nothing to diff against yet"
+                + ("; its text is withheld (store_text: false)" if withheld else "")
+            )
+        elif withheld:
+            diff = None
+            note = (
+                "at least one side's text is withheld under its licence "
+                "(store_text: false), so no diff is shown"
+            )
+        elif container:
+            diff = None
+            note = "a container has no text of its own; compare its children's versions"
+        else:
+            diff = text_diff(
+                old.text,
+                new.text,
+                old_label=f"from {old.as_of or 'unknown'}",
+                new_label=f"to {new.as_of or 'unknown'}",
+            )
+            note = None
+        return {
+            "id": provision_id,
+            "single_version": single,
+            "versions": [
+                {
+                    "as_of": p.as_of,
+                    "sha256": p.sha256,
+                    "store_text": p.store_text,
+                    "container": p.container,
+                }
+                for p in rows
+            ],
+            "from": self._version_record(old),
+            "to": self._version_record(new),
+            "changed": old.sha256 != new.sha256,
+            "diff": diff,
+            "note": note,
+        }
 
     def search(
         self,

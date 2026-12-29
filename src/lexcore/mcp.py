@@ -29,7 +29,8 @@ _OBSERVATIONS = "lexcore://observations/"
 INSTRUCTIONS = (
     "lexcore: financial regulation pinned to verbatim source text by sha256, formalised in Lean 4 "
     "with written observations on every interpretive choice. All tools are read-only lookups. "
-    "Quote legal text only from get_provision, always with its id and sha256; never paraphrase "
+    "Quote legal text only from get_provision or diff_versions, always with its id, "
+    "sha256 and as_of; never paraphrase "
     "it as a quote or compute a hash yourself. Provisions with store_text=false have their text "
     "withheld under their licence: cite them by id and hash only. A container=true provision has "
     "no text of its own (its text is in its children); its sha256 is derived from its children's "
@@ -67,6 +68,20 @@ TOOLS: list[dict] = [
             "and quote them together."
         ),
         "inputSchema": _schema({"id": _STR}, ("id",)),
+    },
+    {
+        "name": "diff_versions",
+        "title": "Diff two kept versions of a provision",
+        "description": (
+            "Compare two kept versions of one provision by id: both texts (null if withheld "
+            "under their licence), both sha256 hashes, both as_of dates and a unified diff. "
+            "'from' and 'to' are as_of dates (e.g. '2026-07-15'); omit them for the oldest "
+            "and newest kept versions. If only one version is kept, the result says so "
+            "explicitly (single_version) instead of inventing a comparison. The diff is null "
+            "when either side's text is withheld (store_text=false) or is a container; "
+            "'changed' still reports whether the hashes differ."
+        ),
+        "inputSchema": _schema({"id": _STR, "from": _STR, "to": _STR}, ("id",)),
     },
     {
         "name": "search_provisions",
@@ -178,6 +193,20 @@ class Server:
 
     def tool_get_provision(self, id: str) -> dict:
         rec = self.lookup.provision(id)
+        if rec is None:
+            near = self.lookup.suggest(id)
+            raise ToolError(
+                f"no provision {id!r} in the corpus"
+                + (f"; nearest ids: {', '.join(near)}" if near else "")
+            )
+        return rec
+
+    def tool_diff_versions(self, id: str, **kw: str) -> dict:
+        # 'from' is a keyword, so it arrives through **kw.
+        try:
+            rec = self.lookup.diff_versions(id, kw.get("from"), kw.get("to"))
+        except ValueError as e:
+            raise ToolError(str(e)) from e
         if rec is None:
             near = self.lookup.suggest(id)
             raise ToolError(

@@ -4,7 +4,7 @@
  "totals": {
   "added": 0,
   "removed": 0,
-  "unchanged": 4115,
+  "unchanged": 4374,
   "reclassified": 0
  },
  "docs": [
@@ -970,6 +970,50 @@
     "transitional": 16,
     "unless": 20,
     "without_prejudice": 44
+   }
+  },
+  {
+   "path": "eurlex/32014R0596.jsonl",
+   "doc": "32014R0596",
+   "provisions": 633,
+   "provisions_without_context": 0,
+   "markers_before": 259,
+   "markers_after": 259,
+   "added": 0,
+   "removed": 0,
+   "unchanged": 259,
+   "reclassified": 0,
+   "added_by_kind": {},
+   "removed_by_kind": {},
+   "before_by_kind": {
+    "derogation": 2,
+    "does_not_apply": 57,
+    "except": 28,
+    "exemption": 63,
+    "member_state_option": 5,
+    "notwithstanding": 3,
+    "other_than": 9,
+    "provided_that": 29,
+    "reasonable_belief": 6,
+    "subject_to": 5,
+    "transitional": 12,
+    "unless": 11,
+    "without_prejudice": 29
+   },
+   "after_by_kind": {
+    "derogation": 2,
+    "does_not_apply": 57,
+    "except": 28,
+    "exemption": 63,
+    "member_state_option": 5,
+    "notwithstanding": 3,
+    "other_than": 9,
+    "provided_that": 29,
+    "reasonable_belief": 6,
+    "subject_to": 5,
+    "transitional": 12,
+    "unless": 11,
+    "without_prejudice": 29
    }
   },
   {

@@ -11,7 +11,7 @@ from pathlib import Path
 from . import drift, leangen, registry
 from .corpus import CorpusError, default_corpus_dir
 from .ingest.manifest import load_manifest
-from .refs import verify_refs
+from .refs import report, verify_refs
 from .verify import verify
 
 
@@ -46,12 +46,10 @@ def cmd_verify_ref(a) -> int:
             print(f"lexcore verify-ref: cannot read {a.file}: {e}", file=sys.stderr)
             return 2
     results = verify_refs(a.corpus, text)
-    counts = {status: 0 for status in ("ok", "changed", "unknown", "malformed")}
-    for result in results:
-        counts[result.status] += 1
+    rep = report(results)
+    counts = rep["summary"]
     if a.json:
-        out = [result.as_dict() for result in results]
-        print(json.dumps({"results": out, "summary": counts}, indent=2))
+        print(json.dumps(rep, indent=2))
     else:
         for result in results:
             if result.status == "malformed":

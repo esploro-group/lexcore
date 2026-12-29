@@ -1,6 +1,6 @@
 {
   "schema": "lexcore-corpus-manifest/1",
-  "corpus_digest": "87b43f6f159558d8ffbdc33c38058f8ee7a9f143a8c0ac674cd22ce5570f7a85",
+  "corpus_digest": "534f6175f70a75a9512cd77170985e9a1ec9a70529e9b9fd9200e4e6dc6a20f3",
   "docs": [
     {
       "path": "ecfr/17-CFR-230.144.jsonl",
@@ -1465,6 +1465,48 @@
       ]
     },
     {
+      "path": "eurlex/32014R0596.jsonl",
+      "source": "eurlex",
+      "doc": "32014R0596",
+      "as_of": "2026-06-05",
+      "checked_at": null,
+      "licence": "EUR-Lex-reuse",
+      "store_text": true,
+      "attribution": "© European Union, https://eur-lex.europa.eu/ (reuse under Commission Decision 2011/833/EU).",
+      "lang": "en",
+      "authoritative": true,
+      "provisions": 633,
+      "provisions_by_kind": {
+        "definition": 59,
+        "recital": 89,
+        "rule": 485
+      },
+      "provisions_with_markers": 176,
+      "markers": 259,
+      "markers_by_kind": {
+        "unless": 11,
+        "except": 28,
+        "does_not_apply": 57,
+        "other_than": 9,
+        "subject_to": 5,
+        "notwithstanding": 3,
+        "provided_that": 29,
+        "save_where": 0,
+        "exemption": 63,
+        "cross_ref_exception": 0,
+        "derogation": 2,
+        "without_prejudice": 29,
+        "transitional": 12,
+        "reasonable_belief": 6,
+        "member_state_option": 5
+      },
+      "content_digest": "eaf56b1979591747b3a5eb8ce51241e439164a9063b3dee6f9cad97c0a65791a",
+      "as_of_values": [
+        "2014-06-12",
+        "2026-06-05"
+      ]
+    },
+    {
       "path": "eurlex/32017R0589.jsonl",
       "source": "eurlex",
       "doc": "32017R0589",
@@ -2066,25 +2108,25 @@
     }
   ],
   "totals": {
-    "docs": 56,
-    "provisions": 13874,
-    "markers": 4115,
+    "docs": 57,
+    "provisions": 14507,
+    "markers": 4374,
     "markers_by_kind": {
-      "unless": 174,
-      "except": 535,
-      "does_not_apply": 668,
-      "other_than": 357,
-      "subject_to": 220,
-      "notwithstanding": 79,
-      "provided_that": 360,
+      "unless": 185,
+      "except": 563,
+      "does_not_apply": 725,
+      "other_than": 366,
+      "subject_to": 225,
+      "notwithstanding": 82,
+      "provided_that": 389,
       "save_where": 3,
-      "exemption": 1228,
+      "exemption": 1291,
       "cross_ref_exception": 29,
-      "derogation": 51,
-      "without_prejudice": 233,
-      "transitional": 121,
-      "reasonable_belief": 38,
-      "member_state_option": 19
+      "derogation": 53,
+      "without_prejudice": 262,
+      "transitional": 133,
+      "reasonable_belief": 44,
+      "member_state_option": 24
     }
   }
 }

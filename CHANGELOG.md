@@ -7,6 +7,9 @@ Lake package, the Python package and the agent plugin. Release tags are `v0.x.y`
 
 ## Unreleased
 
+- Pin EU MAR (Regulation (EU) No 596/2014, CELEX 32014R0596) through the eurlex connector:
+  633 provisions, consolidated 2026-06-05 (#106).
+
 - Record the core-only runtime dependency decision as
   [ADR 0001](docs/adr/0001-no-runtime-dependencies.md), with a CI guard that rejects a root
   Lake `[[require]]` while leaving nested tooling packages exempt (#58).

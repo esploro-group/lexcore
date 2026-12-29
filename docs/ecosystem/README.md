@@ -15,6 +15,8 @@ lexcore should become the library people `require` when they need financial regu
 | [ci-toolchain.md](ci-toolchain.md) | lean-action, toolchain bump cadence, bump bot |
 | [discoverability-community.md](discoverability-community.md) | Loogle, LeanSearch, Lean Finder, LeanExplore, Lean Zulip, community lists |
 | [legal-interop.md](legal-interop.md) | Catala, OpenFisca, Blawx, Akoma Ntoso, LegalRuleML, Lean law projects |
+| [lean-us-law-crosswalk.md](lean-us-law-crosswalk.md) | Identifier and subdivision-path crosswalk with lean-us-law for the pinned 17 CFR sections |
+| [lean-us-law-hashes.md](lean-us-law-hashes.md) | eCFR versioner XML hash verification at lexcore's `as_of` and lean-us-law's edition date |
 | [ai-agents.md](ai-agents.md) | Lean Beam, lean-lsp-mcp, REPL/Kimina/LeanInteract, Pantograph, LeanDojo-v2, benchmark design |
 | [fro-programmes.md](fro-programmes.md) | Lean FRO roadmap items and events that affect lexcore |
 
@@ -33,6 +35,12 @@ lexcore should become the library people `require` when they need financial regu
 - The Apache-2.0 `LICENSE` and the per-source `NOTICE` and `corpus/MANIFEST.json` are in the shape Reservoir needs.
 - CI pins elan with a checksum, greps for `sorry` and `native_decide`, audits axioms with `scripts/AuditAxioms.lean`, and re-pins provenance.
 - `AGENTS.md` documents the CLI and the hard rules for agents.
+- An [identifier crosswalk](lean-us-law-crosswalk.md) with lean-us-law reports the shared
+  17 CFR section ids, lean-us-law statuses and subdivision paths, and their divergences.
+  It marks source hashes as unavailable from lean-us-law.
+- The [eCFR hash follow-up](lean-us-law-hashes.md) verifies all 938 pinned identifiers
+  against official versioner XML: all reproduce at lexcore's `as_of` dates, 937 match the
+  2026-12-03 edition, and 40.11's section root differs at that earlier edition (#78).
 
 ## Now
 

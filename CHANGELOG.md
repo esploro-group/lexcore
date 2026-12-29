@@ -7,8 +7,16 @@ Lake package, the Python package and the agent plugin. Release tags are `v0.x.y`
 
 ## Unreleased
 
-- `llms.txt`, README and AGENTS.md: the command list and the layout blocks name every command,
-  formalisation, module and script (#148).
+- Add a reproducible identifier crosswalk between lexcore's 37 pinned 17 CFR sections
+  and lean-us-law. The [report](docs/ecosystem/lean-us-law-crosswalk.md) and
+  [full JSON mapping](docs/ecosystem/lean-us-law-crosswalk.json) record section ids,
+  lean-us-law statuses and subdivision paths, and mark source hashes as unavailable
+  from lean-us-law (#78).
+- Verify all 938 pinned 17 CFR provision hashes against official eCFR versioner XML.
+  All reproduce at lexcore's `as_of` dates; 937 match the 2026-12-03 edition and
+  40.11's section root differs at that earlier edition. See the
+  [hash report](docs/ecosystem/lean-us-law-hashes.md) and
+  [JSON](docs/ecosystem/lean-us-law-hashes.json) (#78).
 - Add a nested `lint/` package using Batteries' `runLinter`, wired into CI, and enable core
   `linter.missingDocs` for `Lexcore` with explicit legacy-module exemptions. The root
   `lakefile.toml` remains dependency-free (#63).
@@ -55,6 +63,8 @@ Lake package, the Python package and the agent plugin. Release tags are `v0.x.y`
   document order, and the MCP tests cover it with FSMA s21(1) and its paragraphs (a) and (b).
 - README: the alt text of the terminal image now gives the counts the image shows, 40 documents
   and 12,160 provisions verified (#137).
+- `llms.txt`, README and AGENTS.md: the command list and the layout blocks name every command,
+  formalisation, module and script (#148).
 - `lexcore list --stale` and `drift_status` now flag future check dates as stale (#5).
 
 - `corpus/MANIFEST.json` has a top-level `corpus_digest`, one sha256 for the whole corpus

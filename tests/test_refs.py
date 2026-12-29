@@ -195,3 +195,13 @@ def test_verify_ref_json_prints_results_and_summary(tmp_path, capsys):
         ],
         "summary": {"ok": 1, "changed": 1, "unknown": 0, "malformed": 1},
     }
+
+
+def test_guide_documents_verify_ref_and_its_exit_codes():
+    from lexcore.guide import GUIDE
+
+    names = {command["name"] for command in GUIDE["commands"]}
+    assert "verify-ref" in names
+    # agents read the contract, so the precedence must be there and not only in --help (#111)
+    assert "verify-ref" in GUIDE["exit_codes"]["2"]
+    assert "precedence" in GUIDE["exit_codes"]["2"]

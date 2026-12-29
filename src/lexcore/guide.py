@@ -24,8 +24,10 @@ GUIDE: dict[str, Any] = {
     ),
     "exit_codes": {
         "0": "success (verify: corpus intact; fetch: no drift; registry --check: consistent)",
-        "1": "a check failed (hash mismatch, drift, stale generated files, unknown id)",
-        "2": "usage error",
+        "1": "a check failed (hash mismatch, drift, stale generated files, unknown id; "
+        "verify-ref: a reference is changed or unknown)",
+        "2": "usage error (verify-ref: the input can't be read, a line is malformed or there "
+        "are no references; this takes precedence over 1, because the batch was not fully checked)",
         "3": "fetch: no drift found, but some document must be checked by hand (403/429)",
     },
     "global_options": {
@@ -39,6 +41,14 @@ GUIDE: dict[str, Any] = {
             "name": "verify",
             "usage": "lexcore [--corpus DIR] verify [--json]",
             "does": "Re-hash every provision and manifest entry against corpus/MANIFEST.json.",
+        },
+        {
+            "name": "verify-ref",
+            "usage": "lexcore [--corpus DIR] verify-ref [FILE|-] [--json]",
+            "does": "Check stored lexcore-ref/1 citation references (one JSON object or JSON "
+            "Lines; stdin without FILE or with -) against the corpus: ok, changed (sha256 "
+            "differs), unknown (id not in the corpus) or malformed. Unknown fields are ignored. "
+            "Never prints provision text.",
         },
         {
             "name": "list",

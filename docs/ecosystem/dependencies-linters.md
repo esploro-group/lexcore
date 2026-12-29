@@ -2,6 +2,9 @@
 
 _Checked 2026-12-16._
 
+Recorded as [ADR 0001](../adr/0001-no-runtime-dependencies.md). The root-lakefile guard is
+`tests/test_runtime_dependencies.py`; nested tooling packages remain exempt.
+
 ## Decision: no Mathlib, and no runtime Batteries either. lexcore stays core-only.
 
 ### Why not Mathlib

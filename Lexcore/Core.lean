@@ -18,6 +18,9 @@ and its own generated pack.
 * `Pack.verdict` evaluates the pack scope first, then the rules.
 -/
 
+-- Legacy documentation backlog; new modules remain checked by the global missingDocs linter.
+set_option linter.missingDocs false
+
 namespace Lexcore
 
 /-! ## Three-valued truth -/

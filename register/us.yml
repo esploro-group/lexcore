@@ -128,6 +128,39 @@ instruments:
     formalisation_value: high
     verified: opened
     notes: "Seven general prohibitions, testimonials/endorsements, performance presentation conditions."
+  - id: us-cftc-part40
+    title: "Provisions Common to Registered Entities (17 CFR Part 40)"
+    domain: [securities]
+    issuer: CFTC
+    type: regulation
+    binding: true
+    url: "https://www.ecfr.gov/current/title-17/chapter-I/part-40"
+    as_at: "2026-12"
+    machine_readable: true
+    formalisation_value: high
+    verified: seen
+    notes: >-
+      Definitions, product certification, voluntary approval and event-contract review.
+      Sections 40.1, 40.2, 40.3 and 40.11 pinned from GovInfo eCFR bulk XML on 2026-12-28.
+      The final rule adopted on 4 December 2026 amends 40.11
+      (91 FR 80761, published 9 December 2026). Re-check after the effective date and re-pin separately.
+  - id: us-cftc-part38
+    title: "Designated Contract Markets (17 CFR Part 38)"
+    domain: [securities]
+    issuer: CFTC
+    type: regulation
+    binding: true
+    url: "https://www.ecfr.gov/current/title-17/chapter-I/part-38"
+    as_at: "2026-12"
+    machine_readable: true
+    formalisation_value: high
+    verified: seen
+    notes: >-
+      Pinned from GovInfo eCFR bulk XML on 2026-12-28 for Core Principles 2 to 4.
+      Subpart C covers compliance with rules (38.150, 38.152, 38.155, 38.156), Subpart D
+      covers susceptibility to manipulation (38.200, 38.201) and Subpart E covers prevention
+      of market disruption (38.250, 38.251, 38.253, 38.254). Appendix C to Part 38 is not yet pinned
+      because the connector reads sections only.
   - id: us-finra-2210
     title: "FINRA Rule 2210 - Communications with the Public"
     domain: [consumer, securities]

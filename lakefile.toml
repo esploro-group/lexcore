@@ -9,3 +9,6 @@ defaultTargets = ["Lexcore"]
 
 [[lean_lib]]
 name = "Lexcore"
+
+[leanOptions]
+linter.missingDocs = true

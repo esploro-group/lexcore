@@ -41,6 +41,9 @@ under 5(b)-(c) may still be high-risk under another point or under Art 6(1).
 No legal review: this is a reading of the text, recorded with its observations.
 -/
 
+-- Legacy documentation backlog; new modules remain checked by the global missingDocs linter.
+set_option linter.missingDocs false
+
 namespace Lexcore.EU.AIAct.Art6
 
 open Lexcore

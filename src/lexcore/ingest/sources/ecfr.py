@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import json
 import re
+from collections import Counter
 from dataclasses import dataclass
 from datetime import date
 
@@ -23,6 +24,7 @@ from lxml import etree
 
 from ..core import DocMeta, Draft, Resolver, finalize
 from ..markers import RefHit
+from ..normalize import slugify
 
 LICENCE = "public-domain"
 VERSIONS_URL = "https://www.ecfr.gov/api/versioner/v1/versions/title-{title}.json?section={section}"
@@ -250,6 +252,8 @@ _INSTR_RE = re.compile(
 )
 
 _DEF_HEAD = re.compile(r"\bdefinitions?\b|\bterms used\b|\bmeaning of\b", re.I)
+# An unnumbered definition starts with an italic term, not just any italic emphasis.
+_DEF_TERM = re.compile(rf"^{_O}([^{_C}]+){_C}\s+(?:shall\s+)?(?:means?|includes?)\b", re.I)
 _DEF_TEXT = re.compile(
     r"^(?:An?\s+|The\s+terms?\s+)?[“\"]?[A-Z][^.;:]{0,150}?[”\"]?\s+(?:means|shall\s+mean|has\s+the\s+meaning|"
     r"includes|shall\s+include)\b"
@@ -284,7 +288,8 @@ def segment_section(div, title: str, as_of: str, source_url: str) -> list[Draft]
         headings=[sec_heading],
     )
     drafts: list[Draft] = [root]
-    by_path: dict[tuple[str, ...], Draft] = {(): root}
+    scope = root  # The section or unnumbered definition that owns the current list.
+    by_path: dict[tuple[str, ...], Draft] = {(): scope}
     para_heading: dict[tuple[str, ...], str] = {}
     stack: list[Level] = []
     current: Draft = root
@@ -310,26 +315,39 @@ def segment_section(div, title: str, as_of: str, source_url: str) -> list[Draft]
 
     def first_label(i: int) -> tuple[str, bool] | None:
         for kind, val in items[i + 1 :]:
-            if kind == "P":
-                labs, _, _ = split_labels(val)  # type: ignore[arg-type]
+            if kind == "P" and isinstance(val, str):
+                labs, _, _ = split_labels(val)
                 if labs:
                     return labs[0]
-                if _INSTR_RE.match(plain(val)):  # type: ignore[arg-type]
+                if _INSTR_RE.match(plain(val)) or (is_def_section and _DEF_TERM.match(val)):
                     return None
         return None
 
-    def new_child_note(target: tuple[str, ...] | None, tag: str, text: str, heading: str) -> Draft:
-        tgt_path = target if target is not None else current_path
-        parent = by_path.get(tgt_path, current)
+    occurrences: Counter[str] = Counter()
+
+    def duplicate_suffix(base: str) -> str:
+        occurrences[base] += 1
+        n = occurrences[base]
+        return f"[dup-{n}]" if n > 1 else ""
+
+    def new_child(parent: Draft, tag: str, text: str, heading: str, kind: str) -> Draft:
         base = f"{parent.id}[{tag}]"
-        nid, n = base, 1
-        while nid in {d.id for d in drafts}:
-            n += 1
-            nid = f"{parent.id}[{tag}-{n}]"
+        if kind == "definition":
+            # Keep the suffix outside the slug so "Swap 2" can still use [def:swap-2].
+            suffix = duplicate_suffix(base)
+            nid = base + suffix
+            part = tag + suffix
+        else:
+            # Notes and instructions retain their existing [note-2] form.
+            nid, part, n = base, tag, 1
+            while nid in {d.id for d in drafts}:
+                n += 1
+                part = f"{tag}-{n}"
+                nid = f"{parent.id}[{part}]"
         d = Draft(
             id=nid,
-            path=[*parent.path, nid[len(parent.id) :].strip("[]")],
-            kind="guidance",
+            path=[*parent.path, part],
+            kind=kind,
             heading=heading,
             text=text,
             source_url=source_url,
@@ -337,6 +355,10 @@ def segment_section(div, title: str, as_of: str, source_url: str) -> list[Draft]
         )
         drafts.append(d)
         return d
+
+    def new_child_note(target: tuple[str, ...] | None, tag: str, text: str, heading: str) -> Draft:
+        tgt_path = target if target is not None else current_path
+        return new_child(by_path.get(tgt_path, current), tag, text, heading, "guidance")
 
     for i, (kind, val) in enumerate(items):
         if kind == "NOTE":
@@ -363,6 +385,16 @@ def segment_section(div, title: str, as_of: str, source_url: str) -> list[Draft]
         labels, heading, body = split_labels(s)
         if not labels:
             p = plain(s)
+            if is_def_section and (match := _DEF_TERM.match(s)):
+                # Each term owns a fresh list, even when the preceding list ended at (1).
+                term = match.group(1).strip()
+                tag = "def:" + slugify(term.lower())
+                scope = new_child(root, tag, p, term, "definition")
+                current = attach_to = scope
+                current_path = ()
+                by_path = {(): scope}
+                stack.clear()
+                continue
             mi = _INSTR_RE.match(p)
             if mi:
                 tgt = _target_path(mi.group("target"), set(by_path))
@@ -381,7 +413,7 @@ def segment_section(div, title: str, as_of: str, source_url: str) -> list[Draft]
             nxt = labels[j + 1] if j + 1 < len(labels) else first_label(i)
             stack = place_label(stack, lab[0], lab[1], nxt)
             path = tuple(fmt_label(lv.label) for lv in stack)
-            parent = by_path.get(path[:-1], root)
+            parent = by_path.get(path[:-1], scope)
             h = headings[j] if j < len(headings) else ""
             # a second heading belongs to the innermost label when two labels share one <P>
             if len(headings) == 2 and len(labels) == 2:
@@ -389,12 +421,8 @@ def segment_section(div, title: str, as_of: str, source_url: str) -> list[Draft]
             elif len(headings) == 1 and j > 0:
                 h = ""
             own_head = h
-            pid = prefix + "".join(path)
-            if pid in {d.id for d in drafts}:
-                n = 2
-                while f"{pid}[dup-{n}]" in {d.id for d in drafts}:
-                    n += 1
-                pid = f"{pid}[dup-{n}]"
+            pid = scope.id + "".join(path)
+            pid += duplicate_suffix(pid)
             inherited = [x for x in parent.headings if x]
             nearest = own_head or next(iter(inherited), sec_heading)
             kindp = "rule"
@@ -402,7 +430,7 @@ def segment_section(div, title: str, as_of: str, source_url: str) -> list[Draft]
                 kindp = "definition"
             d = Draft(
                 id=pid,
-                path=[section, *list(path)],
+                path=[*scope.path, *path],
                 kind=kindp,
                 heading=nearest,
                 text="",

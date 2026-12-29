@@ -9,6 +9,31 @@ Lake package, the Python package and the agent plugin. Release tags are `v0.x.y`
 
 - `llms.txt`, README and AGENTS.md: the command list and the layout blocks name every command,
   formalisation, module and script (#148).
+- Add a nested `lint/` package using Batteries' `runLinter`, wired into CI, and enable core
+  `linter.missingDocs` for `Lexcore` with explicit legacy-module exemptions. The root
+  `lakefile.toml` remains dependency-free (#63).
+- Add an independent Lean kernel-replay CI job using `lean-action` with `--wfail`, axiom audit,
+  `leanchecker` and `nanoda`. It fails if `nanoda` stops reporting success (#61).
+- Pin EU MAR (Regulation (EU) No 596/2014, CELEX 32014R0596) through the eurlex connector:
+  633 provisions, consolidated 2026-06-05 (#106).
+
+- Record the core-only runtime dependency decision as
+  [ADR 0001](docs/adr/0001-no-runtime-dependencies.md), with a CI guard that rejects a root
+  Lake `[[require]]` while leaving nested tooling packages exempt (#58).
+- Add the read-only MCP tool `diff_versions`: two kept versions of one provision (both texts,
+  hashes, `as_of` dates and a unified diff), reporting explicitly when only one version is
+  kept and never returning withheld (`store_text: false`) text (#83).
+- Add a weekly, advisory Lean release-candidate canary that builds against the newest `-rcN`
+  newer than the pinned stable toolchain, and skips cleanly when none is available (#81).
+- Generated corpus `Provision` docstrings now lead with the citation, source URL and `sha256`,
+  followed by the provision's verbatim text for searchable API documentation (#64).
+- Keep numbered paragraphs under their own unnumbered eCFR definitions when numbering
+  restarts, as in 17 CFR 40.1 (#166).
+
+- Pin 14 CFTC sections from 17 CFR Parts 38 and 40 for designated contract markets and
+  product review, including event contracts. Section 40.1 now has separate IDs for all eight
+  definitions. Add both parts to the US register. Part 38 Appendix C remains unpinned (#115).
+
 - Close the remaining `check_marker_coverage` gaps: mark the MiCA Art 89(4) knowledge condition as a
   scope observation and the Rule 15c3-5 (f) Commission exemption as a carve-out observation (#85).
 - Formalise MiCA Title VI (Arts 89, 91 and 92: insider dealing, market manipulation, prevention and

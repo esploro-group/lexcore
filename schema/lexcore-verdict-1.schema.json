@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/esploro-group/lexcore/main/schema/lexcore-verdict-1.schema.json",
+  "title": "lexcore verdict vocabulary (lexcore-verdict/1)",
+  "description": "The pack-level verdicts and rule-level finding kinds of SEMANTICS.md, as the strings Verdict.tag and FindingKind.tag (Lexcore/Core.lean) give them. The document itself is a verdict; finding_kind is in $defs for tools that refer to it. Documented in docs/schema.md.",
+  "$ref": "#/$defs/verdict",
+  "$defs": {
+    "verdict": {
+      "description": "A pack's answer on one input. not_applicable is distinct from compliant and must never be read as it.",
+      "enum": ["compliant", "violation", "escalate", "not_applicable"]
+    },
+    "finding_kind": {
+      "description": "A rule's finding: violation when it fires definitely (yes), escalate when its firing is unknown. A rule that definitely does not fire has no finding.",
+      "enum": ["violation", "escalate"]
+    }
+  }
+}

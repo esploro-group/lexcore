@@ -39,7 +39,7 @@ _Checked 2026-12-16._
 2. **lexcore → LegalRuleML** metadata for rules: deontic operator, authority, temporal validity. Do this only if a consumer asks; it is low priority.
 3. **lexcore → Catala** scopes for a rule pack, for reviewers who read Catala's literate style. L4's Catala exporter shows it is feasible ([PR #474](https://github.com/legalese/l4-ide/pull/474)). Later, experimental ([#77](https://github.com/esploro-group/lexcore/issues/77)).
 4. **lexcore → OpenFisca** parameters YAML for numeric thresholds, carrying lexcore's citation and hash in `metadata.reference`. This gives OpenFisca users a sourced value.
-5. **JSON export of the register and verdict semantics** (already the Python package's job), documented as a stable schema. Every other export derives from it.
+5. **JSON export of the register and verdict semantics** (already the Python package's job), documented as a stable schema. Every other export derives from it. Done: [`schema/`](../../schema/), documented in [schema.md](../schema.md) ([#77](https://github.com/esploro-group/lexcore/issues/77)).
 
 ## Collaborations we would welcome
 

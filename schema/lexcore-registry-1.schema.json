@@ -1,0 +1,168 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/esploro-group/lexcore/main/schema/lexcore-registry-1.schema.json",
+  "title": "lexcore registry (lexcore-registry/1)",
+  "description": "index/registry.json as written by #export_registry (Lexcore/Observation.lean): per Lean module, the provisions it pins (@[citations]) and its observations (@[observation]). Documented in docs/schema.md. The schema is closed: a field added to or removed from the export without a change here fails tests/test_schema.py.",
+  "type": "object",
+  "required": ["schema", "modules"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "description": "Format name and major version. Readers must reject any other value.",
+      "const": "lexcore-registry/1"
+    },
+    "modules": {
+      "description": "One entry per Lean module that declares citations or observations, sorted by module name.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/module" }
+    }
+  },
+  "$defs": {
+    "sha256": {
+      "description": "Lowercase hex sha256. For a text provision, the hash of its whitespace-normalised text; for a container provision, the derived hash (SEMANTICS.md, \"Container provisions\").",
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "leanName": {
+      "description": "A fully qualified Lean declaration or module name.",
+      "type": "string",
+      "minLength": 1
+    },
+    "provisionId": {
+      "description": "A corpus provision id, source-prefixed (for example legislation-uk:ukpga/2000/8/section/21(3)).",
+      "type": "string",
+      "pattern": "^[a-z0-9-]+:.+$"
+    },
+    "module": {
+      "type": "object",
+      "required": ["module", "citations", "observations"],
+      "additionalProperties": false,
+      "properties": {
+        "module": {
+          "description": "The Lean module, for example Lexcore.UK.FSMA.S21.",
+          "$ref": "#/$defs/leanName"
+        },
+        "citations": {
+          "description": "Every pin in the module's @[citations] lists, in declaration order.",
+          "type": "array",
+          "items": { "$ref": "#/$defs/citation" }
+        },
+        "observations": {
+          "description": "Every @[observation] declared in the module.",
+          "type": "array",
+          "items": { "$ref": "#/$defs/observation" }
+        }
+      }
+    },
+    "citation": {
+      "type": "object",
+      "required": ["decl", "id", "sha256", "provision_sha256"],
+      "additionalProperties": false,
+      "properties": {
+        "decl": {
+          "description": "The @[citations] declaration that lists this pin.",
+          "$ref": "#/$defs/leanName"
+        },
+        "id": {
+          "description": "The pinned provision.",
+          "$ref": "#/$defs/provisionId"
+        },
+        "sha256": {
+          "description": "The hash the formaliser wrote in the pin (a literal in the Lean source).",
+          "$ref": "#/$defs/sha256"
+        },
+        "provision_sha256": {
+          "description": "The hash of the provision in the generated corpus when the registry was exported. Equal to sha256 in a registry that passes lexcore registry --check.",
+          "$ref": "#/$defs/sha256"
+        }
+      }
+    },
+    "observation": {
+      "type": "object",
+      "required": [
+        "decl",
+        "id",
+        "kind",
+        "provision",
+        "provision_sha256",
+        "sha256",
+        "quote",
+        "interpretation",
+        "alternatives",
+        "effect",
+        "affects"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "decl": {
+          "description": "The Lean declaration tagged @[observation].",
+          "$ref": "#/$defs/leanName"
+        },
+        "id": {
+          "description": "Stable slug, unique across the registry, for example uk.fsma.s21.territorial-limit.",
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "description": "The kind of interpretive step (ObservationKind.tag in Lexcore/Observation.lean).",
+          "enum": [
+            "ambiguity",
+            "carve-out",
+            "cross-reference",
+            "definition-dependency",
+            "discretion",
+            "temporal",
+            "scope",
+            "translation"
+          ]
+        },
+        "provision": {
+          "description": "The provision the observation rests on.",
+          "$ref": "#/$defs/provisionId"
+        },
+        "provision_sha256": {
+          "description": "The provision's corpus hash at export time.",
+          "$ref": "#/$defs/sha256"
+        },
+        "sha256": {
+          "description": "The hash the formaliser read (a literal in the Lean source).",
+          "$ref": "#/$defs/sha256"
+        },
+        "quote": {
+          "description": "Verbatim words of the provision (a whitespace-normalised substring of its text).",
+          "type": "string",
+          "minLength": 1
+        },
+        "interpretation": {
+          "description": "The reading the formalisation adopts.",
+          "type": "string",
+          "minLength": 1
+        },
+        "alternatives": {
+          "description": "Readings considered and rejected, each with its reason.",
+          "type": "array",
+          "items": { "$ref": "#/$defs/alternative" }
+        },
+        "effect": {
+          "description": "What the choice does to the formal model.",
+          "type": "string",
+          "minLength": 1
+        },
+        "affects": {
+          "description": "Lean declarations whose definition this choice shapes.",
+          "type": "array",
+          "items": { "$ref": "#/$defs/leanName" }
+        }
+      }
+    },
+    "alternative": {
+      "type": "object",
+      "required": ["reading", "rejected_because"],
+      "additionalProperties": false,
+      "properties": {
+        "reading": { "type": "string", "minLength": 1 },
+        "rejected_because": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

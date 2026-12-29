@@ -113,5 +113,6 @@ src/lexcore/ingest/     connectors (sources/), segmenter, marker detector, polit
 Lexcore/                Core, Theorems, Lits, Audit, Provision, Observation; formalisations
 Lexcore/Corpus/         generated provision definitions
 index/registry.json     generated citations and observations
+schema/                 JSON Schemas for the registry and verdicts (docs/schema.md)
 scripts/                ExportRegistry.lean, AuditAxioms.lean, drift_issues.py
 ```

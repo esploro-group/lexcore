@@ -7,6 +7,13 @@ Lake package, the Python package and the agent plugin. Release tags are `v0.x.y`
 
 ## Unreleased
 
+- Publish versioned JSON Schemas (draft 2020-12) for the registry export
+  (`schema/lexcore-registry-1.schema.json`, format `lexcore-registry/1`) and the verdict and
+  finding-kind vocabulary (`schema/lexcore-verdict-1.schema.json`), documented in
+  [docs/schema.md](docs/schema.md) with field meanings, verdict semantics and the versioning
+  policy. `tests/test_schema.py` validates the committed `index/registry.json` and holds the Lean
+  emitters against the schemas, with a small in-repository checker, so no dependency is added.
+  The output format is unchanged (step 1 of #77).
 - Add an independent Lean kernel-replay CI job using `lean-action` with `--wfail`, axiom audit,
   `leanchecker` and `nanoda`. It fails if `nanoda` stops reporting success (#61).
 - Pin EU MAR (Regulation (EU) No 596/2014, CELEX 32014R0596) through the eurlex connector:

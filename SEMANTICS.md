@@ -161,6 +161,9 @@ Pack verdict:
 `not_applicable` is a fourth pack-level answer, used only when scope is definitely `no`. An API must make it
 impossible to read `not_applicable` as `compliant`.
 
+The verdict and finding-kind strings, and the registry export (`index/registry.json`), have
+JSON Schemas in `schema/`, documented in [docs/schema.md](docs/schema.md).
+
 ## Checks for consumers (numbered L1-L6)
 
 1. Every `exception_markers` entry of every provision a rule cites *anywhere* (its own `cites`

@@ -7,6 +7,11 @@ Lake package, the Python package and the agent plugin. Release tags are `v0.x.y`
 
 ## Unreleased
 
+- Add the `lexcore-ref/1` citation-reference schema (`schemas/lexcore-ref-1.json`) and
+  `lexcore verify-ref`, which reports each stored reference as `ok`, `changed`, `unknown` or
+  `malformed` and exits `0`, `1` or `2` (`2` takes precedence over `1`). Unknown fields are
+  ignored; consumer fields should use an `x_` prefix. Documented in SEMANTICS.md and
+  `lexcore guide` (#111).
 - Close the remaining \`check_marker_coverage\` gaps: mark the MiCA Art 89(4) knowledge condition as a
   scope observation and the Rule 15c3-5 (f) Commission exemption as a carve-out observation (#85).
 - Formalise MiCA Title VI (Arts 89, 91 and 92: insider dealing, market manipulation, prevention and

@@ -7,6 +7,9 @@ Lake package, the Python package and the agent plugin. Release tags are `v0.x.y`
 
 ## Unreleased
 
+- Add an independent Lean kernel-replay CI job using `lean-action` with `--wfail`, axiom audit,
+  `leanchecker` and `nanoda`. It fails if `nanoda` stops reporting success, and weekly Dependabot
+  updates keep the action current (#61).
 - Record the core-only runtime dependency decision as
   [ADR 0001](docs/adr/0001-no-runtime-dependencies.md), with a CI guard that rejects a root
   Lake `[[require]]` while leaving nested tooling packages exempt (#58).

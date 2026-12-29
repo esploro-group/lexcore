@@ -10,7 +10,13 @@ _Checked 2026-12-29._
 
 ## Current CI
 
-`.github/workflows/ci.yml` already installs a **pinned elan with a checksum**, checks that `lean-toolchain` equals a hard-coded `LEAN_TOOLCHAIN`, greps for `sorry`/`admit`/`native_decide`/`axiom`, runs `scripts/AuditAxioms.lean`, and tests provenance by re-pinning s21(3) and expecting the build to fail. `drift.yml` runs a weekly source-drift check. This is stricter than lean-action's defaults, so keep it. The gaps are an **independent kernel replay** and **automatic bumps**. CI reads the toolchain from `lean-toolchain`, so a bump touches only that file (and the nested-package revs).
+`.github/workflows/ci.yml` already installs a **pinned elan with a checksum**, checks that `lean-toolchain` equals a hard-coded `LEAN_TOOLCHAIN`, greps for `sorry`/`admit`/`native_decide`/`axiom`, runs `scripts/AuditAxioms.lean`, and tests provenance by re-pinning s21(3) and expecting the build to fail. `drift.yml` runs a weekly source-drift check. This is stricter than lean-action's defaults, so keep it. A separate `kernel-replay` job adds independent checks, described below. CI reads the toolchain from `lean-toolchain`, so a bump touches only that file (and the nested-package revs).
+
+## Independent kernel replay
+
+The `kernel-replay` job in `.github/workflows/ci.yml` runs pinned `leanprover/lean-action@v1` with a build under `--wfail`, the axiom audit rooted at `Lexcore`, `leanchecker`, and `nanoda` with `sorry` disallowed. It has only `contents: read` and uses no secrets or runner-level namespace changes.
+
+`nanoda` is deliberately retained for the current v4.37.x pin. `lean-action@v1` marks it deprecated from Lean v4.38.0-rc1 onward, where it only emits a warning and checks nothing. A following step therefore fails the job unless `nanoda-status` is exactly `SUCCESS`, so a toolchain bump cannot silently turn the replay into a no-op. Moving to `lake-check: paranoid`, which needs a runner that permits unprivileged user namespaces, is a separate decision at that upgrade.
 
 ## Weekly release-candidate canary
 
@@ -58,7 +64,7 @@ jobs:
     # build docbuild/ on pull requests, deploy to Pages on main (#65)
 ```
 
-Pin lean-action to a major version (`@v1`) and let Dependabot's `github-actions` ecosystem bump it. Other projects already get lean-action bumps this way ([example](https://github.com/i2y/connect-lean/pull/2)).
+Pin lean-action to a major version (`@v1`) and let Dependabot's `github-actions` ecosystem bump it; `.github/dependabot.yml` checks weekly. Other projects already get lean-action bumps this way ([example](https://github.com/i2y/connect-lean/pull/2)).
 
 ## Automatic toolchain bumps
 

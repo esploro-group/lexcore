@@ -106,6 +106,39 @@ jobs:
           cp /tmp/pinned.lean "$f"
           lake build Lexcore.UK.FSMA.S21
 
+  kernel-replay:
+    name: "kernel replay (lean-action: --wfail, axiom audit, leanchecker, nanoda)"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # Keep nanoda for the v4.37.x pin. lean-action@v1 warns and checks nothing
+      # on Lean v4.38.0-rc1+ because nanoda is no longer bundled there. The next
+      # step fails closed if that happens instead of silently losing the replay.
+      - name: Independent build and kernel replay
+        id: lean-action
+        uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: true
+          build-args: "--wfail"
+          test: false
+          lint: false
+          axiom-audit: true
+          axiom-audit-allow: "propext,Quot.sound"
+          axiom-audit-root: "Lexcore"
+          leanchecker: true
+          nanoda: true
+          nanoda-allow-sorry: false
+          use-mathlib-cache: false
+      - name: Fail if nanoda did not check the environment
+        env:
+          NANODA_STATUS: ${{ steps.lean-action.outputs.nanoda-status }}
+        run: |
+          if [ "$NANODA_STATUS" != "SUCCESS" ]; then
+            echo "nanoda did not report SUCCESS (got '$NANODA_STATUS'); refusing a silent no-op after a Lean upgrade" >&2
+            exit 1
+          fi
+
   plugin:
     name: agent plugin (manifests, skills, MCP smoke test)
     runs-on: ubuntu-latest

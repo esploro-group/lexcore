@@ -169,3 +169,29 @@ def test_verify_ref_invalid_utf8_exits_2(tmp_path, capsys):
     captured = capsys.readouterr()
     assert captured.out == ""
     assert captured.err.startswith(f"lexcore verify-ref: cannot read {path}")
+
+
+def test_verify_ref_json_prints_results_and_summary(tmp_path, capsys):
+    path = tmp_path / "refs.jsonl"
+    path.write_text(
+        "\n".join(
+            [
+                json.dumps({"id": OK_ID, "sha256": OK_SHA, "as_of": "2020-01-01"}),
+                json.dumps({"id": OK_ID, "sha256": "0" * 64}),
+                "{not json",
+            ]
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+
+    assert main(["verify-ref", str(path), "--json"]) == 2
+
+    assert json.loads(capsys.readouterr().out) == {
+        "results": [
+            {"line": 1, "status": "ok", "id": OK_ID, "sha256": OK_SHA, "notes": ["as_of differs"]},
+            {"line": 2, "status": "changed", "id": OK_ID, "sha256": "0" * 64, "notes": []},
+            {"line": 3, "status": "malformed", "error": "invalid JSON"},
+        ],
+        "summary": {"ok": 1, "changed": 1, "unknown": 0, "malformed": 1},
+    }

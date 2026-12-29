@@ -48,18 +48,23 @@ def cmd_verify_ref(a) -> int:
     results = verify_refs(a.corpus, text)
     counts = {status: 0 for status in ("ok", "changed", "unknown", "malformed")}
     for result in results:
-        if result.status == "malformed":
-            print(f"malformed  line {result.line}: {result.error}")
-        else:
-            line = f"{result.status}  {result.id}"
-            if result.notes:
-                line += f"  ({', '.join(result.notes)})"
-            print(line)
         counts[result.status] += 1
-    print(
-        f"{counts['ok']} ok, {counts['changed']} changed, "
-        f"{counts['unknown']} unknown, {counts['malformed']} malformed"
-    )
+    if a.json:
+        out = [result.as_dict() for result in results]
+        print(json.dumps({"results": out, "summary": counts}, indent=2))
+    else:
+        for result in results:
+            if result.status == "malformed":
+                print(f"malformed  line {result.line}: {result.error}")
+            else:
+                line = f"{result.status}  {result.id}"
+                if result.notes:
+                    line += f"  ({', '.join(result.notes)})"
+                print(line)
+        print(
+            f"{counts['ok']} ok, {counts['changed']} changed, "
+            f"{counts['unknown']} unknown, {counts['malformed']} malformed"
+        )
     if not results:
         print("lexcore verify-ref: no references", file=sys.stderr)
         return 2
@@ -280,6 +285,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     s = sub.add_parser("verify-ref", help="check stored citation references against the corpus")
     s.add_argument("file", nargs="?", default="-", help="JSON Lines file, or - for stdin")
+    s.add_argument("--json", action="store_true")
     s.set_defaults(func=cmd_verify_ref)
 
     s = sub.add_parser("list", help="list corpus documents")

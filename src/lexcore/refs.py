@@ -21,6 +21,18 @@ class RefResult:
     id: str
     error: str | None = None
     notes: tuple[str, ...] = ()
+    sha256: str = ""
+
+    def as_dict(self) -> dict[str, object]:
+        if self.status == "malformed":
+            return {"line": self.line, "status": self.status, "error": self.error}
+        return {
+            "line": self.line,
+            "status": self.status,
+            "id": self.id,
+            "sha256": self.sha256,
+            "notes": list(self.notes),
+        }
 
 
 def _problem(ref: object) -> str | None:
@@ -82,5 +94,5 @@ def verify_refs(corpus_dir: Path | str, text: str) -> list[RefResult]:
             )
         else:
             status = "changed"
-        results.append(RefResult(lineno, status, pid, notes=notes))
+        results.append(RefResult(lineno, status, pid, notes=notes, sha256=ref["sha256"]))
     return results

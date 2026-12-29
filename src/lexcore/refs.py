@@ -11,6 +11,7 @@ from .ingest.manifest import load_manifest
 from .registry import load_corpus
 
 SCHEMA = "lexcore-ref/1"
+SHA256_PATTERN = "^[0-9a-f]{64}$"
 OPTIONAL_FIELDS = ("doc", "as_of", "content_digest", "source_url", "licence")
 
 
@@ -46,7 +47,7 @@ def _problem(ref: object) -> str | None:
         return "id must be a string"
     if not ref["id"]:
         return "id must not be empty"
-    if not isinstance(ref["sha256"], str) or not re.fullmatch(r"[0-9a-f]{64}", ref["sha256"]):
+    if not isinstance(ref["sha256"], str) or not re.fullmatch(SHA256_PATTERN, ref["sha256"]):
         return "sha256 must be 64 lowercase hex characters"
     if "schema" in ref and ref["schema"] != SCHEMA:
         return f"schema must be {SCHEMA}"

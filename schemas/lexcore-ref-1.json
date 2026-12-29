@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "lexcore-ref/1",
+  "description": "A stored reference to a pinned lexcore provision. Check it with lexcore verify-ref.",
+  "type": "object",
+  "required": ["id", "sha256"],
+  "additionalProperties": true,
+  "properties": {
+    "schema": {
+      "type": "string",
+      "const": "lexcore-ref/1",
+      "description": "Schema identifier; when present it must be lexcore-ref/1."
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Provision id in the lexcore corpus, for example ecfr:17-CFR-230.144."
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "sha256 of the cited provision as recorded in the corpus (for a container, derived from its children)."
+    },
+    "doc": {
+      "type": "string",
+      "description": "Document name the provision belongs to, as recorded in the corpus."
+    },
+    "as_of": {
+      "type": "string",
+      "description": "as_of date of the cited provision, as recorded in the corpus."
+    },
+    "content_digest": {
+      "type": "string",
+      "description": "Document content_digest from corpus/MANIFEST.json."
+    },
+    "source_url": {
+      "type": "string",
+      "description": "Primary source URL for the provision."
+    },
+    "licence": {
+      "type": "string",
+      "description": "Licence of the cited provision, as recorded in the corpus."
+    }
+  }
+}

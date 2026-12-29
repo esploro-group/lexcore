@@ -205,3 +205,19 @@ def test_guide_documents_verify_ref_and_its_exit_codes():
     # agents read the contract, so the precedence must be there and not only in --help (#111)
     assert "verify-ref" in GUIDE["exit_codes"]["2"]
     assert "precedence" in GUIDE["exit_codes"]["2"]
+
+
+def test_schema_file_matches_the_validation():
+    from lexcore.refs import OPTIONAL_FIELDS, SCHEMA, SHA256_PATTERN
+
+    from .conftest import REPO
+
+    schema = json.loads((REPO / "schemas" / "lexcore-ref-1.json").read_text(encoding="utf-8"))
+
+    assert schema["required"] == ["id", "sha256"]
+    assert set(schema["properties"]) == {"schema", "id", "sha256", *OPTIONAL_FIELDS}
+    # consumers may keep their own fields next to the reference (#111)
+    assert schema["additionalProperties"] is True
+    assert schema["properties"]["schema"]["const"] == SCHEMA
+    assert schema["properties"]["sha256"]["pattern"] == SHA256_PATTERN
+    assert schema["properties"]["id"]["minLength"] == 1

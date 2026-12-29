@@ -7,6 +7,9 @@ Lake package, the Python package and the agent plugin. Release tags are `v0.x.y`
 
 ## Unreleased
 
+- Add the read-only MCP tool `diff_versions`: two kept versions of one provision (both texts,
+  hashes, `as_of` dates and a unified diff), reporting explicitly when only one version is
+  kept and never returning withheld (`store_text: false`) text (#83).
 - Add a weekly, advisory Lean release-candidate canary that builds against the newest `-rcN`
   newer than the pinned stable toolchain, and skips cleanly when none is available (#81).
 - Generated corpus `Provision` docstrings now lead with the citation, source URL and `sha256`,

@@ -1,0 +1,21 @@
+# Batteries-backed environment linters. This is a nested tooling package, so Batteries
+# never appears in lexcore's root lakefile or manifest. Run from this directory:
+#
+#   lake lint
+#
+name = "lint"
+reservoir = false
+version = "0.1.0"
+packagesDir = "../.lake/packages"
+
+lintDriver = "batteries/runLinter"
+lintDriverArgs = ["Lexcore"]
+
+[[require]]
+name = "lexcore"
+path = "../"
+
+[[require]]
+scope = "leanprover-community"
+name = "batteries"
+rev = "v4.37.0"

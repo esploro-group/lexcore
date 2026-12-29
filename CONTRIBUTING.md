@@ -39,6 +39,7 @@ uv run lexcore gen-lean --check       # Lexcore/Corpus/ matches the manifest
 uv run lexcore check-imports          # every module imported from Lexcore.lean; corpus headers
 lake build
 lake env lean scripts/AuditAxioms.lean
+(cd lint && lake lint)                # Batteries environment linters (nested package)
 uv run lexcore registry --export      # then commit index/registry.json if it changed
 ```
 

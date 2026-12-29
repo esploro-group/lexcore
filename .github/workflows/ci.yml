@@ -139,6 +139,22 @@ jobs:
             exit 1
           fi
 
+  lint:
+    name: lint (Batteries environment linters)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          # runLinter imports Lexcore oleans; build the path dependency first.
+          build: true
+          build-args: "Lexcore"
+          test: false
+          lint: true
+          use-mathlib-cache: false
+          lake-package-directory: lint
+
   plugin:
     name: agent plugin (manifests, skills, MCP smoke test)
     runs-on: ubuntu-latest

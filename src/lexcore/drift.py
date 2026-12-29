@@ -66,10 +66,12 @@ def resolve_doc(corpus: Path, name: str) -> dict:
     raise KeyError(f"no corpus document {name!r} (known: {known})")
 
 
-def text_diff(old: str, new: str, width: int = 88) -> list[str]:
+def text_diff(
+    old: str, new: str, width: int = 88, old_label: str = "pinned", new_label: str = "source"
+) -> list[str]:
     a = textwrap.wrap(old, width) or [""]
     b = textwrap.wrap(new, width) or [""]
-    return [ln.rstrip("\n") for ln in difflib.unified_diff(a, b, "pinned", "source", lineterm="")]
+    return [ln.rstrip("\n") for ln in difflib.unified_diff(a, b, old_label, new_label, lineterm="")]
 
 
 def compare(entry: dict, pinned: list[dict], fresh: list[dict]) -> DocDrift:

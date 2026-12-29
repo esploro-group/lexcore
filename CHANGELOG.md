@@ -7,8 +7,8 @@ Lake package, the Python package and the agent plugin. Release tags are `v0.x.y`
 
 ## Unreleased
 
-- Generated corpus `Provision` docstrings now lead with the citation, followed by the source
-  URL and `sha256`; provision text is no longer duplicated into generated Lean docstrings (#64).
+- Generated corpus `Provision` docstrings now lead with the citation, source URL and `sha256`,
+  followed by the provision's verbatim text for searchable API documentation (#64).
 - Keep numbered paragraphs under their own unnumbered eCFR definitions when numbering
   restarts, as in 17 CFR 40.1 (#166).
 

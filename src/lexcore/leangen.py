@@ -150,16 +150,29 @@ def _citation(p: Provision) -> str:
 
 
 def provision_docstring(p: Provision) -> str:
-    """Citation-first docstring: instrument and section, date, source URL and hash."""
+    """Citation-first docstring with the provision's reading body beneath the header."""
     heading = f" — {' '.join(p.heading.split())}" if p.heading else ""
     date = f" — as of {p.as_of}" if p.as_of else ""
     source = f"<{p.source_url}>" if p.source_url else "(source URL unavailable)"
     first_line = doc_comment(f"{_citation(p)}{heading}{date}")
+    if p.container:
+        body = (
+            "(container: no text of its own; its text is in its children, and `sha256` is "
+            'derived from their ids and hashes: SEMANTICS.md, "Container provisions")'
+        )
+    elif p.store_text:
+        body = p.text
+    else:
+        body = "(text not redistributed: see the source URL)"
+    if not body:
+        body = "(no text of its own: a heading or container)"
     return "\n".join(
         [
             f"/-- {first_line}",
             source,
             f"sha256: {p.sha256}",
+            "",
+            doc_comment(body),
             "-/",
         ]
     )
@@ -185,8 +198,8 @@ def emit_doc(entry: dict, provs: list[Provision]) -> str:
         f"* language: {lang}; authoritative: {str(authoritative).lower()}",
         f"* provisions: {len(provs)}; content digest `{entry.get('content_digest')}`",
         "",
-        "Provision docstrings lead with the citation, then source URL and sha256; the corpus file",
-        "is the authority and `sha256` is its hash.",
+        "Provision docstrings lead with the citation, then repeat the provision's verbatim text",
+        "for reading; the corpus file is the authority and `sha256` is its hash.",
         "-/",
         "",
         f"namespace {mod}",

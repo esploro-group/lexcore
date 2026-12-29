@@ -7,6 +7,11 @@ Lake package, the Python package and the agent plugin. Release tags are `v0.x.y`
 
 ## Unreleased
 
+- Add a reproducible identifier crosswalk between lexcore's 37 pinned 17 CFR sections
+  and lean-us-law. The [report](docs/ecosystem/lean-us-law-crosswalk.md) and
+  [full JSON mapping](docs/ecosystem/lean-us-law-crosswalk.json) record section ids,
+  lean-us-law statuses and subdivision paths, and mark source hashes as unavailable
+  from lean-us-law (#78).
 - Add a nested `lint/` package using Batteries' `runLinter`, wired into CI, and enable core
   `linter.missingDocs` for `Lexcore` with explicit legacy-module exemptions. The root
   `lakefile.toml` remains dependency-free (#63).

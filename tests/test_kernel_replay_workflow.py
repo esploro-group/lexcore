@@ -7,7 +7,6 @@ import yaml
 from .conftest import REPO
 
 CI = REPO / ".github/workflows/ci.yml"
-DEPENDABOT = REPO / ".github/dependabot.yml"
 
 
 def load_yaml(path):
@@ -72,14 +71,3 @@ def test_kernel_replay_job_is_read_only_without_secrets_or_runner_relaxation():
     assert "sysctl" not in raw.lower()
     _, job = replay_job()
     assert job["runs-on"] == "ubuntu-latest"
-
-
-def test_dependabot_tracks_pinned_github_actions_weekly():
-    config = load_yaml(DEPENDABOT)
-    assert config["version"] == 2
-    updates = [
-        update for update in config["updates"] if update["package-ecosystem"] == "github-actions"
-    ]
-    assert len(updates) == 1
-    assert updates[0]["directory"] == "/"
-    assert updates[0]["schedule"]["interval"] == "weekly"

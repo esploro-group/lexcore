@@ -64,7 +64,7 @@ jobs:
     # build docbuild/ on pull requests, deploy to Pages on main (#65)
 ```
 
-Pin lean-action to a major version (`@v1`) and let Dependabot's `github-actions` ecosystem bump it; `.github/dependabot.yml` checks weekly. Other projects already get lean-action bumps this way ([example](https://github.com/i2y/connect-lean/pull/2)).
+Pin lean-action to a major version (`@v1`) and let Dependabot's `github-actions` ecosystem bump it. Other projects already get lean-action bumps this way ([example](https://github.com/i2y/connect-lean/pull/2)).
 
 ## Automatic toolchain bumps
 

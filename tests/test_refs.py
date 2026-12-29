@@ -221,3 +221,15 @@ def test_schema_file_matches_the_validation():
     assert schema["properties"]["schema"]["const"] == SCHEMA
     assert schema["properties"]["sha256"]["pattern"] == SHA256_PATTERN
     assert schema["properties"]["id"]["minLength"] == 1
+
+
+def test_verify_ref_reads_a_single_object_over_several_lines(tmp_path, capsys):
+    path = tmp_path / "ref.json"
+    path.write_text(json.dumps({"id": OK_ID, "sha256": OK_SHA}, indent=2) + "\n", encoding="utf-8")
+
+    assert main(["verify-ref", str(path)]) == 0
+
+    assert capsys.readouterr().out.splitlines() == [
+        f"ok  {OK_ID}",
+        "1 ok, 0 changed, 0 unknown, 0 malformed",
+    ]

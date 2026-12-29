@@ -7,6 +7,7 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 
+from .corpus import Corpus
 from .ingest.manifest import load_manifest
 from .registry import load_corpus
 
@@ -57,10 +58,49 @@ def _problem(ref: object) -> str | None:
     return None
 
 
+def _check(lineno: int, ref: object, corpus: Corpus, entries: dict[str, dict]) -> RefResult:
+    if (reason := _problem(ref)) is not None:
+        return RefResult(lineno, "malformed", "", reason)
+    assert isinstance(ref, dict)
+    pid = ref["id"]
+    provision = corpus.get(pid)
+    notes: tuple[str, ...] = ()
+    if provision is None:
+        status = "unknown"
+    elif provision.sha256 == ref["sha256"]:
+        status = "ok"
+        values = {
+            "doc": provision.doc,
+            "as_of": provision.as_of,
+            "content_digest": entries[corpus.doc_of(pid)]["content_digest"],
+            "source_url": provision.source_url,
+            "licence": provision.licence,
+        }
+        notes = tuple(
+            f"{field} differs"
+            for field in OPTIONAL_FIELDS
+            if field in ref and ref[field] != values[field]
+        )
+    else:
+        status = "changed"
+    return RefResult(lineno, status, pid, notes=notes, sha256=ref["sha256"])
+
+
 def verify_refs(corpus_dir: Path | str, text: str) -> list[RefResult]:
-    """Check each non-blank JSON Lines reference against the corpus."""
+    """Check one JSON object (it may span several lines) or each non-blank JSON Lines
+    reference against the corpus."""
     corpus = load_corpus(Path(corpus_dir))
     entries = {e["path"]: e for e in load_manifest(corpus_dir)["docs"]}
+    try:
+        whole = json.loads(text)
+    except json.JSONDecodeError:
+        whole = None
+    if isinstance(whole, dict):
+        lineno = next(
+            (i for i, line in enumerate(text.splitlines(), 1) if line.strip()),
+            1,
+        )
+        return [_check(lineno, whole, corpus, entries)]
     results: list[RefResult] = []
     for lineno, line in enumerate(text.splitlines(), 1):
         if not line.strip():
@@ -70,30 +110,5 @@ def verify_refs(corpus_dir: Path | str, text: str) -> list[RefResult]:
         except json.JSONDecodeError:
             results.append(RefResult(lineno, "malformed", "", "invalid JSON"))
             continue
-        if (reason := _problem(ref)) is not None:
-            results.append(RefResult(lineno, "malformed", "", reason))
-            continue
-        assert isinstance(ref, dict)
-        pid = ref["id"]
-        provision = corpus.get(pid)
-        notes: tuple[str, ...] = ()
-        if provision is None:
-            status = "unknown"
-        elif provision.sha256 == ref["sha256"]:
-            status = "ok"
-            values = {
-                "doc": provision.doc,
-                "as_of": provision.as_of,
-                "content_digest": entries[corpus.doc_of(pid)]["content_digest"],
-                "source_url": provision.source_url,
-                "licence": provision.licence,
-            }
-            notes = tuple(
-                f"{field} differs"
-                for field in OPTIONAL_FIELDS
-                if field in ref and ref[field] != values[field]
-            )
-        else:
-            status = "changed"
-        results.append(RefResult(lineno, status, pid, notes=notes, sha256=ref["sha256"]))
+        results.append(_check(lineno, ref, corpus, entries))
     return results

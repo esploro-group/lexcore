@@ -413,6 +413,10 @@ def render_markdown(crosswalk: Crosswalk) -> str:
         "[lean-us-law-crosswalk.json](lean-us-law-crosswalk.json). lexcore path segments "
         "such as `(a)/(1)` are normalised to `a/1` for comparison.",
         "",
+        "The follow-up [eCFR hash comparison](lean-us-law-hashes.md) verifies those pinned "
+        "identifiers against official eCFR versioner XML at the lexcore `as_of` and "
+        "lean-us-law edition dates.",
+        "",
         "## Result",
         "",
         f"- **{summary['shared_section_ids']} of {summary['sections']}** lexcore "

@@ -12,6 +12,11 @@ Lake package, the Python package and the agent plugin. Release tags are `v0.x.y`
   [full JSON mapping](docs/ecosystem/lean-us-law-crosswalk.json) record section ids,
   lean-us-law statuses and subdivision paths, and mark source hashes as unavailable
   from lean-us-law (#78).
+- Verify all 938 pinned 17 CFR provision hashes against official eCFR versioner XML.
+  All reproduce at lexcore's `as_of` dates; 937 match the 2026-12-03 edition and
+  40.11's section root differs at that earlier edition. See the
+  [hash report](docs/ecosystem/lean-us-law-hashes.md) and
+  [JSON](docs/ecosystem/lean-us-law-hashes.json) (#78).
 - Add a nested `lint/` package using Batteries' `runLinter`, wired into CI, and enable core
   `linter.missingDocs` for `Lexcore` with explicit legacy-module exemptions. The root
   `lakefile.toml` remains dependency-free (#63).

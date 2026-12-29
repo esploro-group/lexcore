@@ -28,7 +28,10 @@ _Checked 2026-12-16._
 The generated [lean-us-law identifier crosswalk](lean-us-law-crosswalk.md) compares the
 pinned sections, lean-us-law statuses and subdivision paths. It is identifier-only:
 lean-us-law's generated `Sec` values carry no source-text hash, so that comparison is
-reported separately as unavailable.
+reported separately as unavailable. The [eCFR hash follow-up](lean-us-law-hashes.md)
+verifies all 938 pinned identifiers against official eCFR versioner XML at lexcore's
+`as_of` and at lean-us-law's 2026-12-03 edition; all reproduce at the pinned date, and
+the earlier edition differs only at 40.11's section root.
 
 **Where lexcore stands out.** These efforts cover general statute law (US, China) or tax. None is a **cross-jurisdiction G20 financial-regulation** library meant to be *built on*. lexcore's distinguishing features are the pinned verbatim text plus hash and the sourced observations on interpretive choices. Position it as a library others import, not as a fault-finding report.
 

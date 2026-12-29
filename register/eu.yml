@@ -127,6 +127,18 @@ instruments:
     formalisation_value: medium
     verified: opened
     notes: "RTS 6 under MiFID II Art. 17: organisational requirements for algorithmic trading, pre-trade controls (Arts 15-19) and the kill function (Art. 12). In the corpus: corpus/eurlex/32017R0589.jsonl (CELEX 32017R0589, OJ original 2017-03-31; Cellar serves no consolidated version in English, retrieved 2026-12-28)."
+  - id: eu-mar
+    title: "Regulation (EU) No 596/2014 on market abuse (Market Abuse Regulation, MAR)"
+    domain: [securities]
+    issuer: European Parliament and Council
+    type: regulation
+    binding: true
+    url: "https://eur-lex.europa.eu/eli/reg/2014/596/oj"
+    as_at: "2026-12"
+    machine_readable: true
+    formalisation_value: high
+    verified: opened
+    notes: "Inside information (Art. 7), insider dealing (Art. 8), market manipulation (Art. 12), prohibitions (Arts 14-15), and prevention and detection (Art. 16). In the corpus: corpus/eurlex/32014R0596.jsonl (CELEX 32014R0596, consolidated 02014R0596-20260605, retrieved 2026-12-29)."
   - id: eu-prospectus
     title: "Regulation (EU) 2017/1129 (Prospectus Regulation)"
     domain: [securities, consumer]

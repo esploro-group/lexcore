@@ -14,6 +14,9 @@ The abstraction is sound but incomplete: a pair the checker does not flag may
 still be exclusive.
 -/
 
+-- Legacy documentation backlog; new modules remain checked by the global missingDocs linter.
+set_option linter.missingDocs false
+
 namespace Lexcore
 
 inductive Lit where

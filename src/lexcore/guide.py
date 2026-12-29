@@ -103,7 +103,8 @@ GUIDE: dict[str, Any] = {
             "name": "mcp",
             "usage": "lexcore mcp",
             "does": "Read-only MCP server on stdio: get_provision, search_provisions, "
-            "list_observations, check_marker_coverage, coverage_summary, drift_status. Writes "
+            "list_observations, check_marker_coverage, coverage_summary, drift_status, "
+            "diff_versions. Writes "
             "nothing, fetches nothing, runs no Lean.",
         },
         {"name": "guide", "usage": "lexcore guide [--json]", "does": "This guide."},

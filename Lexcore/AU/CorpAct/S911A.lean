@@ -39,6 +39,9 @@ penalty consequences (Note 2 to (1), s911A(5B)).
 No legal review: this is a reading of the text, recorded with its observations.
 -/
 
+-- Legacy documentation backlog; new modules remain checked by the global missingDocs linter.
+set_option linter.missingDocs false
+
 namespace Lexcore.AU.CorpAct.S911A
 
 open Lexcore

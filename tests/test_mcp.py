@@ -43,6 +43,7 @@ def test_handshake_and_tools_are_read_only():
     tools = r[1]["result"]["tools"]
     assert {t["name"] for t in tools} == {
         "get_provision",
+        "diff_versions",
         "search_provisions",
         "list_observations",
         "check_marker_coverage",
@@ -238,3 +239,103 @@ def test_cite_skill_quotes_s21_1_and_its_paragraphs_verbatim():
     for pid in (S21_1, f"{S21_1}(a)", f"{S21_1}(b)"):
         assert f"> {lk.provision(pid)['text']}\n\n{pid}," in skill
     assert "children" in skill and "truncated" in skill
+
+
+def _two_versions(store_text=True):
+    from .conftest import provision
+
+    lk = Lookup(CORPUS)
+    old = provision(
+        "test:1",
+        text="A person must not communicate an invitation.",
+        as_of="2025-01-01",
+        store_text=store_text,
+    )
+    new = provision(
+        "test:1",
+        text="A person must not communicate an invitation or inducement.",
+        as_of="2026-01-01",
+        store_text=store_text,
+    )
+    lk._versions = {"test:1": [old, new]}
+    return lk, old, new
+
+
+def test_diff_versions_two_versions():
+    lk, old, new = _two_versions()
+    rec = lk.diff_versions("test:1")
+    assert rec["single_version"] is False and rec["changed"] is True
+    assert rec["from"]["as_of"] == "2025-01-01" and rec["from"]["sha256"] == old.sha256
+    assert rec["to"]["as_of"] == "2026-01-01" and rec["to"]["sha256"] == new.sha256
+    assert rec["from"]["text"] == old.text and rec["to"]["text"] == new.text
+    diff = "\n".join(rec["diff"])
+    assert "--- from 2025-01-01" in diff and "+++ to 2026-01-01" in diff
+    assert "+A person must not communicate an invitation or inducement." in diff
+    # Explicit selection, and the same version on both sides.
+    assert lk.diff_versions("test:1", "2026-01-01", "2025-01-01")["changed"] is True
+    same = lk.diff_versions("test:1", "2025-01-01", "2025-01-01")
+    assert same["changed"] is False and same["diff"] == []
+
+
+def test_diff_versions_single_version_is_reported():
+    (r,) = rpc(call("diff_versions", id=S21_3))
+    rec = r["result"]["structuredContent"]
+    assert rec["single_version"] is True and rec["changed"] is False and rec["diff"] == []
+    assert "only one version" in rec["note"]
+    assert len(rec["versions"]) == 1
+    assert rec["from"]["sha256"] == rec["to"]["sha256"] == rec["versions"][0]["sha256"]
+    assert rec["from"]["as_of"] == rec["versions"][0]["as_of"]
+
+
+def test_diff_versions_withheld_text_never_leaks():
+    lk, old, new = _two_versions(store_text=False)
+    rec = lk.diff_versions("test:1")
+    assert rec["changed"] is True and rec["diff"] is None
+    assert rec["from"]["text"] is None and rec["to"]["text"] is None
+    assert old.text not in json.dumps(rec) and new.text not in json.dumps(rec)
+    assert "store_text: false" in rec["note"]
+
+
+def test_diff_versions_unknown_id_and_version_are_tool_errors():
+    (r,) = rpc(call("diff_versions", id="nope:1"))
+    assert r["result"]["isError"] is True and "no provision" in r["result"]["content"][0]["text"]
+    (r,) = rpc(call("diff_versions", id=S21_3, **{"from": "1999-01-01"}))
+    assert r["result"]["isError"] is True
+    assert "no version" in r["result"]["content"][0]["text"]
+    assert "kept versions:" in r["result"]["content"][0]["text"]
+
+
+def test_diff_versions_tool_accepts_from_and_to():
+    server = Server(CORPUS)
+    lk, _, _ = _two_versions()
+    server._lookup = lk
+    rec = server.call("diff_versions", {"id": "test:1", "from": "2025-01-01", "to": "2026-01-01"})
+    assert rec["changed"] is True and rec["diff"]
+
+
+def test_diff_versions_ambiguous_date_errors_even_by_default():
+    import pytest
+
+    from .conftest import provision
+
+    lk = Lookup(CORPUS)
+    lk._versions = {
+        "test:1": [
+            provision("test:1", text="One.", as_of="2025-01-01"),
+            provision("test:1", text="Two.", as_of="2025-01-01"),
+        ]
+    }
+    with pytest.raises(ValueError, match="ambiguous"):
+        lk.diff_versions("test:1")
+    with pytest.raises(ValueError, match="ambiguous"):
+        lk.diff_versions("test:1", "2025-01-01", "2025-01-01")
+
+
+def test_diff_versions_single_withheld_version():
+    from .conftest import provision
+
+    lk = Lookup(CORPUS)
+    lk._versions = {"test:1": [provision("test:1", as_of="2025-01-01", store_text=False)]}
+    rec = lk.diff_versions("test:1")
+    assert rec["single_version"] is True and rec["diff"] is None
+    assert rec["from"]["text"] is None and "withheld" in rec["note"]

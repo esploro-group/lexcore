@@ -1,6 +1,9 @@
 # Dependencies (Mathlib, Batteries) and linters
 
-_Checked 2026-12-16._
+_Checked 2026-12-29._
+
+Recorded as [ADR 0001](../adr/0001-no-runtime-dependencies.md). The root-lakefile guard is
+`tests/test_runtime_dependencies.py`; nested tooling packages remain exempt.
 
 ## Decision: no Mathlib, and no runtime Batteries either. lexcore stays core-only.
 
@@ -25,14 +28,14 @@ Batteries is small, and it builds in seconds incrementally ([downstream-lean4 re
 - the environment-linter driver `batteries/runLinter`, which runs the `docBlame`, `simpNF`, `unusedArguments`, `dupNamespace`, `defLemma` and `checkType` checks ([Batteries.Tactic.Lint](https://leanprover-community.github.io/mathlib4_docs/Batteries/Tactic/Lint/Basic.html), [Mathlib wiki](https://github.com/leanprover-community/mathlib4/wiki/Setting-up-linting-and-testing-for-your-Lean-project));
 - `lake exe mk_all --check`, which lean-action's `mk_all-check` calls to confirm every file is imported from the root ([lean-action](https://github.com/leanprover/lean-action)).
 
-A runtime `require` of Batteries would still force its toolchain cadence on consumers. **Recommendation:** put Batteries in a **nested tooling package** (`lint/` or the existing `docbuild/`) that requires lexcore by path plus Batteries, and run the linters from there in CI. Downstream users never see it. Replace `mk_all` with a 20-line check in the Python CLI (every `.lean` under `Lexcore/` is imported from `Lexcore.lean`).
+A runtime `require` of Batteries would still force its toolchain cadence on consumers. **Implemented as a nested package:** `lint/` requires lexcore by path plus Batteries `v4.37.0`, with the resolved revision pinned in `lint/lake-manifest.json`. `lake lint` runs Batteries' `runLinter` over `Lexcore`; the root manifest remains unchanged. Downstream users never see Batteries. Replace `mk_all` with a 20-line check in the Python CLI (every `.lean` under `Lexcore/` is imported from `Lexcore.lean`).
 
 ## Linters and style
 
-- **Core Lean linters**, which have no dependency: `linter.unusedVariables` (on by default), `linter.missingDocs` (turn on for `Lexcore` through `[leanOptions]`, so that every public `Provision` or `Observation` has a docstring), `linter.deprecated`.
-- **Batteries env linters**, via the nested tooling package: `lake lint` with `lintDriver = "batteries/runLinter"`, and a committed `nolints.json` for justified exceptions ([sp1-lean PR #19](https://github.com/dtumad/sp1-lean/pull/19)).
+- **Core Lean linters**, which have no dependency: `linter.unusedVariables` (on by default), `linter.missingDocs` (enabled for `Lexcore` through the root `[leanOptions]`), `linter.deprecated`. The pre-existing backlog is isolated to 19 legacy modules with an explicit file-level opt-out; every other module, including new modules, is checked.
+- **Batteries env linters**, via the nested tooling package: `lake lint` from `lint/` with `lintDriver = "batteries/runLinter"`. `lint/scripts/nolints.json` records the existing 401-finding `docBlame` baseline; new findings fail CI ([sp1-lean PR #19](https://github.com/dtumad/sp1-lean/pull/19)).
 - **Mathlib style linters** (`linter.style.*`, `weak.linter.mathlibStandardSet`) live in Mathlib, so they are not available without it. Trail of Bits advises against enabling the full set in downstream projects anyway ([guidance](https://trailofbits.com/skills/writing-lean-proofs/), [Mathlib.Tactic.Linter.Style](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Tactic/Linter/Style.html)). Follow the **Mathlib naming conventions** by hand: `UpperCamelCase` types, `lowerCamelCase` defs, `snake_case` theorems. The Python CLI can check the headers lexcore cares about: module docstring, source citation and hash line.
 - **Trust checks** (lexcore's selling point):
-  - lean-action's `axiom-audit` with the allow-list `propext,Quot.sound` (and `Classical.choice` only if it is really needed). Ban `sorryAx` and any `native_decide` (`Lean.ofReduceBool`).
-  - lean-action's `leanchecker` and `nanoda` inputs replay the environment through the reference checker and an independent kernel ([lean-action](https://github.com/leanprover/lean-action)).
+  - lean-action's `axiom-audit` uses the same allow-list as `scripts/AuditAxioms.lean`: `propext`, `Classical.choice`, `Quot.sound`. Ban `sorryAx` and any `native_decide` (`Lean.ofReduceBool`).
+  - lean-action's `leanchecker` and `nanoda` inputs replay the environment through the reference checker and an independent kernel ([lean-action](https://github.com/leanprover/lean-action)); CI fails if `nanoda-status` is empty so deprecation cannot silently skip the check.
   - The FRO plans a `lake check` command with `--paranoid` mode, which checks with every kernel shipped with Lean ([Y4-1 roadmap](https://lean-lang.org/fro/roadmap/y4-1/)). Adopt it when it ships.

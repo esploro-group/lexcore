@@ -1,0 +1,114 @@
+name: Lean RC canary
+
+# Weekly advisory build against the newest Lean -rcN. This workflow purposefully
+# has no push or pull_request trigger and only read permission: a broken release
+# candidate is visible in the Actions tab without gating main or changing the
+# committed stable toolchain. It never pushes, opens issues or opens PRs.
+
+on:
+  schedule:
+    - cron: "17 7 * * 1"   # Mondays 07:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lean-rc-canary
+  cancel-in-progress: false
+
+jobs:
+  canary:
+    name: Lean RC canary
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      UV_PYTHON: "3.13"
+      ELAN_VERSION: v4.5.0
+      # sha256 of elan-x86_64-unknown-linux-gnu.tar.gz for ELAN_VERSION (verified before use)
+      ELAN_SHA256: 797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4
+    steps:
+      - uses: actions/checkout@v4
+      - name: Find latest Lean release candidate
+        id: rc
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release list --repo leanprover/lean4 --limit 100 --exclude-drafts \
+            --json tagName,isPrerelease > "$RUNNER_TEMP/lean-releases.json"
+          tag="$(python3 scripts/lean_rc.py "$RUNNER_TEMP/lean-releases.json" lean-toolchain)"
+          if [ -z "$tag" ]; then
+            msg="No Lean -rcN is newer than the pinned $(tr -d '[:space:]' < lean-toolchain); skipping the Lean RC canary."
+            echo "$msg"
+            echo "::notice title=Lean RC canary::$msg"
+            echo "$msg" >> "$GITHUB_STEP_SUMMARY"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Selected Lean $tag; the committed stable toolchain is unchanged"
+            echo "tag=$tag" >> "$GITHUB_OUTPUT"
+            echo "leanprover/lean4:$tag" > lean-toolchain
+          fi
+      - uses: astral-sh/setup-uv@v6
+        if: steps.rc.outputs.skip != 'true'
+        with:
+          python-version: "3.13"
+          enable-cache: true
+      - uses: actions/cache@v4
+        if: steps.rc.outputs.skip != 'true'
+        with:
+          path: ~/.elan
+          key: elan-${{ env.ELAN_VERSION }}-${{ steps.rc.outputs.tag }}
+      - name: Install elan (pinned release, checksum verified) and the RC toolchain
+        if: steps.rc.outputs.skip != 'true'
+        env:
+          LEAN_TOOLCHAIN: leanprover/lean4:${{ steps.rc.outputs.tag }}
+        run: |
+          if [ ! -x "$HOME/.elan/bin/lake" ]; then
+            curl -sSfL -o /tmp/elan.tar.gz \
+              "https://github.com/leanprover/elan/releases/download/${ELAN_VERSION}/elan-x86_64-unknown-linux-gnu.tar.gz"
+            echo "${ELAN_SHA256}  /tmp/elan.tar.gz" | sha256sum -c -
+            tar xzf /tmp/elan.tar.gz -C /tmp
+            /tmp/elan-init -y --no-modify-path --default-toolchain "$LEAN_TOOLCHAIN"
+          fi
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Verify the RC toolchain is active
+        if: steps.rc.outputs.skip != 'true'
+        run: |
+          lean --version
+          lake --version
+          echo "lean-toolchain (runner checkout only): $(tr -d '[:space:]' < lean-toolchain)"
+      - name: Install Python package
+        if: steps.rc.outputs.skip != 'true'
+        run: uv sync --locked
+      - name: Generated Lean corpus is fresh
+        if: steps.rc.outputs.skip != 'true'
+        run: uv run lexcore gen-lean --check
+      - name: lake build
+        if: steps.rc.outputs.skip != 'true'
+        run: lake build && lake build Lexcore.Audit
+      - name: No escape hatches in the library (comments stripped)
+        if: steps.rc.outputs.skip != 'true'
+        run: uv run pytest tests/test_lean_sources.py
+      - name: Axiom audit (every theorem uses standard axioms only)
+        if: steps.rc.outputs.skip != 'true'
+        run: lake env lean scripts/AuditAxioms.lean
+      - name: Registry (index/registry.json) is fresh and consistent
+        if: steps.rc.outputs.skip != 'true'
+        run: |
+          uv run lexcore registry --export
+          git diff --exit-code -- index/registry.json || {
+            echo "index/registry.json is stale under Lean RC: run 'lake build && uv run lexcore registry --export' and investigate"
+            exit 1
+          }
+      - name: Provenance - a changed corpus hash breaks the build of a module that pins it
+        if: steps.rc.outputs.skip != 'true'
+        run: |
+          f=Lexcore/Corpus/LegislationUK/Ukpga_2000_8_s21.lean
+          cp "$f" /tmp/pinned.lean
+          sed -i 's/e45adcda6376975cbae854827e6b22a0449691a6b7b778be3aef63f28bd212d2/0000000000000000000000000000000000000000000000000000000000000000/' "$f"
+          if lake build Lexcore.UK.FSMA.S21 >/tmp/repin.log 2>&1; then
+            echo "expected the build to fail after re-pinning s21(3)"; exit 1
+          fi
+          grep -q "decide" /tmp/repin.log
+          cp /tmp/pinned.lean "$f"
+          lake build Lexcore.UK.FSMA.S21

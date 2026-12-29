@@ -12,7 +12,42 @@ Lake package, the Python package and the agent plugin. Release tags are `v0.x.y`
   `malformed` and exits `0`, `1` or `2` (`2` takes precedence over `1`). Unknown fields are
   ignored; consumer fields should use an `x_` prefix. Documented in SEMANTICS.md and
   `lexcore guide` (#111).
-- Close the remaining \`check_marker_coverage\` gaps: mark the MiCA Art 89(4) knowledge condition as a
+- Add a reproducible identifier crosswalk between lexcore's 37 pinned 17 CFR sections
+  and lean-us-law. The [report](docs/ecosystem/lean-us-law-crosswalk.md) and
+  [full JSON mapping](docs/ecosystem/lean-us-law-crosswalk.json) record section ids,
+  lean-us-law statuses and subdivision paths, and mark source hashes as unavailable
+  from lean-us-law (#78).
+- Verify all 938 pinned 17 CFR provision hashes against official eCFR versioner XML.
+  All reproduce at lexcore's `as_of` dates; 937 match the 2026-12-03 edition and
+  40.11's section root differs at that earlier edition. See the
+  [hash report](docs/ecosystem/lean-us-law-hashes.md) and
+  [JSON](docs/ecosystem/lean-us-law-hashes.json) (#78).
+- Add a nested `lint/` package using Batteries' `runLinter`, wired into CI, and enable core
+  `linter.missingDocs` for `Lexcore` with explicit legacy-module exemptions. The root
+  `lakefile.toml` remains dependency-free (#63).
+- Add an independent Lean kernel-replay CI job using `lean-action` with `--wfail`, axiom audit,
+  `leanchecker` and `nanoda`. It fails if `nanoda` stops reporting success (#61).
+- Pin EU MAR (Regulation (EU) No 596/2014, CELEX 32014R0596) through the eurlex connector:
+  633 provisions, consolidated 2026-06-05 (#106).
+
+- Record the core-only runtime dependency decision as
+  [ADR 0001](docs/adr/0001-no-runtime-dependencies.md), with a CI guard that rejects a root
+  Lake `[[require]]` while leaving nested tooling packages exempt (#58).
+- Add the read-only MCP tool `diff_versions`: two kept versions of one provision (both texts,
+  hashes, `as_of` dates and a unified diff), reporting explicitly when only one version is
+  kept and never returning withheld (`store_text: false`) text (#83).
+- Add a weekly, advisory Lean release-candidate canary that builds against the newest `-rcN`
+  newer than the pinned stable toolchain, and skips cleanly when none is available (#81).
+- Generated corpus `Provision` docstrings now lead with the citation, source URL and `sha256`,
+  followed by the provision's verbatim text for searchable API documentation (#64).
+- Keep numbered paragraphs under their own unnumbered eCFR definitions when numbering
+  restarts, as in 17 CFR 40.1 (#166).
+
+- Pin 14 CFTC sections from 17 CFR Parts 38 and 40 for designated contract markets and
+  product review, including event contracts. Section 40.1 now has separate IDs for all eight
+  definitions. Add both parts to the US register. Part 38 Appendix C remains unpinned (#115).
+
+- Close the remaining `check_marker_coverage` gaps: mark the MiCA Art 89(4) knowledge condition as a
   scope observation and the Rule 15c3-5 (f) Commission exemption as a carve-out observation (#85).
 - Formalise MiCA Title VI (Arts 89, 91 and 92: insider dealing, market manipulation, prevention and
   detection) in `Lexcore/EU/MiCA/TitleVI.lean` and SEC Rule 15c3-5 (market access risk controls) in
@@ -33,6 +68,8 @@ Lake package, the Python package and the agent plugin. Release tags are `v0.x.y`
   document order, and the MCP tests cover it with FSMA s21(1) and its paragraphs (a) and (b).
 - README: the alt text of the terminal image now gives the counts the image shows, 40 documents
   and 12,160 provisions verified (#137).
+- `llms.txt`, README and AGENTS.md: the command list and the layout blocks name every command,
+  formalisation, module and script (#148).
 - `lexcore list --stale` and `drift_status` now flag future check dates as stale (#5).
 
 - `corpus/MANIFEST.json` has a top-level `corpus_digest`, one sha256 for the whole corpus

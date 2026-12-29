@@ -92,6 +92,14 @@ def test_reingesting_unchanged_text_is_byte_identical(tmp_path):
     assert out.read_bytes() == first  # retrieved_at of unchanged provisions is preserved
 
 
+@pytest.mark.parametrize("xml", sorted(RAW.glob("ecfr-*.xml")), ids=lambda p: p.stem)
+def test_ecfr_fixture_ids_match_pinned_corpus(xml):
+    section = xml.stem.removeprefix("ecfr-")
+    pinned = read_corpus(CORPUS / "ecfr" / f"17-CFR-{section}.jsonl")
+    parsed = ecfr.parse_section_xml(xml.read_bytes(), "17", pinned[0]["as_of"])
+    assert [row["id"] for row in parsed] == [row["id"] for row in pinned]
+
+
 def test_ids_stable_across_reingestion():
     a = ecfr.parse_section_xml((RAW / "ecfr-240.15l-1.xml").read_bytes(), "17", "x")
     b = ecfr.parse_section_xml((RAW / "ecfr-240.15l-1.xml").read_bytes(), "17", "y")

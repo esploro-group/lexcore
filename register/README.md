@@ -41,7 +41,7 @@ domain counts add up to more than the total.
 | India | `in` | 1 | 2 | 2 | 2 | 3 | 2 | 2 | 1 | 2 | 1 | 11 | 4 / 4 / 3 | yes |
 | Singapore | `sg` | 1 | 1 | 3 | 2 | 1 | 3 | 1 | 3 | 3 | 1 | 10 | 5 / 1 / 4 | yes |
 | United Kingdom | `gb` | 1 | 2 | 3 | 3 | 2 | 4 | 2 | 5 | 1 | 2 | 13 | 9 / 4 / 0 | yes |
-| United States | `us` | 1 | 2 | 1 | 1 | 2 | 6 | 6 | 1 | 2 | - | 14 | 13 / 1 / 0 | yes |
+| United States | `us` | 1 | 2 | 1 | 1 | 2 | 6 | 10 | 1 | 2 | - | 18 | 15 / 3 / 0 | yes |
 | Australia | `au` | 2 | 2 | 2 | 3 | 1 | 4 | 1 | 5 | 2 | 1 | 12 | 11 / 0 / 1 | yes |
 | Canada | `ca` | 2 | 1 | 3 | 3 | 1 | 1 | 1 | 2 | 2 | 2 | 11 | 10 / 0 / 1 | yes |
 | France | `fr` | 2 | 3 | 1 | 2 | 1 | 3 | 2 | 4 | 1 | 2 | 8 | 0 / 3 / 5 | yes |

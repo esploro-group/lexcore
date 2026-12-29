@@ -135,3 +135,18 @@ def test_rc_workflow_skips_cleanly_and_never_writes_back():
     after_rc = steps[rc_index + 1 :]
     assert all(step.get("if") == "steps.rc.outputs.skip != 'true'" for step in after_rc)
     assert runs.count("> lean-toolchain") == 1
+
+
+def test_read_only_gh_token_is_scoped_to_the_release_lookup_step_only():
+    workflow = load_workflow(WORKFLOW)
+    job = next(iter(workflow["jobs"].values()))
+    steps = job["steps"]
+    assert "GH_TOKEN" not in job["env"]
+    rc_index = next(i for i, step in enumerate(steps) if step.get("id") == "rc")
+    for index, step in enumerate(steps):
+        token = step.get("env", {}).get("GH_TOKEN")
+        if index == rc_index:
+            assert token == "${{ github.token }}"
+        else:
+            assert token is None
+    assert sum("gh release list" in step.get("run", "") for step in steps) == 1

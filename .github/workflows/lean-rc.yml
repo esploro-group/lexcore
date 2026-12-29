@@ -23,7 +23,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:
-      GH_TOKEN: ${{ github.token }}
       UV_PYTHON: "3.13"
       ELAN_VERSION: v4.5.0
       # sha256 of elan-x86_64-unknown-linux-gnu.tar.gz for ELAN_VERSION (verified before use)
@@ -32,6 +31,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Find latest Lean release candidate
         id: rc
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           gh release list --repo leanprover/lean4 --limit 100 --exclude-drafts \
             --json tagName,isPrerelease > "$RUNNER_TEMP/lean-releases.json"

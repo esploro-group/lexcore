@@ -14,7 +14,7 @@ _Checked 2026-12-29._
 
 ## Weekly release-candidate canary
 
-`.github/workflows/lean-rc.yml` runs every Monday at 07:17 UTC and can also be dispatched manually. It reads the `leanprover/lean4` release list, selects the newest prerelease matching `vX.Y.Z-rcN` whose `X.Y.Z` is newer than the stable tag in `lean-toolchain`, and runs the same Lean build, axiom audit, registry freshness and provenance checks as `ci.yml` after overwriting only the runner's `lean-toolchain`. If no newer RC exists, the job reports a notice and skips successfully. The workflow has only `schedule` and `workflow_dispatch` triggers, `contents: read`, and no auto-PR, issue or push behavior, so an RC failure is visible in the Actions tab without blocking `main` or changing the stable pin.
+`.github/workflows/lean-rc.yml` runs every Monday at 07:17 UTC and can also be dispatched manually. It reads the `leanprover/lean4` release list, selects the newest prerelease matching `vX.Y.Z-rcN` whose `X.Y.Z` is newer than the stable tag in `lean-toolchain`, and runs the same Lean build, axiom audit, registry freshness and provenance checks as `ci.yml` after overwriting only the runner's `lean-toolchain`. If no newer RC exists, the job reports a notice and skips successfully. The workflow has only `schedule` and `workflow_dispatch` triggers, `contents: read`, and no auto-PR, issue or push behavior, so an RC failure is visible in the Actions tab without blocking `main` or changing the stable pin. The automatic read-only `github.token` is exposed only to the release-list step.
 
 ## lean-action
 

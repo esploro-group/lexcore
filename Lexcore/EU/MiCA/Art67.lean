@@ -31,8 +31,11 @@ Article 60 allows to provide crypto-asset services out of Article 67.
 
 * `class_minimum`: for each class, the minimum is met at exactly its Annex IV amount and fails
   one cent below it.
-* `higher_of`: when both the class minimum and the overheads test are known to be met, the rule
-  does not fire; when either is known to fail, it fires `yes` for a CASP not under Art 60.
+* `overheads_binds`: the overheads limb binds on its own — a class 1 CASP with EUR 1 000 000 of
+  safeguards still violates if they fall one cent short of a quarter of its fixed overheads.
+* `art60_never_violates`: Art 60 entities are outside Article 67, whatever their safeguards.
+* `known_basis_overheads`: once the violation condition is `no`, both limbs are known to be met:
+  the overheads surplus is known and non-negative.
 * `compliant_has_known_basis`, `nothing_known_escalates`, `compliant_stable`: fail closed.
 * `citations_pinned`, `rule_cites_only_pinned`, `observations_ok`: provenance.
 

@@ -7,6 +7,9 @@ Lake package, the Python package and the agent plugin. Release tags are `v0.x.y`
 
 ## Unreleased
 
+- Correct the MiCA Art 67 module docstring's theorem list: replace the non-existent `higher_of`
+  entry with bullets for the proved `overheads_binds`, `art60_never_violates` and
+  `known_basis_overheads` theorems (#144).
 - Add a reproducible identifier crosswalk between lexcore's 37 pinned 17 CFR sections
   and lean-us-law. The [report](docs/ecosystem/lean-us-law-crosswalk.md) and
   [full JSON mapping](docs/ecosystem/lean-us-law-crosswalk.json) record section ids,

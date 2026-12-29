@@ -1,6 +1,6 @@
 # CI (lean-action) and keeping up with Lean releases
 
-_Checked 2026-12-16._
+_Checked 2026-12-29._
 
 ## Where Lean is now
 
@@ -11,6 +11,10 @@ _Checked 2026-12-16._
 ## Current CI
 
 `.github/workflows/ci.yml` already installs a **pinned elan with a checksum**, checks that `lean-toolchain` equals a hard-coded `LEAN_TOOLCHAIN`, greps for `sorry`/`admit`/`native_decide`/`axiom`, runs `scripts/AuditAxioms.lean`, and tests provenance by re-pinning s21(3) and expecting the build to fail. `drift.yml` runs a weekly source-drift check. This is stricter than lean-action's defaults, so keep it. The gaps are an **independent kernel replay** and **automatic bumps**. CI reads the toolchain from `lean-toolchain`, so a bump touches only that file (and the nested-package revs).
+
+## Weekly release-candidate canary
+
+`.github/workflows/lean-rc.yml` runs every Monday at 07:17 UTC and can also be dispatched manually. It reads the `leanprover/lean4` release list, selects the newest prerelease matching `vX.Y.Z-rcN` whose `X.Y.Z` is newer than the stable tag in `lean-toolchain`, and runs the same Lean build, axiom audit, registry freshness and provenance checks as `ci.yml` after overwriting only the runner's `lean-toolchain`. If no newer RC exists, the job reports a notice and skips successfully. The workflow has only `schedule` and `workflow_dispatch` triggers, `contents: read`, and no auto-PR, issue or push behavior, so an RC failure is visible in the Actions tab without blocking `main` or changing the stable pin.
 
 ## lean-action
 
@@ -66,7 +70,7 @@ Dependabot has no Lean ecosystem ([wvlet/uni PR #1055](https://github.com/wvlet/
 
 **Policy for lexcore**
 - **Stable releases only on `main`.** Consumers in compliance settings want stable toolchains.
-- An optional, CI-only `rc` job that tries the latest `-rcN` each week and posts a non-blocking status. Breakage then shows up about four weeks early. (Mathlib's equivalent is `bump/v4.X.0` branches, which is too heavy here.)
+- An optional, CI-only `rc` job ([`.github/workflows/lean-rc.yml`](../../.github/workflows/lean-rc.yml)) tries the latest `-rcN` each week and posts a non-blocking status. Breakage then shows up about four weeks early. (Mathlib's equivalent is `bump/v4.X.0` branches, which is too heavy here.)
 - **Bump in one PR:** `lean-toolchain`, `docbuild/` doc-gen4 `rev`, the `blueprint/` and `site/` Verso revs, the tooling-package Batteries rev, the Python package's pinned toolchain, and the README compatibility table. Cut a minor release, as described in [Lake and Reservoir](lake-reservoir.md).
 - Target: on the new stable within **7 days** of its release.
 - Implemented as option 2 in `.github/workflows/lean-bump.yml` (stable only: lean-update would also propose `-rc` releases). It opens a pull request through a GitHub App token once `LEAN_BUMP_APP_CLIENT_ID` and `LEAN_BUMP_APP_KEY` are configured, and an issue until then.

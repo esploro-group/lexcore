@@ -7,6 +7,8 @@ Lake package, the Python package and the agent plugin. Release tags are `v0.x.y`
 
 ## Unreleased
 
+- Add a weekly, advisory Lean release-candidate canary that builds against the newest `-rcN`
+  newer than the pinned stable toolchain, and skips cleanly when none is available (#81).
 - Generated corpus `Provision` docstrings now lead with the citation, source URL and `sha256`,
   followed by the provision's verbatim text for searchable API documentation (#64).
 - Keep numbered paragraphs under their own unnumbered eCFR definitions when numbering

@@ -14,7 +14,7 @@ _Checked 2026-12-29._
 
 ## Independent kernel replay
 
-The `kernel-replay` job in `.github/workflows/ci.yml` runs pinned `leanprover/lean-action@v1` with a build under `--wfail`, the axiom audit rooted at `Lexcore`, `leanchecker`, and `nanoda` with `sorry` disallowed. It has only `contents: read` and uses no secrets or runner-level namespace changes.
+The `kernel-replay` job in `.github/workflows/ci.yml` runs pinned `leanprover/lean-action@v1` with a build under `--wfail`, the axiom audit rooted at `Lexcore`, `leanchecker`, and `nanoda` with `sorry` disallowed. Its axiom allow-list matches `scripts/AuditAxioms.lean`: `propext`, `Classical.choice`, and `Quot.sound`. It has only `contents: read` and uses no secrets or runner-level namespace changes.
 
 `nanoda` is deliberately retained for the current v4.37.x pin. `lean-action@v1` marks it deprecated from Lean v4.38.0-rc1 onward, where it only emits a warning and checks nothing. A following step therefore fails the job unless `nanoda-status` is exactly `SUCCESS`, so a toolchain bump cannot silently turn the replay into a no-op. Moving to `lake-check: paranoid`, which needs a runner that permits unprivileged user namespaces, is a separate decision at that upgrade.
 

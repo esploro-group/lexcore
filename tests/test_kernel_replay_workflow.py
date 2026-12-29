@@ -41,7 +41,7 @@ def test_kernel_replay_job_uses_pinned_lean_action_and_requested_inputs():
     assert falsy(with_["test"])
     assert falsy(with_["lint"])
     assert truthy(with_["axiom-audit"])
-    assert with_["axiom-audit-allow"] == "propext,Quot.sound"
+    assert with_["axiom-audit-allow"] == "propext,Classical.choice,Quot.sound"
     assert with_["axiom-audit-root"] == "Lexcore"
     assert truthy(with_["leanchecker"])
     assert truthy(with_["nanoda"])

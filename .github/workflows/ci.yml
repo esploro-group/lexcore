@@ -124,7 +124,7 @@ jobs:
           test: false
           lint: false
           axiom-audit: true
-          axiom-audit-allow: "propext,Quot.sound"
+          axiom-audit-allow: "propext,Classical.choice,Quot.sound"
           axiom-audit-root: "Lexcore"
           leanchecker: true
           nanoda: true

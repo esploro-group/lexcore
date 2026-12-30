@@ -7,6 +7,12 @@ Lake package, the Python package and the agent plugin. Release tags are `v0.x.y`
 
 ## Unreleased
 
+- Add a skill-triggering eval for the Claude Code plugin: `evals/skill-triggering/prompts.jsonl`
+  (10 prompts per skill, 10 negatives), `scripts/eval_skill_triggering.py` (headless `claude -p`
+  runs with the plugin loaded; records the `Skill` call and the MCP tools used) and the
+  committed `results.jsonl` and `RESULTS.md` — each skill 10/10, no negative prompt loads a
+  skill. `lexcore-formalise`'s description now names the regimes and worked examples, which
+  fixed the two prompts that missed before (8/10) (#82).
 - Read part-level appendices in the eCFR connector and document their IDs in `SEMANTICS.md` (#171).
 - Formalise MiFID II Article 16(7) recording, notification, telephone-service, private-equipment,
   durable-medium, client-access and retention duties in `Lexcore/EU/MiFID2/Art16_7.lean`, with

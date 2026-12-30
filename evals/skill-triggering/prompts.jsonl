@@ -1,0 +1,40 @@
+{"id": "cite-01", "expected": "lexcore:lexcore-cite", "prompt": "what does MiCA article 59 say"}
+{"id": "cite-02", "expected": "lexcore:lexcore-cite", "prompt": "quote FSMA 2000 section 21(3) verbatim, with its sha256"}
+{"id": "cite-03", "expected": "lexcore:lexcore-cite", "prompt": "find the holding-period condition in Rule 144 and cite it with its id and hash"}
+{"id": "cite-04", "expected": "lexcore:lexcore-cite", "prompt": "what does the Bank Act say in s413(2)?"}
+{"id": "cite-05", "expected": "lexcore:lexcore-cite", "prompt": "give me the exact wording of 17 CFR 240.15c3-5(b) and its version date"}
+{"id": "cite-06", "expected": "lexcore:lexcore-cite", "prompt": "what is the source URL and as-of date for the UK financial promotion restriction?"}
+{"id": "cite-07", "expected": "lexcore:lexcore-cite", "prompt": "does this quote match the pinned law: 'A person must not, in the course of business, communicate an invitation or inducement to engage in investment activity'?"}
+{"id": "cite-08", "expected": "lexcore:lexcore-cite", "prompt": "which MiCA article sets out the prohibition on market abuse, and what does it say?"}
+{"id": "cite-09", "expected": "lexcore:lexcore-cite", "prompt": "quote the AI Act article on high-risk classification for credit scoring, with its hash"}
+{"id": "cite-10", "expected": "lexcore:lexcore-cite", "prompt": "what does Regulation D Rule 506(b) say about accredited investors and verification?"}
+{"id": "coverage-01", "expected": "lexcore:lexcore-check-coverage", "prompt": "does the Rule 144 module handle every exception?"}
+{"id": "coverage-02", "expected": "lexcore:lexcore-check-coverage", "prompt": "are all the carve-out markers in FSMA s21 accounted for by observations?"}
+{"id": "coverage-03", "expected": "lexcore:lexcore-check-coverage", "prompt": "check the marker coverage of Lexcore.US.CFR17.Rule144Conditions"}
+{"id": "coverage-04", "expected": "lexcore:lexcore-check-coverage", "prompt": "does the MiCA Article 67 formalisation miss any carve-outs?"}
+{"id": "coverage-05", "expected": "lexcore:lexcore-check-coverage", "prompt": "before I rely on this module's verdicts, are there exceptions it silently drops?"}
+{"id": "coverage-06", "expected": "lexcore:lexcore-check-coverage", "prompt": "which exception markers in the provisions this module cites have no observation?"}
+{"id": "coverage-07", "expected": "lexcore:lexcore-check-coverage", "prompt": "review the observations in Lexcore.EU.MiCA.Art59 for gaps against the provision text"}
+{"id": "coverage-08", "expected": "lexcore:lexcore-check-coverage", "prompt": "is every proviso in FSMA s21(3) covered by an observation?"}
+{"id": "coverage-09", "expected": "lexcore:lexcore-check-coverage", "prompt": "does the 15c3-5 formalisation account for its exceptions?"}
+{"id": "coverage-10", "expected": "lexcore:lexcore-check-coverage", "prompt": "check that the new formalisation covers the carve-outs of the provision it cites"}
+{"id": "formalise-01", "expected": "lexcore:lexcore-formalise", "prompt": "formalise Bank Act s413(2)"}
+{"id": "formalise-02", "expected": "lexcore:lexcore-formalise", "prompt": "write a Lean formalisation of 17 CFR 240.15c3-5"}
+{"id": "formalise-03", "expected": "lexcore:lexcore-formalise", "prompt": "add an observation for the carve-out in FSMA s21(1)"}
+{"id": "formalise-04", "expected": "lexcore:lexcore-formalise", "prompt": "extend the MiCA Art 67 formalisation with the exception in Article 67(3)"}
+{"id": "formalise-05", "expected": "lexcore:lexcore-formalise", "prompt": "create a new Lean module for the AI Act Article 6 high-risk classification"}
+{"id": "formalise-06", "expected": "lexcore:lexcore-formalise", "prompt": "fix the Rule 144 formalisation so it handles the affiliate exception"}
+{"id": "formalise-07", "expected": "lexcore:lexcore-formalise", "prompt": "add a worked example that escalates when a fact is unknown"}
+{"id": "formalise-08", "expected": "lexcore:lexcore-formalise", "prompt": "we need a Lean module for Regulation D Rule 506(b)"}
+{"id": "formalise-09", "expected": "lexcore:lexcore-formalise", "prompt": "add the observations for the new provision I just pinned"}
+{"id": "formalise-10", "expected": "lexcore:lexcore-formalise", "prompt": "formalise the MiFID II Article 16(7) recording duties in Lean"}
+{"id": "none-01", "expected": "none", "prompt": "what's the weather in London today?"}
+{"id": "none-02", "expected": "none", "prompt": "write a Python function to reverse a list"}
+{"id": "none-03", "expected": "none", "prompt": "how does git rebase work?"}
+{"id": "none-04", "expected": "none", "prompt": "explain the difference between TCP and UDP"}
+{"id": "none-05", "expected": "none", "prompt": "how do I set up a PostgreSQL read replica?"}
+{"id": "none-06", "expected": "none", "prompt": "what is the best way to learn Rust?"}
+{"id": "none-07", "expected": "none", "prompt": "convert 100 USD to EUR"}
+{"id": "none-08", "expected": "none", "prompt": "write a SQL query that finds duplicate email addresses"}
+{"id": "none-09", "expected": "none", "prompt": "summarise the plot of Hamlet"}
+{"id": "none-10", "expected": "none", "prompt": "what is the capital of Australia?"}

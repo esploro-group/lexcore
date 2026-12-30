@@ -193,6 +193,17 @@ Contains public sector information licensed under the Open Government Licence v3
 The same request through `codex exec` with the plugin installed made the same `get_provision`
 call on the `lexcore` server and quoted the same text and hash.
 
+## Skill-triggering eval
+
+Do the skills load for the right requests and not for others?
+[`evals/skill-triggering/prompts.jsonl`](../../evals/skill-triggering/prompts.jsonl) holds 40
+prompts (10 per skill, 10 negatives) and
+[`scripts/eval_skill_triggering.py`](../../scripts/eval_skill_triggering.py) runs each one headless
+with the plugin loaded, recording the `Skill` call and the MCP tools used. The current results
+are in [`evals/skill-triggering/RESULTS.md`](../../evals/skill-triggering/RESULTS.md) with the raw
+records in `results.jsonl`; [`evals/skill-triggering/README.md`](../../evals/skill-triggering/README.md)
+says how to run it locally (it needs an authenticated `claude` CLI, so it is not a CI job).
+
 ## Troubleshooting
 
 | Symptom | Fix |

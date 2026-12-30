@@ -1,6 +1,6 @@
 ---
 name: lexcore-formalise
-description: Write or extend a lexcore Lean 4 formalisation of a pinned provision, following FORMALISATION.md - citations pinned by hash, an observation for every interpretive choice, fail-closed proofs. Use when contributing to the lexcore repository and asked to formalise a section, article or rule, add an exception or observation, or fix a formalisation.
+description: Formalise a financial-regulation provision in Lexcore's Lean 4 library (Lexcore/<JUR>/...): pin citations by sha256, write an observation for every interpretive choice, prove fail-closed theorems, add worked examples. Use when asked to formalise a section, article or rule (FSMA, MiCA, Rule 144, Bank Act, CFR), add or fix a lexcore formalisation or Lean module, add an observation, exception or worked example.
 ---
 
 # Author a formalisation (contributors, inside a lexcore checkout)

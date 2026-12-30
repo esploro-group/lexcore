@@ -15,8 +15,8 @@ server is read-only: it writes nothing, fetches nothing from the network and run
 | Gemini CLI, Antigravity CLI | MCP server | [`gemini mcp add`](#gemini-cli) |
 
 The MCP tools: `get_provision`, `search_provisions`, `list_observations`,
-`check_marker_coverage`, `coverage_summary`, `drift_status` and `diff_versions` (see
-[AGENTS.md](../../AGENTS.md#look-things-up-over-mcp-lexcore-mcp)). The server's instructions
+`check_marker_coverage`, `coverage_summary`, `drift_status`, `verify_refs` and `diff_versions`
+(see [AGENTS.md](../../AGENTS.md#look-things-up-over-mcp-lexcore-mcp)). The server's instructions
 carry the citation rules, so harnesses without skills still get them.
 
 The skills:

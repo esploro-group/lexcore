@@ -15,9 +15,9 @@ Start with `uv run lexcore guide --json` (the stable CLI contract). Never write 
 
 ## Interfaces
 
-- CLI: `lexcore verify | list | export | show | fetch | gen-lean | registry | observations | check-imports | mcp | guide`; data commands take `--json`. Exit codes: 0 ok, 1 check failed, 2 usage, 3 fetch needs a check by hand
+- CLI: `lexcore verify | verify-ref | list | export | show | fetch | gen-lean | registry | observations | check-imports | mcp | guide`; data commands take `--json`. Exit codes: 0 ok, 1 check failed, 2 usage, 3 fetch needs a check by hand
 - Plugin for Claude Code and Codex: `claude plugin marketplace add esploro-group/lexcore`, then `claude plugin install lexcore@lexcore`
-- MCP server (stdio, read-only): `lexcore mcp`; tools get_provision, search_provisions, list_observations, check_marker_coverage, coverage_summary, drift_status
+- MCP server (stdio, read-only): `lexcore mcp`; tools get_provision, search_provisions, list_observations, check_marker_coverage, coverage_summary, drift_status, verify_refs
 - Lean: `import Lexcore.UK.FSMA.S21`, then `#observations Lexcore.UK.FSMA.S21`; provisions are generated under `Lexcore.Corpus.<Source>.<Doc>`
 - Generated data: `index/registry.json` (citations and observations per Lean module), `corpus/MANIFEST.json` (documents, licences, `as_of`, `checked_at`)
 

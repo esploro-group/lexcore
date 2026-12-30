@@ -1,10 +1,12 @@
 """``lexcore`` command line: verify, verify-ref, list, show, fetch, gen-lean, registry,
-observations, check-imports, mcp, guide."""
+observations, eval, check-imports, mcp, guide."""
 
 from __future__ import annotations
 
 import argparse
 import json
+import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -229,6 +231,59 @@ def cmd_registry(a) -> int:
     return 1 if errs else 0
 
 
+_EVAL_RUNNER = """\
+import Lexcore
+import Lexcore.Eval
+open Lean
+
+def main (args : List String) : IO Unit := do
+  match args with
+  | [path] =>
+    let text ← IO.FS.readFile path
+    match Json.parse text with
+    | .error e => IO.eprintln s!"error: facts file is not JSON: {e}"; IO.Process.exit 2
+    | .ok j =>
+      match Lexcore.Eval.envOfJson {module}.pack j with
+      | .error e => IO.eprintln s!"error: {e}"; IO.Process.exit 2
+      | .ok env => IO.println (Lexcore.Eval.report {module}.pack env).compress
+  | _ => IO.eprintln "usage: lexcore eval <module> --facts <file.json>"; IO.Process.exit 2
+"""
+
+
+def cmd_eval(a) -> int:
+    """Evaluate a formalisation's pack on a JSON facts file (compiled Lean is the judge)."""
+    root = _root(a.corpus)
+    reg = registry.load(root)
+    mods = [m.get("module") for m in reg.get("modules", [])]
+    if a.module not in mods:
+        print(
+            f"error: unknown module {a.module!r}: not a formalisation in index/registry.json",
+            file=sys.stderr,
+        )
+        return 1
+    facts = Path(a.facts)
+    if not facts.is_file():
+        print(f"error: no such facts file: {facts}", file=sys.stderr)
+        return 1
+    runner = root / ".lexcore-eval.lean"
+    runner.write_text(_EVAL_RUNNER.replace("{module}", a.module), encoding="utf-8")
+    try:
+        lake = shutil.which("lake") or str(Path.home() / ".elan" / "bin" / "lake")
+        proc = subprocess.run(
+            [lake, "env", "lean", "--run", str(runner), str(facts.resolve())],
+            cwd=root,
+            capture_output=True,
+            text=True,
+        )
+    finally:
+        runner.unlink(missing_ok=True)
+    if proc.stdout.strip():
+        print(proc.stdout.strip())
+    if proc.stderr.strip():
+        print(proc.stderr.strip(), file=sys.stderr)
+    return proc.returncode
+
+
 def cmd_observations(a) -> int:
     root = _root(a.corpus)
     prefix = a.prefix or ""
@@ -338,6 +393,11 @@ def build_parser() -> argparse.ArgumentParser:
         help="output format (default: text)",
     )
     s.set_defaults(func=cmd_observations)
+
+    s = sub.add_parser("eval", help="evaluate a module's pack on a JSON facts file")
+    s.add_argument("module", help="formalisation module, e.g. Lexcore.EU.MiFID2.Art16_7")
+    s.add_argument("--facts", required=True, help="JSON object keyed by fact name")
+    s.set_defaults(func=cmd_eval)
 
     s = sub.add_parser(
         "check-imports", help="every Lean module imported; every corpus module has its header"

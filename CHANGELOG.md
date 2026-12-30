@@ -7,6 +7,12 @@ Lake package, the Python package and the agent plugin. Release tags are `v0.x.y`
 
 ## Unreleased
 
+- Formalise EU MiFID II (Directive 2014/65/EU) Art 16(7), the recording of telephone
+  conversations and electronic communications, as `Lexcore.EU.MiFID2.Art16_7`: seven draft
+  rules (recording, client notification, the telephone-service ban, durable medium for
+  orders through other channels, private equipment, retention and client access) with 17
+  observations. Add `lexcore eval <module> --facts facts.json` and `Lexcore.Eval` to
+  evaluate a pack on a JSON facts file (#188).
 - Add the `lexcore-ref/1` citation-reference schema (`schemas/lexcore-ref-1.json`) and
   `lexcore verify-ref`, which reports each stored reference as `ok`, `changed`, `unknown` or
   `malformed` and exits `0`, `1` or `2` (`2` takes precedence over `1`). Unknown fields are

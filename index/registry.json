@@ -2184,6 +2184,319 @@
     {
       "citations": [
         {
+          "decl": "Lexcore.EU.MiFID2.Art16_7.citations",
+          "id": "eurlex:32014L0065:art4(1)(1)",
+          "provision_sha256": "199696ea8bb06bbfdb45f746f84fbac812728660b5497e61f5d0a1f285d3b9bd",
+          "sha256": "199696ea8bb06bbfdb45f746f84fbac812728660b5497e61f5d0a1f285d3b9bd"
+        },
+        {
+          "decl": "Lexcore.EU.MiFID2.Art16_7.citations",
+          "id": "eurlex:32014L0065:art4(1)(2)",
+          "provision_sha256": "d9f2136d3010eefb46993080ce102f836fd0d325dc3d0aa2cc52b98a2369456f",
+          "sha256": "d9f2136d3010eefb46993080ce102f836fd0d325dc3d0aa2cc52b98a2369456f"
+        },
+        {
+          "decl": "Lexcore.EU.MiFID2.Art16_7.citations",
+          "id": "eurlex:32014L0065:art4(1)(62)",
+          "provision_sha256": "92277479942b7ea8ce80f03b12e826b1bd46acd9ec30c0972e141a6bd0975961",
+          "sha256": "92277479942b7ea8ce80f03b12e826b1bd46acd9ec30c0972e141a6bd0975961"
+        },
+        {
+          "decl": "Lexcore.EU.MiFID2.Art16_7.citations",
+          "id": "eurlex:32014L0065:art16(7)",
+          "provision_sha256": "45a9b04a79956e5bebd855c8b51506a849d16b0bd5a0f6cf4f6ac6ae004291bc",
+          "sha256": "45a9b04a79956e5bebd855c8b51506a849d16b0bd5a0f6cf4f6ac6ae004291bc"
+        }
+      ],
+      "module": "Lexcore.EU.MiFID2.Art16_7",
+      "observations": [
+        {
+          "affects": [
+            "Lexcore.EU.MiFID2.Art16_7.inScope"
+          ],
+          "alternatives": [],
+          "decl": "Lexcore.EU.MiFID2.Art16_7.obsAtLeast",
+          "effect": "`inScope` is the disjunction of the two named categories only.",
+          "id": "eu.mifid2.art16.7.at-least",
+          "interpretation": "\"At least\" makes the two categories a minimum, not a closed list. The model covers only the two categories it names (own-account transactions, client order services); a conversation relating to another service is not in `inScope` and does not fire the recording rule.",
+          "kind": "scope",
+          "provision": "eurlex:32014L0065:art16(7)",
+          "provision_sha256": "45a9b04a79956e5bebd855c8b51506a849d16b0bd5a0f6cf4f6ac6ae004291bc",
+          "quote": "relating to, at least, transactions concluded when dealing on own account",
+          "sha256": "45a9b04a79956e5bebd855c8b51506a849d16b0bd5a0f6cf4f6ac6ae004291bc"
+        },
+        {
+          "affects": [
+            "Lexcore.EU.MiFID2.Art16_7.authorityRequestedExtension"
+          ],
+          "alternatives": [],
+          "decl": "Lexcore.EU.MiFID2.Art16_7.obsAuthority",
+          "effect": "Fact `authorityRequestedExtension`; used by `retentionBreach`.",
+          "id": "eu.mifid2.art16.7.authority-request",
+          "interpretation": "Whether, and for how long, the competent authority requests a longer period is its decision. The model takes it as the fact `authorityRequestedExtension`.",
+          "kind": "discretion",
+          "provision": "eurlex:32014L0065:art16(7)",
+          "provision_sha256": "45a9b04a79956e5bebd855c8b51506a849d16b0bd5a0f6cf4f6ac6ae004291bc",
+          "quote": "where requested by the competent authority",
+          "sha256": "45a9b04a79956e5bebd855c8b51506a849d16b0bd5a0f6cf4f6ac6ae004291bc"
+        },
+        {
+          "affects": [
+            "Lexcore.EU.MiFID2.Art16_7.clientAccessBreach",
+            "Lexcore.EU.MiFID2.Art16_7.recordRequestedByClient",
+            "Lexcore.EU.MiFID2.Art16_7.recordsProvidedOnRequest"
+          ],
+          "alternatives": [],
+          "decl": "Lexcore.EU.MiFID2.Art16_7.obsClientAccess",
+          "effect": "`clientAccessBreach`.",
+          "id": "eu.mifid2.art16.7.client-access",
+          "interpretation": "The records are provided to the client involved when that client asks. Facts `recordRequestedByClient`, `recordsProvidedOnRequest`.",
+          "kind": "scope",
+          "provision": "eurlex:32014L0065:art16(7)",
+          "provision_sha256": "45a9b04a79956e5bebd855c8b51506a849d16b0bd5a0f6cf4f6ac6ae004291bc",
+          "quote": "shall be provided to the client involved upon request",
+          "sha256": "45a9b04a79956e5bebd855c8b51506a849d16b0bd5a0f6cf4f6ac6ae004291bc"
+        },
+        {
+          "affects": [],
+          "alternatives": [],
+          "decl": "Lexcore.EU.MiFID2.Art16_7.obsDelegatedRegulation",
+          "effect": "No condition; the module reads the paragraph's own words only.",
+          "id": "eu.mifid2.art16.7.dr-2017-565-art76",
+          "interpretation": "Delegated Regulation (EU) 2017/565 Art 76 and the national transpositions that give effect to Art 16(7) add detail (the record-keeping arrangements, notification in a durable medium). They are not formalised; the facts of this module stand for what those rules and the authority decide.",
+          "kind": "cross-reference",
+          "provision": "eurlex:32014L0065:art16(7)",
+          "provision_sha256": "45a9b04a79956e5bebd855c8b51506a849d16b0bd5a0f6cf4f6ac6ae004291bc",
+          "quote": "Records shall include the recording of telephone conversations or electronic communications",
+          "sha256": "45a9b04a79956e5bebd855c8b51506a849d16b0bd5a0f6cf4f6ac6ae004291bc"
+        },
+        {
+          "affects": [
+            "Lexcore.EU.MiFID2.Art16_7.inDurableMedium",
+            "Lexcore.EU.MiFID2.Art16_7.durableMediumBreach"
+          ],
+          "alternatives": [],
+          "decl": "Lexcore.EU.MiFID2.Art16_7.obsDurableMedium",
+          "effect": "Fact `inDurableMedium`; `durableMediumBreach`.",
+          "id": "eu.mifid2.art16.7.durable-medium",
+          "interpretation": "\"Durable medium\" is defined in Art 4(1)(62). Its conditions are an input fact `inDurableMedium`. The examples in Art 16(7) (mails, faxes, emails, documentation of client orders made at meetings) and written minutes or notes of a face-to-face conversation are treated as instances of a durable medium, not as a recording.",
+          "kind": "definition-dependency",
+          "provision": "eurlex:32014L0065:art4(1)(62)",
+          "provision_sha256": "92277479942b7ea8ce80f03b12e826b1bd46acd9ec30c0972e141a6bd0975961",
+          "quote": "means any instrument which:",
+          "sha256": "92277479942b7ea8ce80f03b12e826b1bd46acd9ec30c0972e141a6bd0975961"
+        },
+        {
+          "affects": [
+            "Lexcore.EU.MiFID2.Art16_7.firmEquipment",
+            "Lexcore.EU.MiFID2.Art16_7.recordingBreach"
+          ],
+          "alternatives": [],
+          "decl": "Lexcore.EU.MiFID2.Art16_7.obsEquipment",
+          "effect": "Fact `firmEquipment`; `recordingBreach` requires it.",
+          "id": "eu.mifid2.art16.7.equipment",
+          "interpretation": "The recording duty covers conversations made with, sent from or received by equipment the firm provided, or whose use by an employee or contractor it accepted or permitted. A personal device neither provided nor permitted is outside this sentence; it is the subject of the private-equipment duty.",
+          "kind": "scope",
+          "provision": "eurlex:32014L0065:art16(7)",
+          "provision_sha256": "45a9b04a79956e5bebd855c8b51506a849d16b0bd5a0f6cf4f6ac6ae004291bc",
+          "quote": "equipment provided by the investment firm to an employee or contractor or the use of which by an employee or contractor has been accepted or permitted by the investment firm",
+          "sha256": "45a9b04a79956e5bebd855c8b51506a849d16b0bd5a0f6cf4f6ac6ae004291bc"
+        },
+        {
+          "affects": [
+            "Lexcore.EU.MiFID2.Art16_7.recordNeeded",
+            "Lexcore.EU.MiFID2.Art16_7.deletionSuspended",
+            "Lexcore.EU.MiFID2.Art16_7.retentionBreach"
+          ],
+          "alternatives": [],
+          "decl": "Lexcore.EU.MiFID2.Art16_7.obsHold",
+          "effect": "`retentionBreach` includes `recordNeeded` and not `deletionSuspended`.",
+          "id": "eu.mifid2.art16.7.hold",
+          "interpretation": "Art 16(7) states no hold of its own. The facts `recordNeeded` and `deletionSuspended` stand for a retention obligation from another rule (a regulator's or a court's): a record that is needed must not be deleted. The model fires when a record is needed and deletion is not suspended.",
+          "kind": "scope",
+          "provision": "eurlex:32014L0065:art16(7)",
+          "provision_sha256": "45a9b04a79956e5bebd855c8b51506a849d16b0bd5a0f6cf4f6ac6ae004291bc",
+          "quote": "The records kept in accordance with this paragraph shall be provided to the client involved upon request",
+          "sha256": "45a9b04a79956e5bebd855c8b51506a849d16b0bd5a0f6cf4f6ac6ae004291bc"
+        },
+        {
+          "affects": [
+            "Lexcore.EU.MiFID2.Art16_7.inScope",
+            "Lexcore.EU.MiFID2.Art16_7.intendedToResult"
+          ],
+          "alternatives": [],
+          "decl": "Lexcore.EU.MiFID2.Art16_7.obsIntended",
+          "effect": "`inScope` accepts `intendedToResult` as an alternative to `relatesToCoveredService`.",
+          "id": "eu.mifid2.art16.7.intended-to-result",
+          "interpretation": "The second sentence brings a conversation that is intended to result in a transaction or client order service into scope whether or not anything results. `intendedToResult` is the fact for that intention.",
+          "kind": "scope",
+          "provision": "eurlex:32014L0065:art16(7)",
+          "provision_sha256": "45a9b04a79956e5bebd855c8b51506a849d16b0bd5a0f6cf4f6ac6ae004291bc",
+          "quote": "even if those conversations or communications do not result in the conclusion of such transactions",
+          "sha256": "45a9b04a79956e5bebd855c8b51506a849d16b0bd5a0f6cf4f6ac6ae004291bc"
+        },
+        {
+          "affects": [
+            "Lexcore.EU.MiFID2.Art16_7.isInvestmentFirm"
+          ],
+          "alternatives": [],
+          "decl": "Lexcore.EU.MiFID2.Art16_7.obsInvestmentFirm",
+          "effect": "Fact `isInvestmentFirm`; every rule's `applies` is `holds isInvestmentFirm`.",
+          "id": "eu.mifid2.art16.7.investment-firm",
+          "interpretation": "\"Investment firm\" is defined in Art 4(1)(1). The definition, including the option for Member States to extend it to undertakings that are not legal persons and the conditions for natural persons, is a fact `isInvestmentFirm`; every rule in this module applies only to an investment firm.",
+          "kind": "definition-dependency",
+          "provision": "eurlex:32014L0065:art4(1)(1)",
+          "provision_sha256": "199696ea8bb06bbfdb45f746f84fbac812728660b5497e61f5d0a1f285d3b9bd",
+          "quote": "whose regular occupation or business is the provision of one or more investment services to third parties",
+          "sha256": "199696ea8bb06bbfdb45f746f84fbac812728660b5497e61f5d0a1f285d3b9bd"
+        },
+        {
+          "affects": [
+            "Lexcore.EU.MiFID2.Art16_7.telephoneServiceProvided",
+            "Lexcore.EU.MiFID2.Art16_7.serviceRelatesToClientOrders"
+          ],
+          "alternatives": [],
+          "decl": "Lexcore.EU.MiFID2.Art16_7.obsInvestmentServices",
+          "effect": "Facts `telephoneServiceProvided`, `serviceRelatesToClientOrders`.",
+          "id": "eu.mifid2.art16.7.investment-services",
+          "interpretation": "\"Investment services and activities\" is defined in Art 4(1)(2) by reference to Sections A and C of Annex I. The lists are not recodified; whether the firm provides such a service by telephone, and whether it relates to client orders, are facts.",
+          "kind": "definition-dependency",
+          "provision": "eurlex:32014L0065:art4(1)(2)",
+          "provision_sha256": "d9f2136d3010eefb46993080ce102f836fd0d325dc3d0aa2cc52b98a2369456f",
+          "quote": "any of the services and activities listed in Section A of Annex I relating to any of the instruments listed in Section C of Annex I",
+          "sha256": "d9f2136d3010eefb46993080ce102f836fd0d325dc3d0aa2cc52b98a2369456f"
+        },
+        {
+          "affects": [
+            "Lexcore.EU.MiFID2.Art16_7.clientsNotified",
+            "Lexcore.EU.MiFID2.Art16_7.notificationBreach"
+          ],
+          "alternatives": [
+            {
+              "reading": "Every client must be notified separately each time a service is provided.",
+              "rejected_because": "The paragraph says the notification may be made once, before the provision of investment services to new and existing clients."
+            }
+          ],
+          "decl": "Lexcore.EU.MiFID2.Art16_7.obsNotification",
+          "effect": "Fact `clientsNotified`; `notificationBreach` is `fails clientsNotified`.",
+          "id": "eu.mifid2.art16.7.notification-once",
+          "interpretation": "One notification before services are provided can cover new and existing clients; `clientsNotified` is true when that notification has been given. What form the notification takes is not stated and is left to the fact.",
+          "kind": "ambiguity",
+          "provision": "eurlex:32014L0065:art16(7)",
+          "provision_sha256": "45a9b04a79956e5bebd855c8b51506a849d16b0bd5a0f6cf4f6ac6ae004291bc",
+          "quote": "Such a notification may be made once, before the provision of investment services to new and existing clients.",
+          "sha256": "45a9b04a79956e5bebd855c8b51506a849d16b0bd5a0f6cf4f6ac6ae004291bc"
+        },
+        {
+          "affects": [
+            "Lexcore.EU.MiFID2.Art16_7.durableMediumBreach",
+            "Lexcore.EU.MiFID2.Art16_7.orderThroughOtherChannel",
+            "Lexcore.EU.MiFID2.Art16_7.inDurableMedium"
+          ],
+          "alternatives": [],
+          "decl": "Lexcore.EU.MiFID2.Art16_7.obsOtherChannels",
+          "effect": "`durableMediumBreach` = order through another channel and not in a durable medium.",
+          "id": "eu.mifid2.art16.7.other-channels",
+          "interpretation": "Orders through channels other than the telephone are allowed, but the communication must be made in a durable medium. Written minutes or notes of a face-to-face conversation are a durable medium; so recorded, such orders are treated as equivalent to orders received by telephone. The model checks the durable-medium condition only.",
+          "kind": "scope",
+          "provision": "eurlex:32014L0065:art16(7)",
+          "provision_sha256": "45a9b04a79956e5bebd855c8b51506a849d16b0bd5a0f6cf4f6ac6ae004291bc",
+          "quote": "Orders may be placed by clients through other channels, however such communications must be made in a durable medium",
+          "sha256": "45a9b04a79956e5bebd855c8b51506a849d16b0bd5a0f6cf4f6ac6ae004291bc"
+        },
+        {
+          "affects": [
+            "Lexcore.EU.MiFID2.Art16_7.privateEquipmentBreach",
+            "Lexcore.EU.MiFID2.Art16_7.privateEquipmentUsed",
+            "Lexcore.EU.MiFID2.Art16_7.ableToRecordOrCopy",
+            "Lexcore.EU.MiFID2.Art16_7.allReasonableStepsToPrevent"
+          ],
+          "alternatives": [],
+          "decl": "Lexcore.EU.MiFID2.Art16_7.obsPrivateEquipment",
+          "effect": "`privateEquipmentBreach` requires private equipment, inability to record or copy, and no reasonable steps to prevent.",
+          "id": "eu.mifid2.art16.7.private-equipment",
+          "interpretation": "The duty is to take all reasonable steps to prevent the use of privately-owned equipment the firm cannot record or copy; it is not an absolute ban. Facts: `privateEquipmentUsed`, `ableToRecordOrCopy`, `allReasonableStepsToPrevent`.",
+          "kind": "scope",
+          "provision": "eurlex:32014L0065:art16(7)",
+          "provision_sha256": "45a9b04a79956e5bebd855c8b51506a849d16b0bd5a0f6cf4f6ac6ae004291bc",
+          "quote": "shall take all reasonable steps to prevent an employee or contractor from making, sending or receiving relevant telephone conversations and electronic communications on privately-owned equipment which the investment firm is unable to record or copy",
+          "sha256": "45a9b04a79956e5bebd855c8b51506a849d16b0bd5a0f6cf4f6ac6ae004291bc"
+        },
+        {
+          "affects": [
+            "Lexcore.EU.MiFID2.Art16_7.allReasonableStepsToRecord",
+            "Lexcore.EU.MiFID2.Art16_7.recordingBreach"
+          ],
+          "alternatives": [],
+          "decl": "Lexcore.EU.MiFID2.Art16_7.obsReasonableSteps",
+          "effect": "`recordingBreach` requires `fails allReasonableStepsToRecord` (`recording_reasonable_steps`).",
+          "id": "eu.mifid2.art16.7.reasonable-steps",
+          "interpretation": "What steps are reasonable is a judgement for the firm and, in review, a court or the authority. The model makes it a fact, `allReasonableStepsToRecord`, and fires the recording rule only when the firm did not take them: a firm that took all reasonable steps is not in breach because a recording failed.",
+          "kind": "discretion",
+          "provision": "eurlex:32014L0065:art16(7)",
+          "provision_sha256": "45a9b04a79956e5bebd855c8b51506a849d16b0bd5a0f6cf4f6ac6ae004291bc",
+          "quote": "shall take all reasonable steps to record",
+          "sha256": "45a9b04a79956e5bebd855c8b51506a849d16b0bd5a0f6cf4f6ac6ae004291bc"
+        },
+        {
+          "affects": [
+            "Lexcore.EU.MiFID2.Art16_7.recordingBreach",
+            "Lexcore.EU.MiFID2.Art16_7.inScope"
+          ],
+          "alternatives": [
+            {
+              "reading": "Every telephone conversation or electronic communication an employee has on firm equipment is relevant.",
+              "rejected_because": "\"For those purposes\" ties relevance to the recording duty the preceding sentences describe; a private or unrelated call is not a conversation about own-account transactions or client orders."
+            }
+          ],
+          "decl": "Lexcore.EU.MiFID2.Art16_7.obsRelevant",
+          "effect": "The recording rule's breach condition starts from `inScope`, not from equipment alone.",
+          "id": "eu.mifid2.art16.7.relevant-conversations",
+          "interpretation": "\"Relevant\" is not defined. Read with \"for those purposes\" in the same sentence, it is the communications the first two sentences describe: `inScope`. The model does not treat every conversation of an employee as relevant.",
+          "kind": "ambiguity",
+          "provision": "eurlex:32014L0065:art16(7)",
+          "provision_sha256": "45a9b04a79956e5bebd855c8b51506a849d16b0bd5a0f6cf4f6ac6ae004291bc",
+          "quote": "take all reasonable steps to record relevant telephone conversations and electronic communications",
+          "sha256": "45a9b04a79956e5bebd855c8b51506a849d16b0bd5a0f6cf4f6ac6ae004291bc"
+        },
+        {
+          "affects": [
+            "Lexcore.EU.MiFID2.Art16_7.retentionBreach",
+            "Lexcore.EU.MiFID2.Art16_7.retentionMonthsKept",
+            "Lexcore.EU.MiFID2.Art16_7.authorityRequestedExtension"
+          ],
+          "alternatives": [],
+          "decl": "Lexcore.EU.MiFID2.Art16_7.obsRetention",
+          "effect": "`retentionBreach` compares `retentionMonthsKept` with 60, and with 84 under `authorityRequestedExtension`.",
+          "id": "eu.mifid2.art16.7.retention-period",
+          "interpretation": "Five years (60 months) is the minimum period records are kept. Where the competent authority requests, the period may be extended up to seven years (84 months); the model reads 84 as the longest period the authority may require and fires when fewer than 84 months are kept after such a request. When the period begins is not modelled.",
+          "kind": "temporal",
+          "provision": "eurlex:32014L0065:art16(7)",
+          "provision_sha256": "45a9b04a79956e5bebd855c8b51506a849d16b0bd5a0f6cf4f6ac6ae004291bc",
+          "quote": "shall be kept for a period of five years and, where requested by the competent authority, for a period of up to seven years",
+          "sha256": "45a9b04a79956e5bebd855c8b51506a849d16b0bd5a0f6cf4f6ac6ae004291bc"
+        },
+        {
+          "affects": [
+            "Lexcore.EU.MiFID2.Art16_7.telephoneServiceBreach",
+            "Lexcore.EU.MiFID2.Art16_7.serviceRelatesToClientOrders"
+          ],
+          "alternatives": [],
+          "decl": "Lexcore.EU.MiFID2.Art16_7.obsTelephoneService",
+          "effect": "`telephoneServiceBreach` requires `serviceRelatesToClientOrders`.",
+          "id": "eu.mifid2.art16.7.telephone-service-scope",
+          "interpretation": "The ban on serving an unnotified client by telephone applies only where the investment services and activities relate to the reception, transmission and execution of client orders. Telephone services outside that description may be provided to a client not notified in advance.",
+          "kind": "scope",
+          "provision": "eurlex:32014L0065:art16(7)",
+          "provision_sha256": "45a9b04a79956e5bebd855c8b51506a849d16b0bd5a0f6cf4f6ac6ae004291bc",
+          "quote": "where such investment services and activities relate to the reception, transmission and execution of client orders",
+          "sha256": "45a9b04a79956e5bebd855c8b51506a849d16b0bd5a0f6cf4f6ac6ae004291bc"
+        }
+      ]
+    },
+    {
+      "citations": [
+        {
           "decl": "Lexcore.HK.SFO.S114.citations",
           "id": "hkel:en/cap571/section/114(1)",
           "provision_sha256": "523a87cc818f9568da082f2c6d8aba672d82f13ac41cb4b2403d0499d9d04917",

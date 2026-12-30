@@ -12,10 +12,11 @@ Start with `uv run lexcore guide --json` (the stable CLI contract). Never write 
 - [SEMANTICS.md](https://github.com/esploro-group/lexcore/blob/main/SEMANTICS.md): the contract: corpus format, hash rule, three-valued conditions, defeasible rules, pack verdicts
 - [register/README.md](https://github.com/esploro-group/lexcore/blob/main/register/README.md): the jurisdiction register and phased roadmap
 - [docs/integrations/agent-harnesses.md](https://github.com/esploro-group/lexcore/blob/main/docs/integrations/agent-harnesses.md): the Claude Code and Codex plugin, and MCP setup for Cursor and Gemini CLI
+- [docs/integrations/facts-eval.md](https://github.com/esploro-group/lexcore/blob/main/docs/integrations/facts-eval.md): evaluating a formalisation on a JSON facts file with `lexcore eval`
 
 ## Interfaces
 
-- CLI: `lexcore verify | list | export | show | fetch | gen-lean | registry | observations | check-imports | mcp | guide`; data commands take `--json`. Exit codes: 0 ok, 1 check failed, 2 usage, 3 fetch needs a check by hand
+- CLI: `lexcore verify | list | export | show | fetch | gen-lean | registry | observations | eval | check-imports | mcp | guide`; data commands take `--json`. Exit codes: 0 ok, 1 check failed, 2 usage, 3 fetch needs a check by hand
 - Plugin for Claude Code and Codex: `claude plugin marketplace add esploro-group/lexcore`, then `claude plugin install lexcore@lexcore`
 - MCP server (stdio, read-only): `lexcore mcp`; tools get_provision, search_provisions, list_observations, check_marker_coverage, coverage_summary, drift_status
 - Lean: `import Lexcore.UK.FSMA.S21`, then `#observations Lexcore.UK.FSMA.S21`; provisions are generated under `Lexcore.Corpus.<Source>.<Doc>`

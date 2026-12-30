@@ -93,6 +93,13 @@ GUIDE: dict[str, Any] = {
             "does": "Print the observations recorded in the registry as text or Markdown.",
         },
         {
+            "name": "eval",
+            "usage": "lexcore eval <module> --facts facts.json",
+            "does": "Evaluate a formalisation's pack on a JSON object keyed by fact name (a fact "
+            "left out stays unknown) and print the verdict, the rule findings and the unapproved "
+            "rules as JSON. Needs lake build.",
+        },
+        {
             "name": "check-imports",
             "usage": "lexcore check-imports",
             "does": "Check that every Lean file under Lexcore/ is imported from Lexcore.lean, and "

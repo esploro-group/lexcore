@@ -1,0 +1,22 @@
+{
+  "firm.investment_firm": true,
+  "communication.telephone": true,
+  "communication.electronic": false,
+  "business.own_account_transaction": false,
+  "business.client_order_service": true,
+  "business.intended_covered_business": false,
+  "equipment.firm_provided_or_permitted": true,
+  "recording.communication_recorded": true,
+  "recording.all_reasonable_steps": true,
+  "client.is_client": true,
+  "client.notified": true,
+  "private_equipment.unrecordable_use": false,
+  "private_equipment.all_reasonable_steps_to_prevent": true,
+  "order.other_channel": false,
+  "order.durable_medium": false,
+  "records.client_requested": false,
+  "records.provided": true,
+  "retention.base_years": 5,
+  "retention.extension_years": 7,
+  "retention.hold_suspends_deletion": true
+}

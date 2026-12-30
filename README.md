@@ -145,6 +145,9 @@ Formalisations so far:
   MiCA's restriction on offering asset-referenced tokens, the crypto-asset service provider
   authorisation requirement, and CASP prudential minimums (Annex IV classes and the overheads
   test), with the Art 143 transitional regimes.
+- [`Lexcore/EU/MiFID2/Art16_7.lean`](Lexcore/EU/MiFID2/Art16_7.lean): MiFID II Article 16(7)
+  recording, notification, telephone-service, private-equipment, durable-medium, client-access
+  and retention duties, with a [JSON facts-file evaluator](docs/integrations/mifid2-art16-7.md).
 - [`Lexcore/EU/AIAct/Art6.lean`](Lexcore/EU/AIAct/Art6.lean): AI Act high-risk classification
   for Annex III point 5(b)-(c) (creditworthiness and insurance pricing) with the Art 6(3)
   derogation and its profiling limit.

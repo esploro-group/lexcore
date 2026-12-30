@@ -7,6 +7,10 @@ Lake package, the Python package and the agent plugin. Release tags are `v0.x.y`
 
 ## Unreleased
 
+- Formalise MiFID II Article 16(7) recording, notification, telephone-service, private-equipment,
+  durable-medium, client-access and retention duties in `Lexcore/EU/MiFID2/Art16_7.lean`, with
+  observations and a JSON facts-file evaluator documented in
+  [`docs/integrations/mifid2-art16-7.md`](docs/integrations/mifid2-art16-7.md) (#188).
 - Register four EU, UK and US recording and record-keeping sources for voicegate and refresh the coverage counts (#187).
 
 - Add the `lexcore-ref/1` citation-reference schema (`schemas/lexcore-ref-1.json`) and

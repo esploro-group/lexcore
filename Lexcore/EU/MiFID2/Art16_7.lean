@@ -210,7 +210,7 @@ def notificationRule : Rule where
   applies := .all [
     holds telephoneCommunication,
     holds client,
-    .any [holds clientOrderService, holds intendedCoveredBusiness]
+    coveredBusiness
   ]
   violated := .not (holds clientNotified)
   exceptions := []
@@ -418,12 +418,12 @@ def pack : Pack where
   provision := Celex32014L0065.art16_7
   sha256 := "45a9b04a79956e5bebd855c8b51506a849d16b0bd5a0f6cf4f6ac6ae004291bc"
   quote := "An investment firm shall notify new and existing clients that telephone communications or conversations between the investment firm and its clients that result or may result in transactions will be recorded."
-  interpretation := "The fact `clientNotified` means the new or existing client has been given the required notice in advance, including a valid notice given once before the provision of investment services. The model does not require notice for each call or each year. Within the pack, the duty is applied to telephone communications with clients concerning client order services or intended covered business, the client-facing business the notification sentence describes."
+  interpretation := "The fact `clientNotified` means the new or existing client has been given the required notice in advance, including a valid notice given once before the provision of investment services. The model does not require notice for each call or each year. Within the pack, the duty is applied to telephone communications with clients concerning covered business: a concluded own-account transaction, a client order service, or intended covered business. The notification sentence says 'transactions' without limiting them to client order services, so a concluded own-account transaction with a client can trigger the duty."
   alternatives := [
     { reading := "Require notice before each telephone conversation."
       rejectedBecause := "The paragraph permits a single notification given before the provision of investment services to new and existing clients." }]
-  effect := "`clientNotified` is the violation condition of `notificationRule`."
-  affects := [``client, ``clientNotified, ``notificationRule]
+  effect := "`notificationRule` applies to telephone communication with a client and `coveredBusiness`; `clientNotified` is its violation condition."
+  affects := [``client, ``clientNotified, ``coveredBusiness, ``ownAccountTransaction, ``notificationRule]
 
 /-- The telephone-service prohibition is separate from the general notification duty. -/
 @[observation] def obsTelephoneBan : Observation where
@@ -650,6 +650,14 @@ def exEscalate : Env :=
     (13, false), (14, false), (15, false), (16, true), (19, true)
   ] [] [(18, 7)]
 
+/-- A concluded own-account transaction with an unnotified client: `violation`. -/
+def exOwnAccountUnnotified : Env :=
+  Env.ofLists [
+    (0, true), (1, true), (2, false), (3, true), (4, false), (5, false), (6, true),
+    (7, true), (8, true), (9, true), (10, false), (11, false), (12, true),
+    (13, false), (14, false), (15, false), (16, true), (19, true)
+  ] [] [(17, 5), (18, 7)]
+
 /-- The compliant example reaches `compliant`. -/
 theorem exCompliant_compliant : pack.verdict exCompliant = .compliant := by decide
 
@@ -658,5 +666,9 @@ theorem exViolation_violation : pack.verdict exViolation = .violation := by deci
 
 /-- The missing-retention example reaches `escalate`. -/
 theorem exEscalate_escalate : pack.verdict exEscalate = .escalate := by decide
+
+/-- An unnotified client on a concluded own-account transaction triggers notification. -/
+theorem exOwnAccountUnnotified_violation :
+    pack.verdict exOwnAccountUnnotified = .violation := by decide
 
 end Lexcore.EU.MiFID2.Art16_7

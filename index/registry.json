@@ -2439,6 +2439,8 @@
           "affects": [
             "Lexcore.EU.MiFID2.Art16_7.client",
             "Lexcore.EU.MiFID2.Art16_7.clientNotified",
+            "Lexcore.EU.MiFID2.Art16_7.coveredBusiness",
+            "Lexcore.EU.MiFID2.Art16_7.ownAccountTransaction",
             "Lexcore.EU.MiFID2.Art16_7.notificationRule"
           ],
           "alternatives": [
@@ -2448,9 +2450,9 @@
             }
           ],
           "decl": "Lexcore.EU.MiFID2.Art16_7.obsNotification",
-          "effect": "`clientNotified` is the violation condition of `notificationRule`.",
+          "effect": "`notificationRule` applies to telephone communication with a client and `coveredBusiness`; `clientNotified` is its violation condition.",
           "id": "eu.mifid2.art16_7.notification",
-          "interpretation": "The fact `clientNotified` means the new or existing client has been given the required notice in advance, including a valid notice given once before the provision of investment services. The model does not require notice for each call or each year. Within the pack, the duty is applied to telephone communications with clients concerning client order services or intended covered business, the client-facing business the notification sentence describes.",
+          "interpretation": "The fact `clientNotified` means the new or existing client has been given the required notice in advance, including a valid notice given once before the provision of investment services. The model does not require notice for each call or each year. Within the pack, the duty is applied to telephone communications with clients concerning covered business: a concluded own-account transaction, a client order service, or intended covered business. The notification sentence says 'transactions' without limiting them to client order services, so a concluded own-account transaction with a client can trigger the duty.",
           "kind": "temporal",
           "provision": "eurlex:32014L0065:art16(7)",
           "provision_sha256": "45a9b04a79956e5bebd855c8b51506a849d16b0bd5a0f6cf4f6ac6ae004291bc",

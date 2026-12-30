@@ -115,6 +115,18 @@ instruments:
     formalisation_value: medium
     verified: opened
     notes: "Directive: requires national transposition (see de, fr, it files). Art. 24 information and marketing communications. Delegated Regulation (EU) 2017/565 holds the detailed conduct and outsourcing rules. In the corpus: corpus/eurlex/32014L0065.jsonl (CELEX 32014L0065, consolidated 02014L0065-20260606, retrieved 2026-12-28)."
+  - id: eu-mifid2-dr2017-565
+    title: "Commission Delegated Regulation (EU) 2017/565 supplementing MiFID II"
+    domain: [securities]
+    issuer: European Commission
+    type: regulation
+    binding: true
+    url: "https://eur-lex.europa.eu/eli/reg_del/2017/565/oj"
+    as_at: "2026-12"
+    machine_readable: true
+    formalisation_value: high
+    verified: seen
+    notes: "Voicegate needs Article 76 on recording telephone conversations and electronic communications."
   - id: eu-mifid2-rts6
     title: "Commission Delegated Regulation (EU) 2017/589 (MiFID II RTS 6 on algorithmic trading)"
     domain: [securities]

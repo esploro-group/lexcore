@@ -120,6 +120,18 @@ instruments:
     formalisation_value: high
     verified: seen
     notes: "Fair, clear and not misleading rule (COBS 4.2.1R) and specific content rules. COBS 4.12A covers cryptoasset promotions (risk warnings, 24-hour cooling off, appropriateness). Handbook licence: see text_licence.notes (OGL v3.0 grant, reuse unclear; hash-only)."
+  - id: gb-fca-cobs11-8
+    title: "FCA Handbook COBS 11.8: Recording of telephone conversations and electronic communications"
+    domain: [securities]
+    issuer: FCA
+    type: regulation
+    binding: true
+    url: "https://www.handbook.fca.org.uk/handbook/COBS/11/8.html"
+    as_at: "2026-12"
+    machine_readable: false
+    formalisation_value: high
+    verified: seen
+    notes: "Voicegate recording and retention presets. Pin hashes only under the current Handbook licence notes."
   - id: gb-fca-prin2a
     title: "FCA Handbook PRIN 2A: Consumer Duty"
     domain: [consumer]

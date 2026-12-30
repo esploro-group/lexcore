@@ -37,11 +37,11 @@ domain counts add up to more than the total.
 
 | Jurisdiction | Code | Tier | AI/model | Outsourcing/ICT | Op-res/incidents | Data/ADM | Consumer/finprom | Securities | Crypto | AML/KYC | Accountability | Total | Opened / seen / unverified | Store text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| European Union | `eu` | 1 | 4 | 4 | 1 | 3 | 7 | 4 | 3 | 2 | 1 | 13 | 13 / 0 / 0 | yes |
+| European Union | `eu` | 1 | 4 | 4 | 1 | 3 | 7 | 7 | 3 | 2 | 1 | 16 | 15 / 1 / 0 | yes |
 | India | `in` | 1 | 2 | 2 | 2 | 3 | 2 | 2 | 1 | 2 | 1 | 11 | 4 / 4 / 3 | yes |
 | Singapore | `sg` | 1 | 1 | 3 | 2 | 1 | 3 | 1 | 3 | 3 | 1 | 10 | 5 / 1 / 4 | yes |
-| United Kingdom | `gb` | 1 | 2 | 3 | 3 | 2 | 4 | 2 | 5 | 1 | 2 | 13 | 9 / 4 / 0 | yes |
-| United States | `us` | 1 | 2 | 1 | 1 | 2 | 6 | 10 | 1 | 2 | - | 18 | 15 / 3 / 0 | yes |
+| United Kingdom | `gb` | 1 | 2 | 3 | 3 | 2 | 4 | 3 | 5 | 1 | 2 | 14 | 9 / 5 / 0 | yes |
+| United States | `us` | 1 | 2 | 1 | 1 | 2 | 6 | 12 | 1 | 2 | - | 20 | 17 / 3 / 0 | yes |
 | Australia | `au` | 2 | 2 | 2 | 3 | 1 | 4 | 1 | 5 | 2 | 1 | 12 | 11 / 0 / 1 | yes |
 | Canada | `ca` | 2 | 1 | 3 | 3 | 1 | 1 | 1 | 2 | 2 | 2 | 11 | 10 / 0 / 1 | yes |
 | France | `fr` | 2 | 3 | 1 | 2 | 1 | 3 | 2 | 4 | 1 | 2 | 8 | 0 / 3 / 5 | yes |
@@ -62,7 +62,7 @@ domain counts add up to more than the total.
 | South Africa | `za` | 3 | 2 | 2 | 3 | 1 | 3 | 1 | 2 | 1 | 1 | 8 | 2 / 1 / 5 | yes |
 | Türkiye | `tr` | 3 | 1 | 2 | 1 | 1 | 3 | 1 | 3 | 1 | 1 | 8 | 6 / 1 / 1 | yes |
 | United Arab Emirates | `ae` | 3 | 1 | 2 | - | 1 | 4 | 2 | 5 | 1 | 2 | 8 | 1 / 2 / 5 | unclear |
-| **All (25)** | | | **49** | **57** | **43** | **38** | **86** | **51** | **60** | **40** | **29** | **252** | **138 / 47 / 67** | |
+| **All (25)** | | | **49** | **57** | **43** | **38** | **86** | **61** | **60** | **40** | **29** | **262** | **148 / 50 / 64** | |
 
 Gaps worth knowing about:
 

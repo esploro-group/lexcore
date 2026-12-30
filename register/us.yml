@@ -144,6 +144,30 @@ instruments:
       Sections 40.1, 40.2, 40.3 and 40.11 pinned from GovInfo eCFR bulk XML on 2026-12-28.
       The final rule adopted on 4 December 2026 amends 40.11
       (91 FR 80761, published 9 December 2026). Re-check after the effective date and re-pin separately.
+  - id: us-sea-17a-4
+    title: "Exchange Act Rule 17a-4 (17 CFR 240.17a-4)"
+    domain: [securities]
+    issuer: SEC
+    type: regulation
+    binding: true
+    url: "https://www.ecfr.gov/current/title-17/section-240.17a-4"
+    as_at: "2026-12"
+    machine_readable: true
+    formalisation_value: high
+    verified: opened
+    notes: "Broker-dealer record preservation. Identify the relevant communications records for voicegate when pinning."
+  - id: us-cftc-1-31-1-35
+    title: "Regulatory records and transaction records (17 CFR 1.31 and 1.35)"
+    domain: [securities]
+    issuer: CFTC
+    type: regulation
+    binding: true
+    url: "https://www.ecfr.gov/current/title-17/section-1.31"
+    as_at: "2026-12"
+    machine_readable: true
+    formalisation_value: high
+    verified: opened
+    notes: "Pair retention and production in section 1.31 with the transaction and communications records in section 1.35 (https://www.ecfr.gov/current/title-17/section-1.35)."
   - id: us-cftc-part38
     title: "Designated Contract Markets (17 CFR Part 38)"
     domain: [securities]

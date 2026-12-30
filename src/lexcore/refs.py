@@ -112,3 +112,14 @@ def verify_refs(corpus_dir: Path | str, text: str) -> list[RefResult]:
             continue
         results.append(_check(lineno, ref, corpus, entries))
     return results
+
+
+def report(results: list[RefResult]) -> dict:
+    """Build the JSON report (results and summary) for verified references."""
+    counts = {status: 0 for status in ("ok", "changed", "unknown", "malformed")}
+    for result in results:
+        counts[result.status] += 1
+    return {
+        "results": [result.as_dict() for result in results],
+        "summary": counts,
+    }

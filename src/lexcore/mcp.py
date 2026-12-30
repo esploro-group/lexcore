@@ -20,6 +20,7 @@ from typing import Any, TextIO
 
 from . import __version__, registry
 from .lookup import Lookup
+from .refs import report, verify_refs
 
 PROTOCOL_VERSIONS = ("2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05")
 
@@ -139,6 +140,21 @@ TOOLS: list[dict] = [
         ),
         "inputSchema": _schema({"days": _INT}),
     },
+    {
+        "name": "verify_refs",
+        "title": "Verify stored citation references (lexcore-ref/1)",
+        "description": (
+            "Check stored lexcore-ref/1 citation references against the corpus. 'references' "
+            "is one JSON object or JSON Lines, each with required id and sha256 (64 lowercase "
+            "hex characters) and optional schema (lexcore-ref/1), doc, as_of, content_digest, "
+            "source_url and licence. Returns each reference as ok (id in the corpus and sha256 "
+            "matches), changed (sha256 differs), unknown (id not in the corpus) or malformed "
+            "(with line and reason), plus a summary; the result has the same shape as "
+            "'lexcore verify-ref --json'. Unknown fields are ignored. Never returns provision "
+            "text."
+        ),
+        "inputSchema": _schema({"references": _STR}, ("references",)),
+    },
 ]
 
 for _t in TOOLS:
@@ -239,6 +255,12 @@ class Server:
 
     def tool_drift_status(self, days: int = 30) -> dict:
         return self.lookup.drift_status(days)
+
+    def tool_verify_refs(self, references: str) -> dict:
+        results = verify_refs(self.corpus, references)
+        if not results:
+            raise ToolError("no references")
+        return report(results)
 
     # -- resources --------------------------------------------------------------------------
 

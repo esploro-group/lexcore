@@ -11,8 +11,10 @@ Lake package, the Python package and the agent plugin. Release tags are `v0.x.y`
   durable-medium, client-access and retention duties in `Lexcore/EU/MiFID2/Art16_7.lean`, with
   observations and a JSON facts-file evaluator documented in
   [`docs/integrations/mifid2-art16-7.md`](docs/integrations/mifid2-art16-7.md) (#188).
+- Add the read-only MCP tool `verify_refs`, which checks `lexcore-ref/1` references and returns
+  the same report as `lexcore verify-ref --json` because it uses the same code. `llms.txt` now
+  lists `verify-ref` in the CLI commands (#111).
 - Register four EU, UK and US recording and record-keeping sources for voicegate and refresh the coverage counts (#187).
-
 - Add the `lexcore-ref/1` citation-reference schema (`schemas/lexcore-ref-1.json`) and
   `lexcore verify-ref`, which reports each stored reference as `ok`, `changed`, `unknown` or
   `malformed` and exits `0`, `1` or `2` (`2` takes precedence over `1`). Unknown fields are

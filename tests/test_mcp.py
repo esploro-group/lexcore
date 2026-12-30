@@ -2,6 +2,7 @@ import io
 import json
 
 from lexcore import registry
+from lexcore.cli import main
 from lexcore.lookup import Lookup
 from lexcore.mcp import TOOLS, Server
 
@@ -49,6 +50,7 @@ def test_handshake_and_tools_are_read_only():
         "check_marker_coverage",
         "coverage_summary",
         "drift_status",
+        "verify_refs",
     }
     assert all(t["annotations"]["readOnlyHint"] for t in TOOLS)
 
@@ -339,3 +341,35 @@ def test_diff_versions_single_withheld_version():
     rec = lk.diff_versions("test:1")
     assert rec["single_version"] is True and rec["diff"] is None
     assert rec["from"]["text"] is None and "withheld" in rec["note"]
+
+
+def test_verify_refs_tool_returns_the_same_report_as_the_cli(tmp_path, capsys):
+    ok_id = "ecfr:17-CFR-230.144"
+    ok_sha = "a6bdef99d93193d6e28e45be2c27108f4fc97bec2e9eee1bedf6c53be04954fd"
+    text = (
+        "\n".join(
+            [
+                json.dumps({"id": ok_id, "sha256": ok_sha}),
+                json.dumps({"id": ok_id, "sha256": "0" * 64}),
+                "{not json",
+            ]
+        )
+        + "\n"
+    )
+
+    (r,) = rpc(call("verify_refs", references=text))
+    report = r["result"]["structuredContent"]
+
+    path = tmp_path / "refs.jsonl"
+    path.write_text(text, encoding="utf-8")
+    assert main(["--corpus", str(CORPUS), "verify-ref", str(path), "--json"]) == 2
+    cli_report = json.loads(capsys.readouterr().out)
+
+    assert report == cli_report
+    assert report["summary"] == {"ok": 1, "changed": 1, "unknown": 0, "malformed": 1}
+
+
+def test_verify_refs_tool_without_references_is_a_tool_error():
+    (r,) = rpc(call("verify_refs", references=""))
+    assert r["result"]["isError"] is True
+    assert "no references" in r["result"]["content"][0]["text"]

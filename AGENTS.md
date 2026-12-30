@@ -40,6 +40,7 @@ codex mcp add lexcore -- uv run --project /path/to/lexcore lexcore mcp
 | `check_marker_coverage` | every carve-out marker in the provisions a module pins, with the observations that may account for it |
 | `coverage_summary` | per jurisdiction: documents, provisions, modules, observations, register tier |
 | `drift_status` | `as_of`, `checked_at` and staleness of each document |
+| `verify_refs` | check `lexcore-ref/1` references (one JSON object or JSON Lines): each as `ok`, `changed`, `unknown` or `malformed` and a summary, the same as `lexcore verify-ref --json` |
 
 The Claude Code and Codex plugin in this repository (`.claude-plugin/`, `.mcp.json`, `skills/`)
 installs this server with three skills: cite a provision, check marker coverage, and author a

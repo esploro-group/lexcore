@@ -7,6 +7,9 @@ Lake package, the Python package and the agent plugin. Release tags are `v0.x.y`
 
 ## Unreleased
 
+- Add the read-only MCP tool `verify_refs`, which checks `lexcore-ref/1` references and returns
+  the same report as `lexcore verify-ref --json` because it uses the same code. `llms.txt` now
+  lists `verify-ref` in the CLI commands (#111).
 - Add the `lexcore-ref/1` citation-reference schema (`schemas/lexcore-ref-1.json`) and
   `lexcore verify-ref`, which reports each stored reference as `ok`, `changed`, `unknown` or
   `malformed` and exits `0`, `1` or `2` (`2` takes precedence over `1`). Unknown fields are

@@ -1,11 +1,12 @@
 """eCFR connector (US Code of Federal Regulations; public domain).
 
-Content: eCFR's XML (GPO "DIV8" section markup). The versioner API's ``/full/`` endpoint is the
-natural source but ``www.ecfr.gov/robots.txt`` disallows ``/api/versioner/v1/full/`` for all user
+Content: eCFR XML (GPO DIV8 sections and DIV9 part appendices). The versioner API's
+``/full/`` endpoint is the natural source, but
+``www.ecfr.gov/robots.txt`` disallows ``/api/versioner/v1/full/`` for all user
 agents, so by default we read the same daily eCFR XML from the GovInfo bulk-data repository
 (``govinfo.gov/bulkdata/ECFR/title-N/ECFR-titleN.xml``, robots-permitted) and use the versioner
 ``/versions/`` endpoint (permitted) only for version dates. If robots ever permits ``/full/``,
-the connector uses it, which also enables historical ``as_of`` dates.
+sections can also use historical ``as_of`` dates. Appendices use current bulk XML only.
 
 Segmentation goes to paragraph level. CFR paragraphs are a flat list of ``<P>`` elements whose
 hierarchy is implied by their labels: (a) > (1) > (i) > (A) > (<I>1</I>) > (<I>i</I>). Ambiguous
@@ -19,6 +20,7 @@ import re
 from collections import Counter
 from dataclasses import dataclass
 from datetime import date
+from urllib.parse import quote
 
 from lxml import etree
 
@@ -27,7 +29,7 @@ from ..markers import RefHit
 from ..normalize import slugify
 
 LICENCE = "public-domain"
-VERSIONS_URL = "https://www.ecfr.gov/api/versioner/v1/versions/title-{title}.json?section={section}"
+VERSIONS_URL = "https://www.ecfr.gov/api/versioner/v1/versions/title-{title}.json"
 FULL_URL = "https://www.ecfr.gov/api/versioner/v1/full/{date}/title-{title}.xml?section={section}"
 BULK_URL = "https://www.govinfo.gov/bulkdata/ECFR/title-{title}/ECFR-title{title}.xml"
 SECTION_URL = "https://www.ecfr.gov/current/title-{title}/section-{section}"
@@ -36,11 +38,16 @@ ITALIC_TAGS = {"I", "E"}  # <E T="03"> is italic in GPO markup; <E T="01"> etc. 
 SKIP_TAGS = {"HEAD", "CITA", "EDNOTE", "SECAUTH", "AUTH", "SOURCE", "APPRO", "EFFDNOT", "FTNT"}
 _O, _C = "\x01", "\x02"  # italic open/close sentinels inside flattened paragraph text
 
+_APPENDIX_DOC = re.compile(r"\s*(\d+)\s*CFR\s+Part\s+(\d+)\s+Appendix\s+([A-Z0-9]+)\s*", re.I)
+
 
 def parse_doc(doc: str) -> tuple[str, str]:
     m = re.fullmatch(r"\s*(\d+)\s*CFR\s*(?:§\s*)?([\w.\-()]+)\s*", doc, re.I)
     if not m:
-        raise ValueError(f"expected an eCFR doc like '17 CFR 240.15l-1', got {doc!r}")
+        raise ValueError(
+            f"expected a section like '17 CFR 240.15l-1' or a part-qualified appendix "
+            f"like '17 CFR Part 38 Appendix C', got {doc!r}"
+        )
     return m.group(1), m.group(2)
 
 
@@ -268,8 +275,10 @@ def _target_path(target: str, known_paths: set[tuple[str, ...]]) -> tuple[str, .
     return path if path else (() if not labels else None)
 
 
-def segment_section(div, title: str, as_of: str, source_url: str) -> list[Draft]:
-    section = re.sub(r"^§+\s*", "", div.get("N", "")).strip()
+def segment_section(
+    div, title: str, as_of: str, source_url: str, *, root_key: str | None = None
+) -> list[Draft]:
+    section = root_key or re.sub(r"^§+\s*", "", div.get("N", "")).strip()
     head_el = div.find("HEAD")
     sec_heading = ""
     if head_el is not None:
@@ -595,9 +604,21 @@ class EcfrResolver(Resolver):
 _BULK_CACHE: dict[str, object] = {}
 
 
-def _versions(fetcher, title: str, section: str) -> list[dict]:
-    resp = fetcher.get(VERSIONS_URL.format(title=title, section=section), accept="application/json")
+def _versions(fetcher, title: str, query: str) -> list[dict]:
+    resp = fetcher.get(f"{VERSIONS_URL.format(title=title)}?{query}", accept="application/json")
     return json.loads(resp.content)["content_versions"]
+
+
+def _bulk_xml(fetcher, title: str):
+    url = BULK_URL.format(title=title)
+    resp = fetcher.get(url, accept="application/xml")
+    key = f"{url}|{resp.retrieved_at}"
+    tree = _BULK_CACHE.get(key)
+    if tree is None:
+        tree = etree.fromstring(resp.content, etree.XMLParser(huge_tree=True, recover=True))
+        _BULK_CACHE.clear()
+        _BULK_CACHE[key] = tree
+    return tree, resp
 
 
 def _find_section(tree, section: str):
@@ -608,9 +629,65 @@ def _find_section(tree, section: str):
     return None
 
 
+def _ingest_appendix(
+    fetcher, title: str, part: str, label: str, as_of: date | None
+) -> tuple[list[dict], DocMeta]:
+    name = f"Appendix {label}"
+    doc = f"{title} CFR Part {part} {name}"
+    identifier = f"{name} to Part {part}"
+    versions = [
+        v
+        for v in _versions(fetcher, title, f"part={part}")
+        if v.get("type") == "appendix"
+        and v.get("title") == title
+        and v.get("part") == part
+        and not v.get("subpart")
+        and v.get("identifier") == identifier
+    ]
+    if not versions or any(not v.get("date") for v in versions):
+        raise LookupError(f"missing eCFR appendix version date for {doc}")
+    # Bulk XML has only today's text. Never pair it with an earlier or removed version.
+    latest = max(v["date"] for v in versions)
+    if any(v.get("removed") for v in versions if v["date"] == latest):
+        raise LookupError(f"{doc} was removed on {latest}")
+    if as_of is not None and as_of.isoformat() < latest:
+        raise LookupError(f"{doc} as of {as_of}: only the current version ({latest}) is available")
+
+    tree, resp = _bulk_xml(fetcher, title)
+    matches = tree.xpath(
+        "//*[@TYPE='PART' and @N=$part]/*[@TYPE='APPENDIX' and @N=$name]",
+        part=part,
+        name=name,
+    )
+    if len(matches) != 1:
+        raise LookupError(f"expected one direct match for {doc} in eCFR XML, found {len(matches)}")
+    div = matches[0]
+    if not any(plain(flatten(p)) for p in div.iter("P", "FP")):
+        raise LookupError(f"{doc} has no text paragraphs in eCFR XML")
+
+    meta = DocMeta(
+        source="ecfr",
+        doc=doc,
+        as_of=latest,
+        retrieved_at=resp.retrieved_at,
+        licence=LICENCE,
+        notes=[f"content from {resp.final_url}"],
+    )
+    url = f"https://www.ecfr.gov/current/title-{title}/part-{part}/appendix-{quote(identifier)}"
+    key = f"{part}-app{label}"
+    drafts = segment_section(div, title, latest, url, root_key=key)
+    return finalize(drafts, meta, EcfrResolver(title, key)), meta
+
+
 def ingest(doc: str, *, as_of: date | None = None, fetcher) -> tuple[list[dict], DocMeta]:
+    if match := _APPENDIX_DOC.fullmatch(doc):
+        title, part, label = match.groups()
+        return _ingest_appendix(fetcher, title, part, label.upper(), as_of)
+
     title, section = parse_doc(doc)
-    versions = [v for v in _versions(fetcher, title, section) if v.get("identifier") == section]
+    versions = [
+        v for v in _versions(fetcher, title, f"section={section}") if v.get("identifier") == section
+    ]
     if not versions:
         raise LookupError(f"eCFR has no versions for {doc}")
     dated = sorted({v["date"] for v in versions if not v.get("removed")})
@@ -635,14 +712,7 @@ def ingest(doc: str, *, as_of: date | None = None, fetcher) -> tuple[list[dict],
                 f"{doc} as of {as_of}: historical eCFR text needs /api/versioner/v1/full/, which "
                 f"ecfr.gov robots.txt disallows; only the current version ({latest}) is available"
             )
-        url = BULK_URL.format(title=title)
-        resp = fetcher.get(url, accept="application/xml")
-        key = f"{url}|{resp.retrieved_at}"
-        tree = _BULK_CACHE.get(key)
-        if tree is None:
-            tree = etree.fromstring(resp.content, etree.XMLParser(huge_tree=True, recover=True))
-            _BULK_CACHE.clear()
-            _BULK_CACHE[key] = tree
+        tree, resp = _bulk_xml(fetcher, title)
         div = _find_section(tree, section)
         source_url = SECTION_URL.format(title=title, section=section)
     if div is None:

@@ -106,6 +106,12 @@ def test_appendix_requires_own_version(fetcher):
         ecfr.ingest(DOC, fetcher=fetcher)
 
 
+def test_undated_appendix_does_not_use_the_part_date(fetcher):
+    fetcher.versions = [dict(VERSION, date=None), dict(VERSION, type="part", identifier="38")]
+    with pytest.raises(LookupError, match="Appendix C"):
+        ecfr.ingest(DOC, fetcher=fetcher)
+
+
 def test_removed_appendix_does_not_reuse_earlier_date(fetcher):
     fetcher.versions.append(dict(VERSION, date="2021-01-01", removed=True))
     with pytest.raises(LookupError, match="Appendix C"):

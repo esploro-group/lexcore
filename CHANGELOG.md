@@ -7,6 +7,7 @@ Lake package, the Python package and the agent plugin. Release tags are `v0.x.y`
 
 ## Unreleased
 
+- Read part-level appendices in the eCFR connector and document their IDs in `SEMANTICS.md` (#171).
 - Formalise MiFID II Article 16(7) recording, notification, telephone-service, private-equipment,
   durable-medium, client-access and retention duties in `Lexcore/EU/MiFID2/Art16_7.lean`, with
   observations and a JSON facts-file evaluator documented in

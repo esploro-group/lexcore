@@ -34,6 +34,14 @@ you do.
 
 ### eCFR provision IDs
 
+Select an appendix through its part, for example `17 CFR Part 38 Appendix C`. A bare
+`Appendix C` is ambiguous because different parts can reuse the same label. The connector
+requires one matching appendix directly under the part and uses the appendix's own version
+date. The root ID is `ecfr:17-CFR-38-appC`, with the heading from `HEAD`. Paragraph labels
+extend the ID as they do for sections. For example, `ecfr:17-CFR-38-appC(c)(4)(i)(A)`
+is a child of `ecfr:17-CFR-38-appC(c)(4)(i)`. Unnumbered bullets stay in the preceding
+paragraph's text in source order and have no separate IDs.
+
 In a definitions section, an unnumbered italic term followed by *means*, *includes*,
 *shall mean* or *shall include* starts a new list under `[def:<slug>]`. To form the slug,
 lowercase the term, replace each run of characters outside ASCII letters, digits and periods

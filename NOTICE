@@ -1,5 +1,5 @@
 lexcore
-Copyright 2026 Esploro Group
+Copyright 2026 Skelf Research Limited
 
 The code in this repository (the Python package under src/, the Lean package under Lexcore/
 other than Lexcore/Corpus/, scripts, tests and documentation) is licensed under the Apache

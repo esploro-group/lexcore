@@ -7,6 +7,12 @@ Lake package, the Python package and the agent plugin. Release tags are `v0.x.y`
 
 ## Unreleased
 
+- Add `lexcore eval <module> --facts facts.json`: a general evaluator that runs any
+  formalisation's pack on a JSON facts file through the shared `Lexcore.Eval` module, printing
+  the pack, verdict, per-rule results and `unknown_facts` as JSON (or `--text`), with exit
+  codes 0 compliant or not applicable, 1 violation, 2 input error, 3 escalate.
+  `scripts/EvalMiFID2Art16_7.lean` is now a thin wrapper over the same code path, and
+  `docs/integrations/facts-eval.md` documents the command (#193).
 - Add a skill-triggering eval for the Claude Code plugin: `evals/skill-triggering/prompts.jsonl`
   (10 prompts per skill, 10 negatives), `scripts/eval_skill_triggering.py` (headless `claude -p`
   runs with the plugin loaded; records the `Skill` call and the MCP tools used) and the

@@ -6,6 +6,7 @@ import Lexcore.Lits
 import Lexcore.Provision
 import Lexcore.Observation
 import Lexcore.Corpus
+import Lexcore.Eval
 -- Formalisations.
 import Lexcore.UK.FSMA.S21
 import Lexcore.UK.FPO.Investors

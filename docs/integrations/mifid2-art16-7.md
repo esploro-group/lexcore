@@ -11,14 +11,18 @@ module reads only the pinned provision.
 
 ## Run it
 
-From the repository root:
+From the repository root, after `lake build`:
 
 ```bash
-lake build
-lake env lean --run scripts/EvalMiFID2Art16_7.lean --json docs/integrations/mifid2-art16-7.example.json
+uv run lexcore eval Lexcore.EU.MiFID2.Art16_7 --facts docs/integrations/mifid2-art16-7.example.json
 ```
 
-Use `--json` first for machine-readable output; omit it for the rule-by-rule text form:
+`lexcore eval` prints the JSON report; add `--text` for the rule-by-rule form below. The
+per-module script is a thin wrapper over the same evaluator:
+`lake env lean --run scripts/EvalMiFID2Art16_7.lean [--json|--text] <facts.json>`. The general
+command is described in [facts-eval.md](facts-eval.md).
+
+The text form:
 
 ```text
 pack: eu-mifid2-art16-7

@@ -6,11 +6,14 @@
 For every prompt in `evals/skill-triggering/prompts.jsonl` this runs Claude Code headless with the
 plugin loaded from the checkout, in an empty temporary directory:
 
-    claude -p --plugin-dir <repo> --output-format stream-json --verbose --max-turns 3 <prompt>
+    claude -p --plugin-dir <repo> --output-format stream-json --verbose --max-turns 3 \
+      --allowedTools Skill,mcp__plugin_lexcore_lexcore__* <prompt>
 
 and records which plugin skill the agent reached for (a `Skill` tool call) and which MCP tools it
 called (`mcp__plugin_lexcore_lexcore__*`). `--max-turns 3` lets the agent look around before it
-reaches for a skill and stops it before it settles in to the answer.
+reaches for a skill and stops it before it settles in to the answer. The only tools the run
+allows are `Skill` and the plugin's MCP tools — the ones this eval observes; shell, file writes
+and the web stay on the CLI's default permission behaviour and are not granted.
 
 The run passes `--setting-sources ""` by default, so skills from other installed plugins and the
 user's own settings are not in play; export `ANTHROPIC_API_KEY` (or `ANTHROPIC_AUTH_TOKEN` for a
@@ -25,6 +28,7 @@ from __future__ import annotations
 import argparse
 import concurrent.futures
 import json
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -33,6 +37,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_PROMPTS = ROOT / "evals/skill-triggering/prompts.jsonl"
+ALLOWED_TOOLS = "Skill,mcp__plugin_lexcore_lexcore__*"
 BUCKETS = [
     "lexcore:lexcore-cite",
     "lexcore:lexcore-check-coverage",
@@ -110,7 +115,8 @@ def build_command(args, prompt: str) -> list[str]:
         "--verbose",
         "--max-turns",
         str(args.max_turns),
-        "--dangerously-skip-permissions",
+        "--allowedTools",
+        ALLOWED_TOOLS,
     ]
     if args.setting_sources is not None:
         cmd += ["--setting-sources", args.setting_sources]
@@ -123,7 +129,8 @@ def build_command(args, prompt: str) -> list[str]:
 def run_prompt(item: dict, args) -> dict:
     started = time.monotonic()
     timed_out = False
-    with tempfile.TemporaryDirectory(prefix="lexcore-skill-eval-") as cwd:
+    cwd = tempfile.mkdtemp(prefix="lexcore-skill-eval-")
+    try:
         try:
             proc = subprocess.run(
                 build_command(args, item["prompt"]),
@@ -143,6 +150,8 @@ def run_prompt(item: dict, args) -> dict:
                 if isinstance(e.stdout, str)
                 else (e.stdout or b"").decode("utf-8", "replace")
             )
+    finally:
+        shutil.rmtree(cwd, ignore_errors=True)
     summary = summarize_stream(read_events(stdout))
     return {
         "id": item["id"],

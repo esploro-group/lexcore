@@ -34,14 +34,17 @@ negatives, `1` otherwise — the bar from the issue.
 For every prompt, in a fresh empty temporary directory:
 
 ```bash
-claude -p --plugin-dir <repo> --output-format stream-json --verbose --max-turns 1 \
-  --dangerously-skip-permissions --setting-sources "" <prompt>
+claude -p --plugin-dir <repo> --output-format stream-json --verbose --max-turns 3 \
+  --allowedTools "Skill,mcp__plugin_lexcore_lexcore__*" --setting-sources "" <prompt>
 ```
 
+* `--allowedTools` grants only `Skill` and the plugin's MCP tools — the two things the eval
+  observes. Shell, file writes and the web stay on the CLI's default permission behaviour and
+  are not granted; the script never passes `--dangerously-skip-permissions`.
 * `--setting-sources ""` leaves the user's own settings and other installed plugins out, so the
   skills in play are the plugin's three plus Claude Code's built-in ones.
-* `--max-turns 1` keeps the run to one model turn: enough to see which skill the agent reaches
-  for (`Skill` with `input.skill`), without waiting for the answer.
+* `--max-turns 3` lets the agent look around before it reaches for a skill, and stops it before
+  it settles in to the answer.
 * The plugin's `.mcp.json` starts `lexcore mcp`; that needs `lexcore` on `PATH` or `LEXCORE_BIN`.
 
 Each result line in `results.jsonl` records: `id`, `expected`, `prompt`, the first skill chosen
@@ -58,8 +61,11 @@ bucket a "right" result is no skill at all.
 ## Limitations
 
 * One model and one CLI version per run; the committed results note both. Prompts are run once —
-  a single miss or hit is sampling, not a rate estimate.
-* One turn only: the eval measures what the agent reaches for, not how well the skill then works.
+  a single miss or hit is sampling, not a rate estimate. What triggers a skill depends on the
+  model: the committed run is on a Claude model; earlier runs on a local combo model are not
+  comparable.
+* Three turns at most: the eval measures what the agent reaches for, not how well the skill then
+  works.
 * The working directory is an empty temp directory, not a lexcore checkout. Prompts that only
   make sense inside a checkout ("fix the Rule 144 formalisation ...") can misfire there; the
   skills that read the corpus over MCP do not depend on it.

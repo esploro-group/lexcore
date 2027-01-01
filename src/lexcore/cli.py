@@ -41,14 +41,12 @@ def cmd_verify(a) -> int:
 
 
 def cmd_verify_ref(a) -> int:
-    if a.file == "-":
-        text = sys.stdin.read()
-    else:
-        try:
-            text = Path(a.file).read_text(encoding="utf-8")
-        except (OSError, UnicodeDecodeError) as e:
-            print(f"lexcore verify-ref: cannot read {a.file}: {e}", file=sys.stderr)
-            return 2
+    try:
+        text = sys.stdin.read() if a.file == "-" else Path(a.file).read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError) as e:
+        source = "stdin" if a.file == "-" else a.file
+        print(f"lexcore verify-ref: cannot read {source}: {e}", file=sys.stderr)
+        return 2
     results = verify_refs(a.corpus, text)
     rep = report(results)
     counts = rep["summary"]

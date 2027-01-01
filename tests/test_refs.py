@@ -233,3 +233,12 @@ def test_verify_ref_reads_a_single_object_over_several_lines(tmp_path, capsys):
         f"ok  {OK_ID}",
         "1 ok, 0 changed, 0 unknown, 0 malformed",
     ]
+
+
+def test_verify_ref_reports_stdin_decode_error(monkeypatch, capsys):
+    stream = io.TextIOWrapper(io.BytesIO(b"\xff"), encoding="utf-8")
+    monkeypatch.setattr("sys.stdin", stream)
+    assert main(["verify-ref", "-", "--json"]) == 2
+    captured = capsys.readouterr()
+    assert captured.out == ""
+    assert captured.err.startswith("lexcore verify-ref: cannot read stdin:")

@@ -13,6 +13,7 @@ Lake package, the Python package and the agent plugin. Release tags are `v0.x.y`
   codes 0 compliant or not applicable, 1 violation, 2 input error, 3 escalate.
   `scripts/EvalMiFID2Art16_7.lean` is now a thin wrapper over the same code path, and
   `docs/integrations/facts-eval.md` documents the command (#193).
+- Report standard input read errors in `verify-ref` with exit code 2.
 - Add a skill-triggering eval for the Claude Code plugin: `evals/skill-triggering/prompts.jsonl`
   (10 prompts per skill, 10 negatives), `scripts/eval_skill_triggering.py` (headless `claude -p`
   runs with the plugin loaded; records the `Skill` call and the MCP tools used) and the

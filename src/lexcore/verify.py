@@ -7,6 +7,9 @@ Checks, for every document listed in ``corpus/MANIFEST.json``:
   yields today (``checked_at`` excepted: it is recorded, not derived);
 * every provision whose text is redistributed (``store_text``) has
   ``sha256 == sha256(normalise(text))``, and every marker's text is the span it claims;
+* every marker on a row that is not a container has a span ``[start, end]`` of integers with
+  ``0 <= start < end`` (and, where the text is redistributed, ``end <= len(text)`` and non-empty
+  marker text), so a marker cannot point at no words;
 * no such provision has empty text (``sha256("")``, the hash of nothing) unless it is marked
   ``container``; a container has no text, at least one child, markers without a span, and
   ``sha256`` equal to the hash derived from its children (SEMANTICS.md, "Container provisions"),
@@ -117,14 +120,24 @@ def verify(corpus: str | Path) -> VerifyReport:
                 got = text_sha256(p.get("text", ""))
                 if got != p.get("sha256"):
                     rep.errors.append(f"{pid}: sha256 {p.get('sha256')} but text hashes to {got}")
+                text = p.get("text", "")
                 for m in markers:
-                    a, b = m.get("span") or (0, 0)
-                    if p.get("text", "")[a:b] != m.get("text", ""):
-                        rep.errors.append(f"{pid}#{m.get('marker_id')}: span text mismatch")
+                    where = f"{pid}#{m.get('marker_id')}"
+                    if (span := _span_error(m.get("span"), len(text))) is not None:
+                        rep.errors.append(f"{where}: {span}")
+                    elif not m.get("text"):
+                        rep.errors.append(f"{where}: marker has no text")
+                    else:
+                        a, b = m["span"]
+                        if text[a:b] != m["text"]:
+                            rep.errors.append(f"{where}: span text mismatch")
             else:
                 rep.withheld += 1
                 if p.get("text") or any(m.get("text") for m in markers):
                     rep.errors.append(f"{pid}: store_text is false but text is present")
+                for m in markers:
+                    if (span := _span_error(m.get("span"))) is not None:
+                        rep.errors.append(f"{pid}#{m.get('marker_id')}: {span}")
     if manifest["schema"] == SCHEMA or "corpus_digest" in manifest:
         got = corpus_digest(manifest.get("docs", []))
         if manifest.get("corpus_digest") != got:
@@ -137,6 +150,26 @@ def verify(corpus: str | Path) -> VerifyReport:
         if rel not in listed:
             rep.errors.append(f"{rel}: corpus file not in the manifest")
     return rep
+
+
+def _span_error(span: object, length: int | None = None) -> str | None:
+    """Why a marker's ``span`` on a row that is not a container is not ``[start, end]`` with
+    ``0 <= start < end`` (and ``end <= length`` when the row's text is known), or None if it is.
+
+    Python slicing never fails, so without this a null, reversed, negative or out-of-range span
+    would slice to some string (often ``""``) and pass the text comparison."""
+    if not (
+        isinstance(span, list | tuple)
+        and len(span) == 2
+        and all(isinstance(x, int) and not isinstance(x, bool) for x in span)
+    ):
+        return f"span {span!r} is not a pair of integer offsets"
+    a, b = span
+    if not 0 <= a < b:
+        return f"span {list(span)} is not 0 <= start < end"
+    if length is not None and b > length:
+        return f"span {list(span)} ends past the end of the text ({length} characters)"
+    return None
 
 
 def check_containers(provs: list[dict]) -> list[str]:

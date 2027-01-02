@@ -82,6 +82,12 @@ article of the UK Financial Promotion Order 2005 headed as an exemption) covers 
 whole, that is all of its children. It has `"span": null` and `"text": ""` rather than a
 zero-width span over no text. Its `marker_id` is unchanged, so references to it stay valid.
 
+Every other marker has a `span` of two integer character offsets `[start, end]` into its
+provision's text, with `0 <= start < end`. Where the text is redistributed, `end` is at most the
+text's length and the marker's `text` is the non-empty slice `text[start:end]`. Where it is
+withheld, the marker's `text` is `""` and its span still has that form. `lexcore verify`
+rejects a null, reversed, zero-width, negative or out-of-range span on such a marker.
+
 Marker `kind` is one of: `unless`, `except`, `does_not_apply`, `other_than`, `subject_to`,
 `notwithstanding`, `provided_that`, `save_where`, `exemption`, `cross_ref_exception`
 ("except as provided in paragraph (c)"), and the detector-v2 kinds:

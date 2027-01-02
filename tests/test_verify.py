@@ -149,3 +149,79 @@ def test_malformed_line_is_reported_and_other_documents_are_checked(corpus_copy,
     assert any(f"{f.name}:{lineno}: invalid JSON" in e for e in rep.errors)
     assert any(other.name in e for e in rep.errors)
     assert rep.docs == len(load_manifest(corpus_copy)["docs"])
+
+
+S21 = "legislation-uk/ukpga-2000-8-section-21.jsonl"
+S21_2 = "legislation-uk:ukpga/2000/8/section/21(2)"  # 37 characters, marker over all of them
+
+
+def _edit_row(corpus, rel, pid, change):
+    f = corpus / rel
+    lines = f.read_text(encoding="utf-8").splitlines()
+    i = next(i for i, ln in enumerate(lines) if json.loads(ln)["id"] == pid)
+    p = json.loads(lines[i])
+    change(p)
+    lines[i] = json.dumps(p, ensure_ascii=False)
+    f.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return p
+
+
+def test_committed_markers_have_checked_spans():
+    p = next(
+        json.loads(ln)
+        for ln in (CORPUS / S21).read_text(encoding="utf-8").splitlines()
+        if json.loads(ln)["id"] == S21_2
+    )
+    m = p["exception_markers"][0]
+    assert m["span"] == [0, len(p["text"])] == [0, 37] and m["text"] == p["text"]
+
+
+@pytest.mark.parametrize(
+    "span, text, error",
+    [
+        (None, "", "is not a pair of integer offsets"),
+        ([37, 0], "", "is not 0 <= start < end"),
+        ([5, 5], "", "is not 0 <= start < end"),
+        ([87, 127], "", "ends past the end of the text (37 characters)"),
+        ([0, 38], "But subsection (1) does not apply if—", "ends past the end of the text"),
+        ([-37, 37], "But subsection (1) does not apply if—", "is not 0 <= start < end"),
+        ([False, True], "B", "is not a pair of integer offsets"),
+        ([0.0, 3.0], "But", "is not a pair of integer offsets"),
+        ([0, 3, 5], "But", "is not a pair of integer offsets"),
+        ("0-3", "But", "is not a pair of integer offsets"),
+        ([0, 3], "", "marker has no text"),
+        ([0, 3], "Bu", "span text mismatch"),
+    ],
+)
+def test_bad_marker_span_is_caught(corpus_copy, span, text, error):
+    # Marker span and text feed neither the manifest counts nor the content digest, so each of
+    # these edits leaves the manifest current: only the span check can catch it.
+    def change(p):
+        p["exception_markers"][0].update(span=span, text=text)
+
+    p = _edit_row(corpus_copy, S21, S21_2, change)
+    rep = verify(corpus_copy)
+    where = f"{S21_2}#{p['exception_markers'][0]['marker_id']}: "
+    assert [e for e in rep.errors if e.startswith(where)], rep.errors
+    assert any(error in e for e in rep.errors), rep.errors
+    assert len(rep.errors) == 1, rep.errors
+
+
+def test_marker_may_start_later_in_the_text(corpus_copy):
+    def change(p):
+        p["exception_markers"][0].update(span=[4, 18], text="subsection (1)")
+
+    _edit_row(corpus_copy, S21, S21_2, change)
+    assert verify(corpus_copy).ok
+
+
+@pytest.mark.parametrize("span, ok", [([0, 37], True), (None, False), ([9, 3], False)])
+def test_marker_span_is_checked_when_text_is_withheld(corpus_copy, span, ok):
+    def change(p):
+        p.update(store_text=False, text="")
+        p["exception_markers"][0].update(span=span, text="")
+
+    p = _edit_row(corpus_copy, S21, S21_2, change)
+    where = f"{S21_2}#{p['exception_markers'][0]['marker_id']}: span"
+    errors = [e for e in verify(corpus_copy).errors if e.startswith(where)]
+    assert (errors == []) is ok, errors

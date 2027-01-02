@@ -9,6 +9,10 @@ Lake package, the Python package and the agent plugin. Release tags are `v0.x.y`
 
 - The drift job now closes the `source-check` issue once a run reaches every source again, instead of leaving it open (#146).
 - Map `fca-handbook` (rather than the `fca` CLI alias) to `gb` in `SOURCE_JURISDICTION` (#145).
+- `lexcore verify` now checks the form of every exception marker's span on rows that are not
+  containers: two integer offsets with `0 <= start < end`, ending within the text, over non-empty
+  marker text. Before, Python slicing let a null, reversed, negative or out-of-range span with
+  empty text pass, so a marker could point at no words. Documented in SEMANTICS.md (#201).
 - Report export write failures with the output path instead of a traceback.
 
 - Add `lexcore eval <module> --facts facts.json`: a general evaluator that runs any

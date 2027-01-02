@@ -25,7 +25,7 @@ from .ingest.manifest import load_manifest
 # matched by the host of their source URL against the URLs in ``register/<code>.yml``.
 SOURCE_JURISDICTION = {
     "legislation-uk": "gb",
-    "fca": "gb",
+    "fca-handbook": "gb",
     "eurlex": "eu",
     "ecfr": "us",
     "uscode": "us",

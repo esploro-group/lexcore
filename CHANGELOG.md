@@ -7,6 +7,7 @@ Lake package, the Python package and the agent plugin. Release tags are `v0.x.y`
 
 ## Unreleased
 
+- Map `fca-handbook` (rather than the `fca` CLI alias) to `gb` in `SOURCE_JURISDICTION` (#145).
 - Report export write failures with the output path instead of a traceback.
 
 - Add `lexcore eval <module> --facts facts.json`: a general evaluator that runs any

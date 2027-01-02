@@ -8,7 +8,6 @@ Lake package, the Python package and the agent plugin. Release tags are `v0.x.y`
 ## Unreleased
 
 - The drift job now closes the `source-check` issue once a run reaches every source again, instead of leaving it open (#146).
-
 - Map `fca-handbook` (rather than the `fca` CLI alias) to `gb` in `SOURCE_JURISDICTION` (#145).
 - Report export write failures with the output path instead of a traceback.
 

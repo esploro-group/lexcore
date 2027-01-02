@@ -93,3 +93,56 @@ def test_close_resolved_dry_run_prints_without_gh(monkeypatch):
     actions = drift_issues.close_resolved("o/r", [unchanged], "", dry=True)
     assert actions and "would comment on and close" in actions[0]
     assert "a/b.jsonl" in actions[0]
+
+def test_close_check_issue_closes_marker_issue(monkeypatch):
+    calls = []
+
+    def fake_gh(*args, input=None):
+        calls.append(args)
+        if args[:2] == ("issue", "list"):
+            body = f"x {drift_issues.CHECK_MARKER} y"
+            return json.dumps(
+                [
+                    {"number": 11, "title": "t", "body": "no marker"},
+                    {"number": 12, "title": "t", "body": body},
+                ]
+            )
+        return ""
+
+    monkeypatch.setattr(drift_issues, "gh", fake_gh)
+    actions = drift_issues.close_check_issue("o/r", "https://example.com/run/2", dry=False)
+    assert actions == ["closed #12: every source answered again"]
+    assert "reached every source again" in calls[1][-1]
+    assert "https://example.com/run/2" in calls[1][-1]
+    assert ("issue", "close", "12", "-R", "o/r") in calls
+    assert not any("11" in c for c in calls[1:])
+
+
+def test_close_check_issue_dry_run_prints_without_gh(monkeypatch):
+    def no_gh(*a, **k):
+        raise AssertionError("dry run must not call gh")
+
+    monkeypatch.setattr(drift_issues, "gh", no_gh)
+    actions = drift_issues.close_check_issue("o/r", "", dry=True)
+    assert actions and "would comment on and close the source-check issue" in actions[0]
+
+
+def test_main_updates_check_issue_instead_of_closing_when_blocked(tmp_path, monkeypatch):
+    monkeypatch.delenv("GITHUB_STEP_SUMMARY", raising=False)
+    blocked = drift.DocDrift("a/b.jsonl", "a", "b", "check_by_hand", "HTTP 429")
+    f = tmp_path / "drift.json"
+    f.write_text(json.dumps([blocked.as_dict()]))
+    calls = []
+
+    def fake_gh(*args, input=None):
+        calls.append(args)
+        if args[:2] == ("issue", "list"):
+            body = f"x {drift_issues.CHECK_MARKER} y"
+            return json.dumps([{"number": 12, "title": "t", "body": body}])
+        return ""
+
+    monkeypatch.setattr(drift_issues, "gh", fake_gh)
+    assert drift_issues.main([str(f), "--repo", "o/r"]) == 0
+    assert any(c[:2] == ("issue", "edit") for c in calls)
+    assert not any(c[:2] == ("issue", "close") for c in calls)
+

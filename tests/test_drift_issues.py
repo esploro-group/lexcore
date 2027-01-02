@@ -94,6 +94,7 @@ def test_close_resolved_dry_run_prints_without_gh(monkeypatch):
     assert actions and "would comment on and close" in actions[0]
     assert "a/b.jsonl" in actions[0]
 
+
 def test_close_check_issue_closes_marker_issue(monkeypatch):
     calls = []
 
@@ -145,4 +146,3 @@ def test_main_updates_check_issue_instead_of_closing_when_blocked(tmp_path, monk
     assert drift_issues.main([str(f), "--repo", "o/r"]) == 0
     assert any(c[:2] == ("issue", "edit") for c in calls)
     assert not any(c[:2] == ("issue", "close") for c in calls)
-

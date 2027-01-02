@@ -7,6 +7,8 @@ Lake package, the Python package and the agent plugin. Release tags are `v0.x.y`
 
 ## Unreleased
 
+- The drift job now closes the `source-check` issue once a run reaches every source again, instead of leaving it open (#146).
+
 - Report export write failures with the output path instead of a traceback.
 
 - Add `lexcore eval <module> --facts facts.json`: a general evaluator that runs any

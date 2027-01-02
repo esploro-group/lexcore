@@ -203,6 +203,7 @@ def test_jurisdiction_is_inferred_from_the_register_for_new_sources():
     for url, code in cases.items():
         assert lk.jurisdiction_of_source("not-in-the-table", url) == code, url
     assert lk.jurisdiction_of_source("not-in-the-table", "https://example.org/x") is None
+    assert lk.jurisdiction_of_source("fca-handbook") == "gb"
 
 
 S21_1 = "legislation-uk:ukpga/2000/8/section/21(1)"

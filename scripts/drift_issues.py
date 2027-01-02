@@ -123,6 +123,23 @@ def close_resolved(repo: str, results: list[drift.DocDrift], run_url: str, dry: 
     return actions
 
 
+def close_check_issue(repo: str, run_url: str, dry: bool) -> list[str]:
+    """Close the source-check issue once a run reaches every source again."""
+    if dry:
+        return ["would comment on and close the source-check issue (every source answered again)"]
+    existing = next(
+        (i for i in open_issues(repo, CHECK_LABEL[0]) if CHECK_MARKER in (i.get("body") or "")),
+        None,
+    )
+    if not existing:
+        return []
+    run = f" ({run_url})" if run_url else ""
+    comment = f"The latest check{run} reached every source again; closing."
+    gh("issue", "comment", str(existing["number"]), "-R", repo, "--body", comment)
+    gh("issue", "close", str(existing["number"]), "-R", repo)
+    return [f"closed #{existing['number']}: every source answered again"]
+
+
 def check_by_hand_body(docs: list[drift.DocDrift], run_url: str) -> str:
     w = [
         CHECK_MARKER,
@@ -190,6 +207,8 @@ def main(argv: list[str] | None = None) -> int:
         actions.append(upsert(a.repo, CHECK_LABEL[0], CHECK_MARKER, title, body, a.dry_run))
         if a.dry_run:
             print(body)
+    else:
+        actions += close_check_issue(a.repo, a.run_url, a.dry_run)
     text = summary(results)
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as fh:
